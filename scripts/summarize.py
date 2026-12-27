@@ -88,7 +88,8 @@ def controls(pub):
     bm = {v: {"proven": sum(big[f"{n} {v}"]["proven"] for n in SMALL), "of": len(SMALL),
               "nodes": {n: big[f"{n} {v}"]["nodes"] for n in SMALL},
               "proven_each": {n: big[f"{n} {v}"]["proven"] for n in SMALL},
-              "bound": {n: big[f"{n} {v}"]["bound"] for n in SMALL}} for v in variants}
+              "bound": {n: big[f"{n} {v}"]["bound"] for n in SMALL},
+              "bound_gap": r1(mean(100 * (1 - big[f"{n} {v}"]["bound"] / pub[n][0]) for n in SMALL))} for v in variants}
     both = lambda vs: [n for n in SMALL if all(big[f"{n} {v}"]["proven"] for v in vs)]
     for pair in (variants[:2], variants[3:]):
         for v in pair:

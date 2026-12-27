@@ -178,5 +178,125 @@
   "proven": true,
   "value": 593,
   "bound": 593
+ },
+ "ft06 tight, no presolve": {
+  "rows": 222,
+  "columns": 127,
+  "status": "Optimal",
+  "seconds": 1.68,
+  "nodes": 426,
+  "proven": true,
+  "value": 55,
+  "bound": 55
+ },
+ "ft06 loose, no presolve": {
+  "rows": 222,
+  "columns": 127,
+  "status": "Optimal",
+  "seconds": 1.15,
+  "nodes": 350,
+  "proven": true,
+  "value": 55,
+  "bound": 55
+ },
+ "la01 tight, no presolve": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Optimal",
+  "seconds": 14.82,
+  "nodes": 2105,
+  "proven": true,
+  "value": 666,
+  "bound": 666
+ },
+ "la01 loose, no presolve": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Optimal",
+  "seconds": 15.92,
+  "nodes": 4691,
+  "proven": true,
+  "value": 666,
+  "bound": 666
+ },
+ "la02 tight, no presolve": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 61.19,
+  "nodes": 3394,
+  "proven": false,
+  "value": 771,
+  "bound": 655
+ },
+ "la02 loose, no presolve": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 60.1,
+  "nodes": 2902,
+  "proven": false,
+  "value": 727,
+  "bound": 655
+ },
+ "la03 tight, no presolve": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 60.31,
+  "nodes": 6565,
+  "proven": false,
+  "value": 649,
+  "bound": 588
+ },
+ "la03 loose, no presolve": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 75.1,
+  "nodes": 4143,
+  "proven": false,
+  "value": 656,
+  "bound": 588
+ },
+ "la04 tight, no presolve": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 60.09,
+  "nodes": 5331,
+  "proven": false,
+  "value": 609,
+  "bound": 567
+ },
+ "la04 loose, no presolve": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 60.31,
+  "nodes": 11583,
+  "proven": false,
+  "value": 590,
+  "bound": 567
+ },
+ "la05 tight, no presolve": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Optimal",
+  "seconds": 0.01,
+  "nodes": 0,
+  "proven": true,
+  "value": 593,
+  "bound": 593
+ },
+ "la05 loose, no presolve": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Optimal",
+  "seconds": 0.0,
+  "nodes": 0,
+  "proven": true,
+  "value": 593,
+  "bound": 593
  }
 }

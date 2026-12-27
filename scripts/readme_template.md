@@ -2,9 +2,9 @@
 
 个人学习项目，用 AI 编程工具完成。算例是公开的标准算例，不是真实工厂的数据。
 
-做了什么：把一批活排到几台机器上，让最后一道工序尽早做完。用整数规划和约束规划求最优方案，再自己写派工规则和禁忌搜索作比较，并比较机器停了、来了急单之后的三种重排办法。
+做了什么：把一批活排到几台机器上，让最后一道工序尽早做完。用整数规划和约束规划求最优方案，再写派工规则和禁忌搜索作比较，并比较机器停了、来了急单之后的几种重排办法。
 
-得到什么：{all_n} 个公开算例里，约束规划证明了 {all_proven_cp} 个的最优值，全部和公布值一致。禁忌搜索在 {j[instances]} 个作业车间算例上平均比公布最优值长 {j[tabu_gap]}%，最好的派工规则平均长 {j[rule_gap]}%。
+得到什么：{all_n} 个公开算例里，约束规划证明了 {all_proven_cp} 个的最优值，全部和公布值一致。禁忌搜索在 {j[instances]} 个作业车间算例上平均比公布最优值长 {j[tabu_gap]}%，最好的派工规则平均长 {j[rule_gap]}%。机器停了或来了急单，重排比只往后推平均早 {o[free_vs_shift_abs]}% 做完，而且可以做到被改了开工时间的工序比只往后推还少。
 
 最大的局限：标准算例没有换型时间、人员班次、物料等待，也没有真实的停机记录，所以这里的百分比不能直接当成工厂里能省下的时间。
 
@@ -27,7 +27,7 @@
 
 **整数规划**（`src/jobshop/mip.py`）。每道工序的开始时间是一个变量；同一台机器上的每两道工序有一个 0 或 1 的变量，表示谁先谁后。「甲先或乙先」不是线性的，要靠一个很大的常数 M 把它拆成两行不等式，变量取 1 时第一行起作用，取 0 时第二行起作用。
 
-M 怎么取：够用就行，不要贪大。这里取「甲最晚什么时候必须做完」减「乙最早什么时候能开始」，两个时刻都由作业自己的前后工序和一个已知方案的完工时间推出来。M 太大也不会算错，但求解器先解的是允许 0.01、0.5 这种小数的松弛问题，M 很大时先后变量取一个小数就能让两行都不起作用，松弛问题说明不了什么，只能靠不断分支去试。
+M 怎么取：够用就行，不要贪大。这里取「甲最晚什么时候必须做完」减「乙最早什么时候能开始」，两个时刻都由作业自己的前后工序和一个已知方案的完工时间推出来。M 太大也不会算错。道理上小一些更好：求解器先解的是允许 0.01、0.5 这种小数的松弛问题，M 很大时先后变量取一个小数就能让两行都不起作用，松弛问题说明不了什么，只能靠不断分支去试。
 
 另外加了一条容易想到的约束：完工时间不会小于任何一台机器上全部工作的总和（再加上最短的前置和后续时间）。
 
@@ -57,18 +57,19 @@ M 怎么取：够用就行，不要贪大。这里取「甲最晚什么时候必
 
 - 约束规划没有证明最优的：作业车间 {j_open}；柔性 {mk_open}。
 - 约束规划和 HiGHS 都证明最优的有 {st[proven_by_both]} 个，两者的值全部相同，也都等于公布值。
-- 禁忌搜索差距最大的是 {j_worst[1]}（{j_worst[0]}%）和 {m_worst[1]}（{m_worst[0]}%）。
+- 禁忌搜索差距最大的是 {j_worst_name}（{j_worst[0]}%）和 {m_worst_name}（{m_worst[0]}%）。
 
-COPT 只用来核对最优值：在 HiGHS 已经证明最优、而且规模不超过免费版上限（2000 行、2000 列）的算例里，核对了 {st[copt_checked]} 个，得到同样的最优值的有 {st[copt_same]} 个。更大的算例没有用 COPT 跑。它的使用协议正文没有随 pip 包提供，对公开性能对比有没有限制没有查清，所以这里不写它的用时，也不拿它和别的求解器比快慢。
+COPT 只用来核对最优值：在 HiGHS 已经证明最优、而且规模不超过免费版上限（2000 行、2000 列）的算例里，核对了 {st[copt_checked]} 个，得到同样的最优值的有 {st[copt_same]} 个。其余算例没有用 COPT 跑。它的使用协议正文没有随 pip 包提供，对公开性能对比有没有限制没有查清，所以这里不写它的用时，也不拿它和别的求解器比快慢。
 
 ### 两个小对照
 
 - 只动关键路径，还是随便动：{js_n} 个 10 × 10 算例，同样走 {c[tabu_iterations][job shop]} 步。只动关键路径比公布值平均长 {cr[critical_only_gap]}%，每步随机抽 8 对相邻工序来选的平均长 {cr[any_pair_gap]}%。
-- 大 M 取紧，还是取成全部加工时间之和：6 个小算例，HiGHS 每次 {b[seconds]} 秒。两种都证明了 {bt[proven]} 个和 {bl[proven]} 个，在都证明了的算例上分支节点数也相同，都是 {bt[nodes_on_common]}。去掉「机器总负荷」那条约束，只证明了 {bn[proven]} 个。关掉 HiGHS 的预处理再比，取紧证明 {bp[proven]} 个，取松证明 {bq[proven]} 个，在都证明了的算例上节点数是 {bp[nodes_on_common]} 和 {bq[nodes_on_common]}。
+- 大 M 取紧，还是取成全部加工时间之和：6 个小算例，HiGHS 每次 {b[seconds]} 秒，结果没有差别。两种都证明了 {bt[proven]} 个，在证明了的算例上分支节点数都是 {bt[nodes_on_common]}。原因是 HiGHS 会先做预处理，自己把过大的 M 收紧，处理完两种写法变成同一个问题（测试里核对过）。关掉预处理再比，各证明 {bp[proven]} 个和 {bq[proven]} 个，FT06 是取松的节点少，LA01 是取紧的节点少，看不出稳定的差别。
+- 真正有用的是「机器总负荷」那条约束。有它，停下时的下界平均离最优值还差 {bt[bound_gap]}%；去掉它，差 {bn[bound_gap]}%。
 
 ### 停机和急单
 
-{o[cases]} 个场景：11 个算例，每个 2 次停机、2 次急单，时刻、机器和时长随机（种子固定）。已经开工的工序不能改。「改动」是还没开工的工序里，开工时间或先后次序变了的比例。
+{o[cases]} 个场景：11 个算例，每个 2 次停机、2 次急单，时刻、机器和时长随机（种子固定）。已经开工的工序不能改。表里「改了」的两列，是还没开工的工序里，开工时间或先后次序变了的比例。
 
 | 情况 | 做法 | 完工时间比原计划晚 | 改了开工时间 | 改了先后次序 | 急单按时 |
 |---|---|---|---|---|---|
@@ -77,7 +78,7 @@ COPT 只用来核对最优值：在 HiGHS 已经证明最优、而且规模不�
 - 全部重排的完工时间平均比只往后推少 {o[free_vs_shift_abs]}%：{o[cases]} 个场景里 {o[free_earlier]} 个更早，{o[free_same]} 个一样，{o[free_later]} 个更晚。
 - 只往后推看起来最省事，其实也不少改：先后次序没变，但后面的工序一路顺延，平均有 {o[changed_shift]} 道工序的开工时间变了。全部重排是 {o[changed_0]} 道。
 - 每改一道算 1 个时间单位的损失，改动降到 {o[changed_1]} 道，比全部重排少 {o[price1_fewer_changes_percent]}%；完工时间平均比全部重排多 {o[price1_vs_free_percent]}%。算 5 个单位，改动 {o[changed_5]} 道，完工时间多 {o[price5_vs_free_percent]}%。
-- 先保完工时间、再少改动：完工时间平均比全部重排多 {o[tie_vs_free_percent]}%，改动 {o[changed_tie]} 道，少 {o[tie_fewer_changes_percent]}%。这种做法是看过前面的结果之后才加的。
+- 先保完工时间、再少改动：完工时间和全部重排一样早（平均多 {o[tie_vs_free_percent]}%），改动 {o[changed_tie]} 道，比全部重排少 {o[tie_fewer_changes_percent]}%，也比只往后推的 {o[changed_shift]} 道少。这种做法是看过前面的结果之后才加的。
 - 罚的是开工时间的改动，不是先后次序，所以先后次序改得并不少。
 
 ### 看重交货期的时候
@@ -91,16 +92,19 @@ COPT 只用来核对最优值：在 HiGHS 已经证明最优、而且规模不�
 | 禁忌搜索，5 个种子平均 | {w13[tabu_mean]} | {w15[tabu_mean]} | {wa[tabu_mean]} |
 | 约束规划 | {w13[cp]} | {w15[cp]} | {wa[cp]} |
 
-约束规划证明了 {w[cp_proven]} 个的最优值。禁忌搜索的总和比最好的规则少 {wa[tabu_below_rule_percent]}%，但仍比公布值高 {wa[tabu_above_published_percent]}%。
+约束规划在 {w[cp_matches_published]} 个算例上都得到和公布值一样的结果，其中证明了 {w[cp_proven]} 个。禁忌搜索的总和比最好的规则少 {wa[tabu_below_rule_percent]}%，但比公布值高 {wa[tabu_above_published_percent]}%；交货期紧的时候差得多（{w13[tabu_above_published_percent]}%），松的时候差得少（{w15[tabu_above_published_percent]}%）。
+
+另外在 6 个小算例上用 HiGHS 核对过这个目标：{c[highs_seconds]} 秒里只证明了 {w[small_both_proven]} 个，值和约束规划相同。
 
 ## 不好的结果和局限
 
-- 禁忌搜索在柔性算例上明显不如在作业车间上：平均差 {m[tabu_gap]}%，{m_worst[1]} 差 {m_worst[0]}%。每一步要把关键工序逐个取出来重算，同样的时间里走的步数少得多。
+- 禁忌搜索在柔性算例上明显不如在作业车间上：平均差 {m[tabu_gap]}%，{m_worst_name} 差 {m_worst[0]}%。它每一步要把关键工序逐个取出来重算，慢得多，所以事先只给了 {c[tabu_iterations][flexible]} 步，作业车间是 {c[tabu_iterations][job shop]} 步。
 - 约束规划也有做不出来的：{j_open} 和 {mk_open} 在限定的步数内没有证明最优。MK10 上它的方案是 {mk10_cp}，禁忌搜索最好的种子是 {mk10_tabu}，公布的最好值是 {mk10_pub}，两种方法都还差一截。
+- 看重交货期时，禁忌搜索做得不够好：合计比公布值高 {wa[tabu_above_published_percent]}%。它每一步要把候选方案逐个完整重算，步数只有完工时间版本的四分之一。
 - 整数规划只证明了 {all_proven_highs} 个。10 个作业、10 台机器以上的作业车间算例，在 {c[highs_seconds]} 秒里一个都没有证明。
-- 大 M 取紧还是取松，在 HiGHS 的默认设置下没有差别。它会先做预处理，自己把过大的 M 收紧，处理完两种写法变成同一个问题（测试里核对过）。关掉预处理才看得出差别，见 [docs/results.md](docs/results.md)。
+- 本来以为大 M 取紧会让整数规划快不少，实际没有看到，原因见上面的小对照。
 - 惩罚改动没有达到事先定的要求。要求是改动少 20% 以上，而且完工时间多出不到 1%；每改一道算 1 个单位时，完工时间平均多了 {o[price1_vs_free_percent]}%。原因是 1 个单位对 MK 算例太重，它们的完工时间只有几十到两百。固定价格不能照搬到不同的车间。
-- 设计文档里定的失败标准，{failed_text}。
+- 设计文档里定了七条失败标准，{failed_text}，其余没有触发。
 
 - 标准算例只有工序、机器和用时。没有换型、班次、物料、运输和返工。
 - 停机的长短是假设一开始就知道的，真实情况里往往边修边改。
@@ -150,5 +154,5 @@ FT、LA、ORB 来自 [OR-Library](https://people.brunel.ac.uk/~mastjjb/jeb/orlib
 A personal learning project, built with AI coding tools, on public benchmark instances (no real factory data).
 
 - **Built**: a disjunctive integer programme (HiGHS, optional COPT cross-check), a CP-SAT model, dispatching rules and a tabu search on the critical path for the job shop (FT, LA) and the flexible job shop (Brandimarte MK01 to MK10); re-planning after a machine stop or a rush order; weighted tardiness as a second objective; a stand-alone feasibility checker; a static page with Gantt charts.
-- **Found**: CP-SAT proved the optimum on {all_proven_cp} of {all_n} instances, all equal to the published values. The tabu search is on average {j[tabu_gap]}% above the published optimum on the {j[instances]} job shop instances and {m[tabu_gap]}% above the best published value on the {m[instances]} flexible ones; the best of five dispatching rules is {j[rule_gap]}% and {m[rule_gap]}% above. Over {o[cases]} random disruptions, full re-planning finishes {o[free_vs_shift_abs]}% earlier than only pushing work back; charging one time unit per moved operation keeps the finish within {o[price1_vs_free_percent]}% of that while moving {o[price1_fewer_changes_percent]}% fewer operations.
+- **Found**: CP-SAT proved the optimum on {all_proven_cp} of {all_n} instances, all equal to the published values. The tabu search is on average {j[tabu_gap]}% above the published optimum on the {j[instances]} job shop instances and {m[tabu_gap]}% above the best published value on the {m[instances]} flexible ones; the best of five dispatching rules is {j[rule_gap]}% and {m[rule_gap]}% above. Over {o[cases]} random disruptions, full re-planning finishes {o[free_vs_shift_abs]}% earlier than only pushing work back; charging one time unit per moved operation keeps the finish within {o[price1_vs_free_percent]}% of that while moving {o[price1_fewer_changes_percent]}% fewer operations, which misses the 1% limit set beforehand; asking for the earliest finish first and the fewest changes second (added after seeing the first results) finishes just as early with {o[tie_fewer_changes_percent]}% fewer moved operations. For weighted tardiness CP-SAT matches the published values on all {w[cases]} cases, while the tabu search is {wa[tabu_above_published_percent]}% above them in total.
 - **Limits**: benchmark instances have no set-up times, shifts or material delays; stop lengths are assumed known at once; two disruptions of each kind per instance. COPT is used only to confirm optimal values ({st[copt_same]} of {st[copt_checked]} equal); no speed comparison with it is made, because the terms on publishing such comparisons could not be confirmed.

@@ -79,7 +79,8 @@ def values(d):
          "mk10_pub": s["static"]["table"]["mk10"]["published"][1],
          "mk_open": "、".join(x.upper() for x in m["cp_not_proven"]) or "无",
          "j_open": "、".join(x.upper() for x in j["cp_not_proven"]) or "无",
-         "j_worst": j["tabu_largest_gap"], "m_worst": m["tabu_largest_gap"], "js_n": len(TEN)}
+         "j_worst": j["tabu_largest_gap"], "m_worst": m["tabu_largest_gap"], "js_n": len(TEN),
+         "j_worst_name": j["tabu_largest_gap"][1].upper(), "m_worst_name": m["tabu_largest_gap"][1].upper()}
     names = {"shift": "只往后推", "0": "全部重排", "1": "重排，改一道算 1 个单位", "5": "重排，改一道算 5 个单位",
              "tie": "重排，先保完工时间，再少改动"}
     rows = []
@@ -93,7 +94,8 @@ def values(d):
                             f"{pct(r['order_changed_percent'])} | {late} |")
     v["replan_rows"] = "\n".join(rows)
     v["failed"] = [k for k, bad in s["failed_criteria"].items() if bad]
-    v["failed_text"] = "没有触发" if not v["failed"] else "触发了 " + "、".join(v["failed"])
+    label = {"F6": "F6（每改一道算 1 个单位）", "F6 price 5": "F6（算 5 个单位）"}
+    v["failed_text"] = "没有触发" if not v["failed"] else "触发的是 " + "和 ".join(label.get(k, k) for k in v["failed"])
     return v
 
 

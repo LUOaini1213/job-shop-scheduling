@@ -285,8 +285,10 @@ def environment():
             return version(p)
         except PackageNotFoundError:
             return None
-    return {"processor": "Intel Core i7-11370H, 4 cores, 16 GB, shared with other running jobs",
-            "system": platform.system() + " " + platform.release(), "python": platform.python_version(),
+    system = f"{platform.system()} {platform.release()}"
+    if platform.system() == "Windows" and int(platform.version().split(".")[-1]) >= 22000:
+        system = "Windows 11"                        # some Python versions still report 10
+    return {"processor": "Intel Core i7-11370H，4 核 8 线程，16 GB，同时有别的任务在跑", "system": system, "python": platform.python_version(),
             "highspy": ver("highspy"), "ortools": ver("ortools"), "coptpy": ver("coptpy")}
 
 
@@ -301,6 +303,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=str(RESULTS))
     ap.add_argument("--minutes", type=float, default=1e9)
     ap.add_argument("--like", help="folder of an earlier run: skip what the clock stopped there without a proof")
+    ap.add_argument("--keys", default="", help="only items whose name contains this text")
     args = ap.parse_args(argv)
     out, stop = Path(args.out).resolve(), time.time() + 60 * args.minutes
     save_json(out / "config.json", {"settings": CONFIG, "page_minutes_per_unit": PAGE, "tabu_choice": tuned(),
@@ -312,7 +315,7 @@ def main(argv=None) -> int:
         store = Store(out, stage)
         earlier = read_json(Path(args.like) / "runs" / f"{stage}.json", {}) if args.like else {}
         for key, job in STAGES[stage](out):
-            if store.has(key) or by_clock(stage, key) and earlier.get(key, {}).get("proven") is False:
+            if args.keys not in key or store.has(key) or by_clock(stage, key) and earlier.get(key, {}).get("proven") is False:
                 continue
             if time.time() > stop:
                 print("time is up, run again to continue")

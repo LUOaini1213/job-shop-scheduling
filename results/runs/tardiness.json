@@ -1,0 +1,734 @@
+{
+ "ft10 1.3 rules": {
+  "values": {"SPT": 4022, "LPT": 10381, "MWKR": 8149, "LWKR": 4120, "FIFO": 6917, "EDD": 3553, "WSPT": 3892, "ATC": 3553},
+  "best_rule": "EDD",
+  "best": 3553
+ },
+ "ft10 1.3 cp": {
+  "status": "FEASIBLE",
+  "proven": false,
+  "value": 1363,
+  "bound": 6,
+  "seconds": 439.74,
+  "work": 40.0,
+  "wall_limited": false
+ },
+ "ft10 1.3 tabu 0": {
+  "value": 1560,
+  "iterations": 10000,
+  "best_iteration": 5823,
+  "evaluated": 170941,
+  "seconds": 21.0
+ },
+ "ft10 1.3 tabu 1": {
+  "value": 1560,
+  "iterations": 10000,
+  "best_iteration": 9047,
+  "evaluated": 184483,
+  "seconds": 21.5
+ },
+ "ft10 1.3 tabu 2": {
+  "value": 1740,
+  "iterations": 10000,
+  "best_iteration": 4102,
+  "evaluated": 178315,
+  "seconds": 24.0
+ },
+ "ft10 1.3 tabu 3": {
+  "value": 1560,
+  "iterations": 10000,
+  "best_iteration": 6530,
+  "evaluated": 170442,
+  "seconds": 35.9
+ },
+ "ft10 1.3 tabu 4": {
+  "value": 1740,
+  "iterations": 10000,
+  "best_iteration": 773,
+  "evaluated": 190415,
+  "seconds": 19.3
+ },
+ "ft10 1.5 rules": {
+  "values": {"SPT": 2259, "LPT": 8245, "MWKR": 6068, "LWKR": 2197, "FIFO": 4916, "EDD": 1754, "WSPT": 1943, "ATC": 1714},
+  "best_rule": "ATC",
+  "best": 1714
+ },
+ "ft10 1.5 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 394,
+  "bound": 394,
+  "seconds": 44.24,
+  "work": 2.86,
+  "wall_limited": false
+ },
+ "ft10 1.5 tabu 0": {
+  "value": 394,
+  "iterations": 10000,
+  "best_iteration": 2859,
+  "evaluated": 170286,
+  "seconds": 25.8
+ },
+ "ft10 1.5 tabu 1": {
+  "value": 394,
+  "iterations": 10000,
+  "best_iteration": 310,
+  "evaluated": 165135,
+  "seconds": 27.8
+ },
+ "ft10 1.5 tabu 2": {
+  "value": 394,
+  "iterations": 10000,
+  "best_iteration": 591,
+  "evaluated": 164815,
+  "seconds": 40.6
+ },
+ "ft10 1.5 tabu 3": {
+  "value": 394,
+  "iterations": 10000,
+  "best_iteration": 663,
+  "evaluated": 168617,
+  "seconds": 64.6
+ },
+ "ft10 1.5 tabu 4": {
+  "value": 394,
+  "iterations": 10000,
+  "best_iteration": 3967,
+  "evaluated": 166850,
+  "seconds": 44.4
+ },
+ "la16 1.3 rules": {
+  "values": {"SPT": 2896, "LPT": 6857, "MWKR": 5142, "LWKR": 3040, "FIFO": 3772, "EDD": 2791, "WSPT": 2443, "ATC": 1880},
+  "best_rule": "ATC",
+  "best": 1880
+ },
+ "la16 1.3 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1169,
+  "bound": 1169,
+  "seconds": 193.08,
+  "work": 27.1,
+  "wall_limited": false
+ },
+ "la16 1.3 tabu 0": {
+  "value": 1279,
+  "iterations": 10000,
+  "best_iteration": 2967,
+  "evaluated": 179693,
+  "seconds": 37.9
+ },
+ "la16 1.3 tabu 1": {
+  "value": 1301,
+  "iterations": 10000,
+  "best_iteration": 3438,
+  "evaluated": 175249,
+  "seconds": 25.2
+ },
+ "la16 1.3 tabu 2": {
+  "value": 1259,
+  "iterations": 10000,
+  "best_iteration": 722,
+  "evaluated": 155345,
+  "seconds": 21.4
+ },
+ "la16 1.3 tabu 3": {
+  "value": 1169,
+  "iterations": 10000,
+  "best_iteration": 2415,
+  "evaluated": 154673,
+  "seconds": 35.3
+ },
+ "la16 1.3 tabu 4": {
+  "value": 1257,
+  "iterations": 10000,
+  "best_iteration": 6949,
+  "evaluated": 180000,
+  "seconds": 79.6
+ },
+ "la16 1.5 rules": {
+  "values": {"SPT": 1045, "LPT": 5323, "MWKR": 3192, "LWKR": 1542, "FIFO": 1949, "EDD": 1364, "WSPT": 918, "ATC": 643},
+  "best_rule": "ATC",
+  "best": 643
+ },
+ "la16 1.5 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 166,
+  "bound": 166,
+  "seconds": 28.49,
+  "work": 0.51,
+  "wall_limited": false
+ },
+ "la16 1.5 tabu 0": {
+  "value": 219,
+  "iterations": 10000,
+  "best_iteration": 7783,
+  "evaluated": 161670,
+  "seconds": 36.3
+ },
+ "la16 1.5 tabu 1": {
+  "value": 166,
+  "iterations": 10000,
+  "best_iteration": 4873,
+  "evaluated": 152519,
+  "seconds": 26.4
+ },
+ "la16 1.5 tabu 2": {
+  "value": 166,
+  "iterations": 10000,
+  "best_iteration": 8268,
+  "evaluated": 148374,
+  "seconds": 19.3
+ },
+ "la16 1.5 tabu 3": {
+  "value": 166,
+  "iterations": 10000,
+  "best_iteration": 2470,
+  "evaluated": 143421,
+  "seconds": 15.9
+ },
+ "la16 1.5 tabu 4": {
+  "value": 166,
+  "iterations": 10000,
+  "best_iteration": 1865,
+  "evaluated": 143671,
+  "seconds": 16.3
+ },
+ "la17 1.3 rules": {
+  "values": {"SPT": 1805, "LPT": 3553, "MWKR": 3997, "LWKR": 3294, "FIFO": 4344, "EDD": 2467, "WSPT": 1677, "ATC": 2024},
+  "best_rule": "WSPT",
+  "best": 1677
+ },
+ "la17 1.3 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 899,
+  "bound": 899,
+  "seconds": 13.08,
+  "work": 0.87,
+  "wall_limited": false
+ },
+ "la17 1.3 tabu 0": {
+  "value": 1238,
+  "iterations": 10000,
+  "best_iteration": 4718,
+  "evaluated": 173799,
+  "seconds": 26.7
+ },
+ "la17 1.3 tabu 1": {
+  "value": 1238,
+  "iterations": 10000,
+  "best_iteration": 1812,
+  "evaluated": 179584,
+  "seconds": 38.9
+ },
+ "la17 1.3 tabu 2": {
+  "value": 1299,
+  "iterations": 10000,
+  "best_iteration": 1707,
+  "evaluated": 195822,
+  "seconds": 44.4
+ },
+ "la17 1.3 tabu 3": {
+  "value": 1276,
+  "iterations": 10000,
+  "best_iteration": 7153,
+  "evaluated": 162852,
+  "seconds": 20.2
+ },
+ "la17 1.3 tabu 4": {
+  "value": 1238,
+  "iterations": 10000,
+  "best_iteration": 697,
+  "evaluated": 173868,
+  "seconds": 20.6
+ },
+ "la17 1.5 rules": {
+  "values": {"SPT": 943, "LPT": 2400, "MWKR": 2236, "LWKR": 2037, "FIFO": 2710, "EDD": 926, "WSPT": 889, "ATC": 632},
+  "best_rule": "ATC",
+  "best": 632
+ },
+ "la17 1.5 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 260,
+  "bound": 260,
+  "seconds": 2.39,
+  "work": 0.16,
+  "wall_limited": false
+ },
+ "la17 1.5 tabu 0": {
+  "value": 263,
+  "iterations": 10000,
+  "best_iteration": 9138,
+  "evaluated": 151504,
+  "seconds": 20.6
+ },
+ "la17 1.5 tabu 1": {
+  "value": 260,
+  "iterations": 10000,
+  "best_iteration": 2558,
+  "evaluated": 152114,
+  "seconds": 16.7
+ },
+ "la17 1.5 tabu 2": {
+  "value": 260,
+  "iterations": 10000,
+  "best_iteration": 698,
+  "evaluated": 153273,
+  "seconds": 21.0
+ },
+ "la17 1.5 tabu 3": {
+  "value": 260,
+  "iterations": 10000,
+  "best_iteration": 7807,
+  "evaluated": 145070,
+  "seconds": 26.7
+ },
+ "la17 1.5 tabu 4": {
+  "value": 260,
+  "iterations": 10000,
+  "best_iteration": 6459,
+  "evaluated": 152936,
+  "seconds": 23.1
+ },
+ "la18 1.3 rules": {
+  "values": {"SPT": 1799, "LPT": 4108, "MWKR": 5561, "LWKR": 1495, "FIFO": 2788, "EDD": 2056, "WSPT": 1506, "ATC": 1492},
+  "best_rule": "ATC",
+  "best": 1492
+ },
+ "la18 1.3 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 929,
+  "bound": 929,
+  "seconds": 90.31,
+  "work": 8.21,
+  "wall_limited": false
+ },
+ "la18 1.3 tabu 0": {
+  "value": 963,
+  "iterations": 10000,
+  "best_iteration": 1073,
+  "evaluated": 186502,
+  "seconds": 36.1
+ },
+ "la18 1.3 tabu 1": {
+  "value": 963,
+  "iterations": 10000,
+  "best_iteration": 1573,
+  "evaluated": 187705,
+  "seconds": 22.7
+ },
+ "la18 1.3 tabu 2": {
+  "value": 936,
+  "iterations": 10000,
+  "best_iteration": 7712,
+  "evaluated": 174648,
+  "seconds": 24.3
+ },
+ "la18 1.3 tabu 3": {
+  "value": 936,
+  "iterations": 10000,
+  "best_iteration": 1431,
+  "evaluated": 162856,
+  "seconds": 22.1
+ },
+ "la18 1.3 tabu 4": {
+  "value": 936,
+  "iterations": 10000,
+  "best_iteration": 2151,
+  "evaluated": 164066,
+  "seconds": 19.6
+ },
+ "la18 1.5 rules": {
+  "values": {"SPT": 386, "LPT": 2723, "MWKR": 3515, "LWKR": 781, "FIFO": 1370, "EDD": 856, "WSPT": 388, "ATC": 342},
+  "best_rule": "ATC",
+  "best": 342
+ },
+ "la18 1.5 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 34,
+  "bound": 34,
+  "seconds": 1.5,
+  "work": 0.12,
+  "wall_limited": false
+ },
+ "la18 1.5 tabu 0": {
+  "value": 36,
+  "iterations": 10000,
+  "best_iteration": 3383,
+  "evaluated": 145593,
+  "seconds": 23.7
+ },
+ "la18 1.5 tabu 1": {
+  "value": 36,
+  "iterations": 10000,
+  "best_iteration": 6997,
+  "evaluated": 148592,
+  "seconds": 18.7
+ },
+ "la18 1.5 tabu 2": {
+  "value": 36,
+  "iterations": 10000,
+  "best_iteration": 5886,
+  "evaluated": 147130,
+  "seconds": 22.9
+ },
+ "la18 1.5 tabu 3": {
+  "value": 34,
+  "iterations": 10000,
+  "best_iteration": 5565,
+  "evaluated": 149122,
+  "seconds": 29.1
+ },
+ "la18 1.5 tabu 4": {
+  "value": 124,
+  "iterations": 10000,
+  "best_iteration": 354,
+  "evaluated": 152143,
+  "seconds": 22.0
+ },
+ "la19 1.3 rules": {
+  "values": {"SPT": 2697, "LPT": 4308, "MWKR": 3737, "LWKR": 2526, "FIFO": 2683, "EDD": 2712, "WSPT": 2246, "ATC": 2402},
+  "best_rule": "WSPT",
+  "best": 2246
+ },
+ "la19 1.3 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 948,
+  "bound": 948,
+  "seconds": 232.9,
+  "work": 18.99,
+  "wall_limited": false
+ },
+ "la19 1.3 tabu 0": {
+  "value": 1261,
+  "iterations": 10000,
+  "best_iteration": 4217,
+  "evaluated": 175006,
+  "seconds": 24.3
+ },
+ "la19 1.3 tabu 1": {
+  "value": 1483,
+  "iterations": 10000,
+  "best_iteration": 4979,
+  "evaluated": 192820,
+  "seconds": 22.6
+ },
+ "la19 1.3 tabu 2": {
+  "value": 1468,
+  "iterations": 10000,
+  "best_iteration": 4317,
+  "evaluated": 179721,
+  "seconds": 19.3
+ },
+ "la19 1.3 tabu 3": {
+  "value": 1400,
+  "iterations": 10000,
+  "best_iteration": 9952,
+  "evaluated": 211685,
+  "seconds": 23.1
+ },
+ "la19 1.3 tabu 4": {
+  "value": 1468,
+  "iterations": 10000,
+  "best_iteration": 3443,
+  "evaluated": 182797,
+  "seconds": 42.4
+ },
+ "la19 1.5 rules": {
+  "values": {"SPT": 1033, "LPT": 2133, "MWKR": 1913, "LWKR": 938, "FIFO": 1089, "EDD": 878, "WSPT": 984, "ATC": 1086},
+  "best_rule": "EDD",
+  "best": 878
+ },
+ "la19 1.5 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 21,
+  "bound": 21,
+  "seconds": 33.48,
+  "work": 0.82,
+  "wall_limited": false
+ },
+ "la19 1.5 tabu 0": {
+  "value": 21,
+  "iterations": 10000,
+  "best_iteration": 6861,
+  "evaluated": 163700,
+  "seconds": 21.6
+ },
+ "la19 1.5 tabu 1": {
+  "value": 42,
+  "iterations": 10000,
+  "best_iteration": 9984,
+  "evaluated": 163931,
+  "seconds": 329.3
+ },
+ "la19 1.5 tabu 2": {
+  "value": 38,
+  "iterations": 10000,
+  "best_iteration": 6957,
+  "evaluated": 160959,
+  "seconds": 127.4
+ },
+ "la19 1.5 tabu 3": {
+  "value": 48,
+  "iterations": 10000,
+  "best_iteration": 9339,
+  "evaluated": 158248,
+  "seconds": 117.0
+ },
+ "la19 1.5 tabu 4": {
+  "value": 38,
+  "iterations": 10000,
+  "best_iteration": 3766,
+  "evaluated": 156241,
+  "seconds": 77.1
+ },
+ "la20 1.3 rules": {
+  "values": {"SPT": 2747, "LPT": 6948, "MWKR": 4388, "LWKR": 3124, "FIFO": 5596, "EDD": 2610, "WSPT": 2670, "ATC": 2670},
+  "best_rule": "EDD",
+  "best": 2610
+ },
+ "la20 1.3 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 805,
+  "bound": 805,
+  "seconds": 76.26,
+  "work": 4.93,
+  "wall_limited": false
+ },
+ "la20 1.3 tabu 0": {
+  "value": 1280,
+  "iterations": 10000,
+  "best_iteration": 9080,
+  "evaluated": 167475,
+  "seconds": 80.8
+ },
+ "la20 1.3 tabu 1": {
+  "value": 846,
+  "iterations": 10000,
+  "best_iteration": 9517,
+  "evaluated": 172041,
+  "seconds": 64.5
+ },
+ "la20 1.3 tabu 2": {
+  "value": 1076,
+  "iterations": 10000,
+  "best_iteration": 4833,
+  "evaluated": 171349,
+  "seconds": 104.5
+ },
+ "la20 1.3 tabu 3": {
+  "value": 1170,
+  "iterations": 10000,
+  "best_iteration": 4665,
+  "evaluated": 169607,
+  "seconds": 101.9
+ },
+ "la20 1.3 tabu 4": {
+  "value": 912,
+  "iterations": 10000,
+  "best_iteration": 8772,
+  "evaluated": 168821,
+  "seconds": 25.3
+ },
+ "la20 1.5 rules": {
+  "values": {"SPT": 1039, "LPT": 5187, "MWKR": 2530, "LWKR": 1312, "FIFO": 3483, "EDD": 946, "WSPT": 1005, "ATC": 1603},
+  "best_rule": "EDD",
+  "best": 946
+ },
+ "la20 1.5 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 0,
+  "bound": 0,
+  "seconds": 8.47,
+  "work": 0.38,
+  "wall_limited": false
+ },
+ "la20 1.5 tabu 0": {
+  "value": 1,
+  "iterations": 10000,
+  "best_iteration": 1873,
+  "evaluated": 141990,
+  "seconds": 16.8
+ },
+ "la20 1.5 tabu 1": {
+  "value": 1,
+  "iterations": 10000,
+  "best_iteration": 5415,
+  "evaluated": 138319,
+  "seconds": 15.3
+ },
+ "la20 1.5 tabu 2": {
+  "value": 1,
+  "iterations": 10000,
+  "best_iteration": 3465,
+  "evaluated": 143156,
+  "seconds": 15.4
+ },
+ "la20 1.5 tabu 3": {
+  "value": 1,
+  "iterations": 10000,
+  "best_iteration": 3373,
+  "evaluated": 144678,
+  "seconds": 20.3
+ },
+ "la20 1.5 tabu 4": {
+  "value": 1,
+  "iterations": 10000,
+  "best_iteration": 2232,
+  "evaluated": 143821,
+  "seconds": 18.4
+ },
+ "ft06 1.3 rules": {
+  "values": {"SPT": 164, "LPT": 294, "MWKR": 196, "LWKR": 106, "FIFO": 172, "EDD": 106, "WSPT": 107, "ATC": 99},
+  "best_rule": "ATC",
+  "best": 99
+ },
+ "ft06 1.3 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 52,
+  "bound": 52,
+  "seconds": 0.13,
+  "work": 0.01,
+  "wall_limited": false
+ },
+ "ft06 1.3 highs": {
+  "rows": 216,
+  "columns": 132,
+  "status": "Optimal",
+  "seconds": 7.93,
+  "nodes": 633,
+  "proven": true,
+  "value": 52,
+  "bound": 52
+ },
+ "la01 1.3 rules": {
+  "values": {"SPT": 4156, "LPT": 5430, "MWKR": 5192, "LWKR": 3378, "FIFO": 5161, "EDD": 3658, "WSPT": 3943, "ATC": 3477},
+  "best_rule": "LWKR",
+  "best": 3378
+ },
+ "la01 1.3 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 2299,
+  "bound": 2299,
+  "seconds": 6.35,
+  "work": 0.86,
+  "wall_limited": false
+ },
+ "la01 1.3 highs": {
+  "rows": 500,
+  "columns": 285,
+  "status": "Time limit reached",
+  "seconds": 120.07,
+  "nodes": 7268,
+  "proven": false,
+  "value": 3001,
+  "bound": 796
+ },
+ "la02 1.3 rules": {
+  "values": {"SPT": 2642, "LPT": 7272, "MWKR": 6383, "LWKR": 2953, "FIFO": 6241, "EDD": 2844, "WSPT": 2771, "ATC": 2677},
+  "best_rule": "SPT",
+  "best": 2642
+ },
+ "la02 1.3 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1762,
+  "bound": 1762,
+  "seconds": 37.73,
+  "work": 3.42,
+  "wall_limited": false
+ },
+ "la02 1.3 highs": {
+  "rows": 500,
+  "columns": 285,
+  "status": "Time limit reached",
+  "seconds": 120.05,
+  "nodes": 19064,
+  "proven": false,
+  "value": 2185,
+  "bound": 1179
+ },
+ "la03 1.3 rules": {
+  "values": {"SPT": 2511, "LPT": 7074, "MWKR": 6097, "LWKR": 2843, "FIFO": 5160, "EDD": 2877, "WSPT": 2599, "ATC": 2535},
+  "best_rule": "SPT",
+  "best": 2511
+ },
+ "la03 1.3 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1951,
+  "bound": 1951,
+  "seconds": 13.25,
+  "work": 1.06,
+  "wall_limited": false
+ },
+ "la03 1.3 highs": {
+  "rows": 500,
+  "columns": 285,
+  "status": "Time limit reached",
+  "seconds": 121.2,
+  "nodes": 11610,
+  "proven": false,
+  "value": 2302,
+  "bound": 971
+ },
+ "la04 1.3 rules": {
+  "values": {"SPT": 3741, "LPT": 5481, "MWKR": 6925, "LWKR": 4057, "FIFO": 5711, "EDD": 4075, "WSPT": 2625, "ATC": 3075},
+  "best_rule": "WSPT",
+  "best": 2625
+ },
+ "la04 1.3 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1917,
+  "bound": 1917,
+  "seconds": 31.2,
+  "work": 6.26,
+  "wall_limited": false
+ },
+ "la04 1.3 highs": {
+  "rows": 500,
+  "columns": 285,
+  "status": "Time limit reached",
+  "seconds": 136.18,
+  "nodes": 7849,
+  "proven": false,
+  "value": 2625,
+  "bound": 743
+ },
+ "la05 1.3 rules": {
+  "values": {"SPT": 3202, "LPT": 3851, "MWKR": 4545, "LWKR": 3534, "FIFO": 4171, "EDD": 3270, "WSPT": 2585, "ATC": 3080},
+  "best_rule": "WSPT",
+  "best": 2585
+ },
+ "la05 1.3 cp": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1878,
+  "bound": 1878,
+  "seconds": 12.62,
+  "work": 1.28,
+  "wall_limited": false
+ },
+ "la05 1.3 highs": {
+  "rows": 500,
+  "columns": 285,
+  "status": "Time limit reached",
+  "seconds": 120.02,
+  "nodes": 19907,
+  "proven": false,
+  "value": 2585,
+  "bound": 839
+ }
+}

@@ -12,7 +12,8 @@ Variables
 M only has to be as large as the row can ever need: the latest possible end of a minus the earliest
 possible start of b. Both follow from the job's own operations and from any plan already known (UB).
 A larger M is still correct, but then a fractional y (say 0.01) switches both rows off, the relaxed
-problem says nothing about the order, and the solver has to branch more.
+problem says nothing about the order. In practice HiGHS shrinks a loose M by itself during presolve,
+so both versions end up as the same problem (tests/test_exact.py checks this).
 """
 from __future__ import annotations
 

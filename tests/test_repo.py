@@ -87,6 +87,14 @@ def test_readme_is_generated_from_the_results():
     assert unsupported("gap 98765.4 and `x 99`", values) == ["98765.4"]
 
 
+def test_sentences_about_the_big_m_comparison_hold():
+    v = load_json(RES / "summary.json")["controls"]["big_m"]["variants"]
+    assert v["tight"]["nodes_on_common"] == v["loose"]["nodes_on_common"]
+    a, b = v["tight, no presolve"]["nodes"], v["loose, no presolve"]["nodes"]
+    assert a["ft06"] > b["ft06"] and a["la01"] < b["la01"]
+    assert v["tight"]["bound_gap"] < v["tight, no load rows"]["bound_gap"]
+
+
 def test_page_is_generated_from_the_results():
     import build_page
     html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")

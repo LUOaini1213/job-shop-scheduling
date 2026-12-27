@@ -153,7 +153,7 @@ function rowsTable(box,bars,u,rushJob){table(box,['作业','第几道','机器',
 let S={inst:'ft06',plan:'exact',inst2:'ft06',what:'stop 2',hours:'2',policy:'free'};
 function drawOne(){
   const I=D.instances[S.inst],p=I.plans[S.plan],bars=unpack(S.inst,p),T=Math.max(...['exact','rule'].map(k=>I.plans[k].v));
-  $('about').textContent=`${I.jobs} 个作业，${I.machines} 台机器，${I.ops.length} 道工序。${I.flexible?'一道工序有几台机器可选。':'每道工序只能在指定的机器上做。'}时间没有单位，按算例原样显示。${I.unused?`有 ${I.unused} 台机器没有任何工序能用，算例本身就是这样。`:''}`;
+  $('about').textContent=`${I.jobs} 个作业，${I.machines} 台机器，${I.ops.length} 道工序。${I.flexible?'一道工序有几台机器可选。':'每道工序只能在指定的机器上做。'}时间没有单位，按算例原样显示。${I.spare?`有 ${I.spare} 台机器没有任何工序能用，算例本身就是这样。`:''}`;
   choices($('plan'),[['exact','求解器的方案'],['rule','最好的派工规则']],S.plan,k=>{S.plan=k;drawOne()});
   const f=$('facts');f.textContent='';
   const pub=I.published[0]===I.published[1]?String(I.published[0]):`${I.published[0]} 到 ${I.published[1]} 之间`;
