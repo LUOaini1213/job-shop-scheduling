@@ -16,7 +16,8 @@ from pathlib import Path
 import run_experiments
 from common import RESULTS, ROOT, read_json, save_json
 
-BY_CLOCK = ("seconds", "wall_limited")
+# Not compared: clock times, and the solver's own effort counter, which early items were stored without.
+BY_CLOCK = ("seconds", "wall_limited", "work")
 
 
 def compare(old_dir: Path, new_dir: Path) -> dict:

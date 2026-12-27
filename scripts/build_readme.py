@@ -11,7 +11,7 @@ from jobshop.instance import FT, LA, MK
 from run_experiments import CONFIG, SMALL, TEN
 
 # Numbers in the text that are definitions, not results.
-FIXED_NUMBERS = {1.5, 2027.0}
+FIXED_NUMBERS = {1.5, 0.01, 2000.0}
 
 
 def pct(x, d=1):
@@ -31,6 +31,8 @@ def results_page(s):
     out = ["# 每个算例的结果", "",
            "由 `scripts/build_readme.py` 从 `results/summary.json` 生成。公布值的出处见 [sources.md](sources.md)。", "",
            "「是」表示求解器证明了没有更好的方案；「否」表示限时或限步数内没有证明，这时括号里是它给出的下界。", "",
+           "规则的名字：SPT 用时最短的先做，LPT 用时最长的先做，MWKR 所属作业剩余工作最多的先做，LWKR 剩余工作最少的先做，"
+           "FIFO 等得最久的先做，EDD 交货期最早的先做，WSPT 单位时间重要程度最高的先做，ATC 在 WSPT 的基础上再看离交货期还有多少宽裕。", "",
            "| 算例 | 作业 × 机器 | 公布值 | 最好的规则 | 约束规划 | 证明最优 | 整数规划 HiGHS | 证明最优 | 禁忌搜索平均 | 最好 | 最差 | 平均差距 |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     yes = lambda ok, b: "是" if ok else f"否（{b}）"

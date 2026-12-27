@@ -53,6 +53,7 @@ def static(pub):
             "cp_not_proven": [n for n in names if not table[n]["cp_proven"]],
             "highs_proven": sum(table[n]["highs_proven"] for n in names),
             "highs_matches_published": sum(table[n]["highs"] == table[n]["published"][1] for n in names),
+            "highs_bound_is_optimal": sum(table[n]["highs_bound"] == table[n]["published"][1] for n in names),
             "rule_gap": r1(gap(lambda t: t["rule_value"])),
             "tabu_gap": r2(mean(100 * (exact_mean(n) / table[n]["published"][1] - 1) for n in names)),
             "tabu_gap_best_seed": r2(gap(lambda t: t["tabu_best"])), "tabu_gap_worst_seed": r2(gap(lambda t: t["tabu_worst"])),

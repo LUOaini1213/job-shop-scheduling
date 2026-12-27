@@ -115,3 +115,22 @@ def test_mutation_patterns_still_match_the_code():
         assert (ROOT / rel).read_text(encoding="utf-8").count(old) == 1, what
         assert old != new
     assert len(mod["MUTANTS"]) == load_json(RES / "mutation.json")["total"]
+
+
+def test_comparison_of_two_runs_notices_any_change(tmp_path):
+    import shutil
+    from reproduce import compare
+    for part in ("runs", "schedules"):
+        (tmp_path / part).mkdir()
+        shutil.copy(RES / part / "rules.json", tmp_path / part)
+    old = tmp_path / "old"
+    shutil.copytree(tmp_path / "runs", old / "runs")
+    shutil.copytree(tmp_path / "schedules", old / "schedules")
+    assert compare(old, tmp_path)["total"]["identical"] == 53 and compare(old, tmp_path)["differences"] == []
+    runs = load_json(tmp_path / "runs" / "rules.json")
+    runs["la01"]["best"] += 1
+    (tmp_path / "runs" / "rules.json").write_text(json.dumps(runs), encoding="utf-8")
+    plans = load_json(tmp_path / "schedules" / "rules.json")
+    next(p for p in plans if p["label"] == "la02")["rows"][0][3] += 1
+    (tmp_path / "schedules" / "rules.json").write_text(json.dumps(plans), encoding="utf-8")
+    assert compare(old, tmp_path)["differences"] == ["rules: la01", "rules: la02"]
