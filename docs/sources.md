@@ -9,6 +9,7 @@
 | FT、LA 的最优值 | https://github.com/tamy0612/JSPLIB/blob/master/instances.json | 只引用数值 |
 | FT、LA 的最优值，第二处 | https://github.com/thomasWeise/jsspInstancesAndResults | 只引用数值 |
 | MK 的上下界 | https://github.com/ScheduleOpt/benchmarks ，提交 c8189605b858dcda2d6ecb743650b516e2912af5，flexible-jobshop/README.md | CC BY-SA 4.0，只引用数值并注明来源 |
+| 加权拖期的公布值 | https://research.sabanciuniv.edu/id/eprint/15624/1/jobshop_WT.pdf ，表 1（查看日期 2026-12-28） | 只引用数值 |
 
 算例的原始出处：
 

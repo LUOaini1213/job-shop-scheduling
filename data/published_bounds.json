@@ -72,6 +72,10 @@
   "mk14": [694, 694],
   "mk15": [333, 333]
  },
+ "weighted_tardiness": {
+  "1.3": {"ft10": 1363, "la16": 1169, "la17": 899, "la18": 929, "la19": 948, "la20": 805},
+  "1.5": {"ft10": 394, "la16": 166, "la17": 260, "la18": 34, "la19": 21, "la20": 0}
+ },
  "sources": {
   "job shop (ft, la)": [
    "https://github.com/tamy0612/JSPLIB/blob/master/instances.json",
@@ -79,7 +83,11 @@
   ],
   "flexible job shop (mk)": [
    "https://github.com/ScheduleOpt/benchmarks/blob/c8189605b858dcda2d6ecb743650b516e2912af5/flexible-jobshop/README.md"
+  ],
+  "weighted tardiness": [
+   "https://research.sabanciuniv.edu/id/eprint/15624/1/jobshop_WT.pdf"
   ]
  },
+ "note_weighted_tardiness": "Table 1 of K. Bulbul, A hybrid shifting bottleneck-tabu search heuristic for the job shop total weighted tardiness problem: the smaller of the column Opt. (Singer and Pinedo 1998) and the starred values the paper marks as optimal. The paper notes that some values printed in 1998 were later improved.",
  "note": "ft and la: both listed sources give the same proven optimum for all 43 instances. mk10 is still open: the source lists lower bound 189 and upper bound 192 and says a lower bound of 192 is under review."
 }
