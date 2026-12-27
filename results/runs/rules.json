@@ -1,0 +1,320 @@
+{
+ "ft06": {
+  "values": {"SPT": 88, "LPT": 77, "MWKR": 61, "LWKR": 83, "FIFO": 65},
+  "best_rule": "MWKR",
+  "best": 61,
+  "lower_bound": 52
+ },
+ "ft10": {
+  "values": {"SPT": 1074, "LPT": 1295, "MWKR": 1108, "LWKR": 1334, "FIFO": 1184},
+  "best_rule": "SPT",
+  "best": 1074,
+  "lower_bound": 796
+ },
+ "ft20": {
+  "values": {"SPT": 1267, "LPT": 1631, "MWKR": 1501, "LWKR": 1392, "FIFO": 1645},
+  "best_rule": "SPT",
+  "best": 1267,
+  "lower_bound": 1164
+ },
+ "la01": {
+  "values": {"SPT": 751, "LPT": 822, "MWKR": 735, "LWKR": 933, "FIFO": 772},
+  "best_rule": "MWKR",
+  "best": 735,
+  "lower_bound": 666
+ },
+ "la02": {
+  "values": {"SPT": 821, "LPT": 990, "MWKR": 817, "LWKR": 830, "FIFO": 830},
+  "best_rule": "MWKR",
+  "best": 817,
+  "lower_bound": 655
+ },
+ "la03": {
+  "values": {"SPT": 672, "LPT": 825, "MWKR": 696, "LWKR": 822, "FIFO": 755},
+  "best_rule": "SPT",
+  "best": 672,
+  "lower_bound": 588
+ },
+ "la04": {
+  "values": {"SPT": 711, "LPT": 818, "MWKR": 758, "LWKR": 833, "FIFO": 695},
+  "best_rule": "FIFO",
+  "best": 695,
+  "lower_bound": 567
+ },
+ "la05": {
+  "values": {"SPT": 610, "LPT": 693, "MWKR": 593, "LWKR": 766, "FIFO": 610},
+  "best_rule": "MWKR",
+  "best": 593,
+  "lower_bound": 593
+ },
+ "la06": {
+  "values": {"SPT": 1200, "LPT": 1125, "MWKR": 926, "LWKR": 1067, "FIFO": 926},
+  "best_rule": "MWKR",
+  "best": 926,
+  "lower_bound": 926
+ },
+ "la07": {
+  "values": {"SPT": 1034, "LPT": 1069, "MWKR": 970, "LWKR": 1136, "FIFO": 1088},
+  "best_rule": "MWKR",
+  "best": 970,
+  "lower_bound": 890
+ },
+ "la08": {
+  "values": {"SPT": 942, "LPT": 1035, "MWKR": 957, "LWKR": 1176, "FIFO": 980},
+  "best_rule": "SPT",
+  "best": 942,
+  "lower_bound": 863
+ },
+ "la09": {
+  "values": {"SPT": 1045, "LPT": 1183, "MWKR": 1015, "LWKR": 1334, "FIFO": 1018},
+  "best_rule": "MWKR",
+  "best": 1015,
+  "lower_bound": 951
+ },
+ "la10": {
+  "values": {"SPT": 1049, "LPT": 1132, "MWKR": 966, "LWKR": 1312, "FIFO": 1006},
+  "best_rule": "MWKR",
+  "best": 966,
+  "lower_bound": 958
+ },
+ "la11": {
+  "values": {"SPT": 1473, "LPT": 1467, "MWKR": 1268, "LWKR": 1525, "FIFO": 1272},
+  "best_rule": "MWKR",
+  "best": 1268,
+  "lower_bound": 1222
+ },
+ "la12": {
+  "values": {"SPT": 1203, "LPT": 1240, "MWKR": 1137, "LWKR": 1305, "FIFO": 1039},
+  "best_rule": "FIFO",
+  "best": 1039,
+  "lower_bound": 1039
+ },
+ "la13": {
+  "values": {"SPT": 1275, "LPT": 1230, "MWKR": 1166, "LWKR": 1354, "FIFO": 1199},
+  "best_rule": "MWKR",
+  "best": 1166,
+  "lower_bound": 1150
+ },
+ "la14": {
+  "values": {"SPT": 1427, "LPT": 1434, "MWKR": 1292, "LWKR": 1725, "FIFO": 1292},
+  "best_rule": "MWKR",
+  "best": 1292,
+  "lower_bound": 1292
+ },
+ "la15": {
+  "values": {"SPT": 1339, "LPT": 1612, "MWKR": 1343, "LWKR": 1648, "FIFO": 1587},
+  "best_rule": "SPT",
+  "best": 1339,
+  "lower_bound": 1207
+ },
+ "la16": {
+  "values": {"SPT": 1156, "LPT": 1229, "MWKR": 1054, "LWKR": 1347, "FIFO": 1180},
+  "best_rule": "MWKR",
+  "best": 1054,
+  "lower_bound": 717
+ },
+ "la17": {
+  "values": {"SPT": 924, "LPT": 1082, "MWKR": 846, "LWKR": 1203, "FIFO": 943},
+  "best_rule": "MWKR",
+  "best": 846,
+  "lower_bound": 730
+ },
+ "la18": {
+  "values": {"SPT": 981, "LPT": 1114, "MWKR": 970, "LWKR": 1154, "FIFO": 1049},
+  "best_rule": "MWKR",
+  "best": 970,
+  "lower_bound": 663
+ },
+ "la19": {
+  "values": {"SPT": 940, "LPT": 1062, "MWKR": 1013, "LWKR": 986, "FIFO": 983},
+  "best_rule": "SPT",
+  "best": 940,
+  "lower_bound": 685
+ },
+ "la20": {
+  "values": {"SPT": 1000, "LPT": 1272, "MWKR": 964, "LWKR": 1232, "FIFO": 1272},
+  "best_rule": "MWKR",
+  "best": 964,
+  "lower_bound": 780
+ },
+ "la21": {
+  "values": {"SPT": 1324, "LPT": 1451, "MWKR": 1264, "LWKR": 1518, "FIFO": 1265},
+  "best_rule": "MWKR",
+  "best": 1264,
+  "lower_bound": 954
+ },
+ "la22": {
+  "values": {"SPT": 1180, "LPT": 1315, "MWKR": 1079, "LWKR": 1589, "FIFO": 1312},
+  "best_rule": "MWKR",
+  "best": 1079,
+  "lower_bound": 913
+ },
+ "la23": {
+  "values": {"SPT": 1162, "LPT": 1302, "MWKR": 1185, "LWKR": 1374, "FIFO": 1354},
+  "best_rule": "SPT",
+  "best": 1162,
+  "lower_bound": 1032
+ },
+ "la24": {
+  "values": {"SPT": 1203, "LPT": 1245, "MWKR": 1101, "LWKR": 1214, "FIFO": 1141},
+  "best_rule": "MWKR",
+  "best": 1101,
+  "lower_bound": 872
+ },
+ "la25": {
+  "values": {"SPT": 1449, "LPT": 1374, "MWKR": 1166, "LWKR": 1487, "FIFO": 1283},
+  "best_rule": "MWKR",
+  "best": 1166,
+  "lower_bound": 872
+ },
+ "la26": {
+  "values": {"SPT": 1498, "LPT": 1643, "MWKR": 1435, "LWKR": 1606, "FIFO": 1372},
+  "best_rule": "FIFO",
+  "best": 1372,
+  "lower_bound": 1218
+ },
+ "la27": {
+  "values": {"SPT": 1784, "LPT": 1644, "MWKR": 1442, "LWKR": 1728, "FIFO": 1644},
+  "best_rule": "MWKR",
+  "best": 1442,
+  "lower_bound": 1235
+ },
+ "la28": {
+  "values": {"SPT": 1610, "LPT": 1844, "MWKR": 1487, "LWKR": 1750, "FIFO": 1474},
+  "best_rule": "FIFO",
+  "best": 1474,
+  "lower_bound": 1216
+ },
+ "la29": {
+  "values": {"SPT": 1556, "LPT": 1720, "MWKR": 1337, "LWKR": 1665, "FIFO": 1540},
+  "best_rule": "MWKR",
+  "best": 1337,
+  "lower_bound": 1105
+ },
+ "la30": {
+  "values": {"SPT": 1792, "LPT": 1953, "MWKR": 1534, "LWKR": 2067, "FIFO": 1648},
+  "best_rule": "MWKR",
+  "best": 1534,
+  "lower_bound": 1355
+ },
+ "la31": {
+  "values": {"SPT": 1951, "LPT": 2245, "MWKR": 1931, "LWKR": 2322, "FIFO": 1918},
+  "best_rule": "FIFO",
+  "best": 1918,
+  "lower_bound": 1784
+ },
+ "la32": {
+  "values": {"SPT": 2165, "LPT": 2470, "MWKR": 1875, "LWKR": 2341, "FIFO": 2110},
+  "best_rule": "MWKR",
+  "best": 1875,
+  "lower_bound": 1850
+ },
+ "la33": {
+  "values": {"SPT": 1901, "LPT": 2297, "MWKR": 1875, "LWKR": 2125, "FIFO": 1873},
+  "best_rule": "FIFO",
+  "best": 1873,
+  "lower_bound": 1719
+ },
+ "la34": {
+  "values": {"SPT": 2070, "LPT": 2330, "MWKR": 1935, "LWKR": 2223, "FIFO": 1925},
+  "best_rule": "FIFO",
+  "best": 1925,
+  "lower_bound": 1721
+ },
+ "la35": {
+  "values": {"SPT": 2118, "LPT": 2349, "MWKR": 2118, "LWKR": 2316, "FIFO": 2142},
+  "best_rule": "SPT",
+  "best": 2118,
+  "lower_bound": 1888
+ },
+ "la36": {
+  "values": {"SPT": 1799, "LPT": 1737, "MWKR": 1510, "LWKR": 1899, "FIFO": 1516},
+  "best_rule": "MWKR",
+  "best": 1510,
+  "lower_bound": 1098
+ },
+ "la37": {
+  "values": {"SPT": 1655, "LPT": 1944, "MWKR": 1588, "LWKR": 1996, "FIFO": 1873},
+  "best_rule": "MWKR",
+  "best": 1588,
+  "lower_bound": 1187
+ },
+ "la38": {
+  "values": {"SPT": 1404, "LPT": 1732, "MWKR": 1421, "LWKR": 1820, "FIFO": 1475},
+  "best_rule": "SPT",
+  "best": 1404,
+  "lower_bound": 943
+ },
+ "la39": {
+  "values": {"SPT": 1534, "LPT": 1625, "MWKR": 1500, "LWKR": 1586, "FIFO": 1532},
+  "best_rule": "MWKR",
+  "best": 1500,
+  "lower_bound": 1137
+ },
+ "la40": {
+  "values": {"SPT": 1476, "LPT": 1822, "MWKR": 1440, "LWKR": 1570, "FIFO": 1531},
+  "best_rule": "MWKR",
+  "best": 1440,
+  "lower_bound": 1069
+ },
+ "mk01": {
+  "values": {"SPT": 51, "LPT": 50, "MWKR": 44, "LWKR": 51, "FIFO": 45},
+  "best_rule": "MWKR",
+  "best": 44,
+  "lower_bound": 26
+ },
+ "mk02": {
+  "values": {"SPT": 34, "LPT": 34, "MWKR": 31, "LWKR": 34, "FIFO": 32},
+  "best_rule": "MWKR",
+  "best": 31,
+  "lower_bound": 24
+ },
+ "mk03": {
+  "values": {"SPT": 296, "LPT": 248, "MWKR": 231, "LWKR": 306, "FIFO": 222},
+  "best_rule": "FIFO",
+  "best": 222,
+  "lower_bound": 102
+ },
+ "mk04": {
+  "values": {"SPT": 86, "LPT": 111, "MWKR": 76, "LWKR": 134, "FIFO": 81},
+  "best_rule": "MWKR",
+  "best": 76,
+  "lower_bound": 41
+ },
+ "mk05": {
+  "values": {"SPT": 247, "LPT": 214, "MWKR": 196, "LWKR": 226, "FIFO": 181},
+  "best_rule": "FIFO",
+  "best": 181,
+  "lower_bound": 168
+ },
+ "mk06": {
+  "values": {"SPT": 75, "LPT": 78, "MWKR": 78, "LWKR": 78, "FIFO": 71},
+  "best_rule": "FIFO",
+  "best": 71,
+  "lower_bound": 33
+ },
+ "mk07": {
+  "values": {"SPT": 204, "LPT": 186, "MWKR": 155, "LWKR": 183, "FIFO": 159},
+  "best_rule": "MWKR",
+  "best": 155,
+  "lower_bound": 130
+ },
+ "mk08": {
+  "values": {"SPT": 610, "LPT": 660, "MWKR": 523, "LWKR": 606, "FIFO": 523},
+  "best_rule": "MWKR",
+  "best": 523,
+  "lower_bound": 249
+ },
+ "mk09": {
+  "values": {"SPT": 396, "LPT": 377, "MWKR": 334, "LWKR": 410, "FIFO": 345},
+  "best_rule": "MWKR",
+  "best": 334,
+  "lower_bound": 221
+ },
+ "mk10": {
+  "values": {"SPT": 337, "LPT": 308, "MWKR": 262, "LWKR": 318, "FIFO": 310},
+  "best_rule": "MWKR",
+  "best": 262,
+  "lower_bound": 124
+ }
+}

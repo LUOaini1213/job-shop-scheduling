@@ -1,0 +1,35 @@
+{
+ "settings": {
+  "highs_seconds": 120,
+  "copt_seconds": 600,
+  "cp_work": 40.0,
+  "cp_work_flexible": 15.0,
+  "threads": 2,
+  "seeds": [0, 1, 2, 3, 4],
+  "tabu_iterations": {"job shop": 40000, "flexible": 3000, "tardiness": 10000},
+  "big_m_seconds": 60,
+  "replan_instances": ["ft10", "la16", "la17", "la18", "la19", "la20", "mk01", "mk02", "mk03", "mk04", "mk05"],
+  "replan_events_per_kind": 2,
+  "replan_prices": [0, 1, 5],
+  "replan_work": 10.0,
+  "tightness": ["1.3", "1.5"]
+ },
+ "page_minutes_per_unit": {
+  "ft06": 10,
+  "la01": 1,
+  "la16": 1,
+  "mk01": 15
+ },
+ "tabu_choice": {
+  "job shop": {"neighbourhood": "N7", "tenure": 8, "stall": 1000},
+  "flexible": {"tenure": 45, "stall": 200}
+ },
+ "environment": {
+  "processor": "Intel Core i7-11370H, 4 cores, 16 GB, shared with other running jobs",
+  "system": "Windows 10",
+  "python": "3.11.5",
+  "highspy": "1.16.1",
+  "ortools": "9.15.6755",
+  "coptpy": "9.0.1"
+ }
+}

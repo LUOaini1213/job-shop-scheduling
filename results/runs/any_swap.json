@@ -1,0 +1,182 @@
+{
+ "ft10 0": {
+  "value": 1017,
+  "iterations": 40000,
+  "best_iteration": 11002,
+  "evaluated": 320000
+ },
+ "ft10 1": {
+  "value": 1036,
+  "iterations": 40000,
+  "best_iteration": 15001,
+  "evaluated": 320000
+ },
+ "ft10 2": {
+  "value": 1049,
+  "iterations": 40000,
+  "best_iteration": 32004,
+  "evaluated": 320000
+ },
+ "ft10 3": {
+  "value": 1037,
+  "iterations": 40000,
+  "best_iteration": 13001,
+  "evaluated": 320000
+ },
+ "ft10 4": {
+  "value": 1047,
+  "iterations": 40000,
+  "best_iteration": 29003,
+  "evaluated": 320000
+ },
+ "la16 0": {
+  "value": 1054,
+  "iterations": 40000,
+  "best_iteration": 0,
+  "evaluated": 320000
+ },
+ "la16 1": {
+  "value": 1054,
+  "iterations": 40000,
+  "best_iteration": 0,
+  "evaluated": 320000
+ },
+ "la16 2": {
+  "value": 1050,
+  "iterations": 40000,
+  "best_iteration": 35001,
+  "evaluated": 320000
+ },
+ "la16 3": {
+  "value": 1048,
+  "iterations": 40000,
+  "best_iteration": 6001,
+  "evaluated": 320000
+ },
+ "la16 4": {
+  "value": 1054,
+  "iterations": 40000,
+  "best_iteration": 0,
+  "evaluated": 320000
+ },
+ "la17 0": {
+  "value": 831,
+  "iterations": 40000,
+  "best_iteration": 1,
+  "evaluated": 320000
+ },
+ "la17 1": {
+  "value": 819,
+  "iterations": 40000,
+  "best_iteration": 35013,
+  "evaluated": 320000
+ },
+ "la17 2": {
+  "value": 830,
+  "iterations": 40000,
+  "best_iteration": 13002,
+  "evaluated": 320000
+ },
+ "la17 3": {
+  "value": 830,
+  "iterations": 40000,
+  "best_iteration": 16004,
+  "evaluated": 320000
+ },
+ "la17 4": {
+  "value": 831,
+  "iterations": 40000,
+  "best_iteration": 3,
+  "evaluated": 320000
+ },
+ "la18 0": {
+  "value": 958,
+  "iterations": 40000,
+  "best_iteration": 20002,
+  "evaluated": 320000
+ },
+ "la18 1": {
+  "value": 942,
+  "iterations": 40000,
+  "best_iteration": 24002,
+  "evaluated": 320000
+ },
+ "la18 2": {
+  "value": 932,
+  "iterations": 40000,
+  "best_iteration": 33010,
+  "evaluated": 320000
+ },
+ "la18 3": {
+  "value": 945,
+  "iterations": 40000,
+  "best_iteration": 25005,
+  "evaluated": 320000
+ },
+ "la18 4": {
+  "value": 945,
+  "iterations": 40000,
+  "best_iteration": 17003,
+  "evaluated": 320000
+ },
+ "la19 0": {
+  "value": 923,
+  "iterations": 40000,
+  "best_iteration": 23001,
+  "evaluated": 320000
+ },
+ "la19 1": {
+  "value": 925,
+  "iterations": 40000,
+  "best_iteration": 17001,
+  "evaluated": 320000
+ },
+ "la19 2": {
+  "value": 922,
+  "iterations": 40000,
+  "best_iteration": 7001,
+  "evaluated": 320000
+ },
+ "la19 3": {
+  "value": 922,
+  "iterations": 40000,
+  "best_iteration": 12001,
+  "evaluated": 320000
+ },
+ "la19 4": {
+  "value": 911,
+  "iterations": 40000,
+  "best_iteration": 2001,
+  "evaluated": 320000
+ },
+ "la20 0": {
+  "value": 964,
+  "iterations": 40000,
+  "best_iteration": 0,
+  "evaluated": 320000
+ },
+ "la20 1": {
+  "value": 964,
+  "iterations": 40000,
+  "best_iteration": 0,
+  "evaluated": 320000
+ },
+ "la20 2": {
+  "value": 964,
+  "iterations": 40000,
+  "best_iteration": 0,
+  "evaluated": 320000
+ },
+ "la20 3": {
+  "value": 964,
+  "iterations": 40000,
+  "best_iteration": 0,
+  "evaluated": 320000
+ },
+ "la20 4": {
+  "value": 964,
+  "iterations": 40000,
+  "best_iteration": 0,
+  "evaluated": 320000
+ }
+}

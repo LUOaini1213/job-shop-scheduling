@@ -3,7 +3,8 @@
     python scripts/reproduce.py [--dir DIR] [--minutes M]     resumable; writes results/rerun_check.json
 
 Rules, CP-SAT, tabu search and re-planning are limited by step counts, not by the clock, so they must come
-out identical, plans included. HiGHS stops by the clock: only values proven optimal in both runs are compared.
+out identical, plans included. HiGHS stops by the clock: what it did not prove the first time is not run again,
+and of the rest only the values proven in both runs are compared.
 """
 from __future__ import annotations
 
@@ -27,8 +28,10 @@ def compare(old_dir: Path, new_dir: Path) -> dict:
         n = {"items": len(old), "identical": 0, "same_proven_value": 0, "stopped_by_clock": 0, "different": 0}
         for key, a in old.items():
             b = new.get(key)
-            clock = stage in ("highs", "big_m", "copt") or key.endswith(" highs")
-            if b is None:
+            clock = run_experiments.by_clock(stage, key)
+            if clock and a.get("proven") is False:
+                kind = "stopped_by_clock"
+            elif b is None:
                 kind = "different"
             elif not clock:
                 strip = lambda r: {k: v for k, v in r.items() if k not in BY_CLOCK}
@@ -51,7 +54,7 @@ def main() -> int:
     ap.add_argument("--dir", default=str(ROOT / "local" / "rerun"))
     ap.add_argument("--minutes", type=float, default=1e9)
     args = ap.parse_args()
-    code = run_experiments.main(["--out", args.dir, "--minutes", str(args.minutes)])
+    code = run_experiments.main(["--out", args.dir, "--minutes", str(args.minutes), "--like", str(RESULTS)])
     if code:
         return code
     res = compare(RESULTS, Path(args.dir))

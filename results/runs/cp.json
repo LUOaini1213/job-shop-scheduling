@@ -1,0 +1,479 @@
+{
+ "ft06": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 55,
+  "bound": 55,
+  "seconds": 0.1,
+  "work": 0.0,
+  "wall_limited": false
+ },
+ "ft10": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 930,
+  "bound": 930,
+  "seconds": 3.43,
+  "work": 0.32,
+  "wall_limited": false
+ },
+ "ft20": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1165,
+  "bound": 1165,
+  "seconds": 3.83,
+  "work": 0.36,
+  "wall_limited": false
+ },
+ "la01": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 666,
+  "bound": 666,
+  "seconds": 0.17,
+  "work": 0.01,
+  "wall_limited": false
+ },
+ "la02": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 655,
+  "bound": 655,
+  "seconds": 0.38,
+  "work": 0.03,
+  "wall_limited": false
+ },
+ "la03": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 597,
+  "bound": 597,
+  "seconds": 0.3,
+  "work": 0.03,
+  "wall_limited": false
+ },
+ "la04": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 590,
+  "bound": 590,
+  "seconds": 0.26,
+  "work": 0.02,
+  "wall_limited": false
+ },
+ "la05": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 593,
+  "bound": 593,
+  "seconds": 0.09,
+  "work": 0.0,
+  "wall_limited": false
+ },
+ "la06": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 926,
+  "bound": 926,
+  "seconds": 0.17,
+  "work": 0.01,
+  "wall_limited": false
+ },
+ "la07": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 890,
+  "bound": 890,
+  "seconds": 0.9,
+  "work": 0.09,
+  "wall_limited": false
+ },
+ "la08": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 863,
+  "bound": 863,
+  "seconds": 0.63,
+  "work": 0.06,
+  "wall_limited": false
+ },
+ "la09": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 951,
+  "bound": 951,
+  "seconds": 0.31,
+  "work": 0.02,
+  "wall_limited": false
+ },
+ "la10": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 958,
+  "bound": 958,
+  "seconds": 0.22,
+  "work": 0.02,
+  "wall_limited": false
+ },
+ "la11": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1222,
+  "bound": 1222,
+  "seconds": 0.67,
+  "work": 0.06,
+  "wall_limited": false
+ },
+ "la12": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1039,
+  "bound": 1039,
+  "seconds": 0.5,
+  "work": 0.04,
+  "wall_limited": false
+ },
+ "la13": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1150,
+  "bound": 1150,
+  "seconds": 0.71,
+  "work": 0.05,
+  "wall_limited": false
+ },
+ "la14": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1292,
+  "bound": 1292,
+  "seconds": 0.43,
+  "work": 0.02,
+  "wall_limited": false
+ },
+ "la15": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1207,
+  "bound": 1207,
+  "seconds": 2.24,
+  "work": 0.23,
+  "wall_limited": false
+ },
+ "la16": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 945,
+  "bound": 945,
+  "seconds": 0.68,
+  "work": 0.06,
+  "wall_limited": false
+ },
+ "la17": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 784,
+  "bound": 784,
+  "seconds": 0.57,
+  "work": 0.04,
+  "wall_limited": false
+ },
+ "la18": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 848,
+  "bound": 848,
+  "seconds": 1.25,
+  "work": 0.1,
+  "wall_limited": false
+ },
+ "la19": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 842,
+  "bound": 842,
+  "seconds": 1.31,
+  "work": 0.18,
+  "wall_limited": false
+ },
+ "la20": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 902,
+  "bound": 902,
+  "seconds": 0.63,
+  "work": 0.05,
+  "wall_limited": false
+ },
+ "la21": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1046,
+  "bound": 1046,
+  "seconds": 63.52,
+  "work": 8.85,
+  "wall_limited": false
+ },
+ "la22": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 927,
+  "bound": 927,
+  "seconds": 4.3,
+  "work": 0.41,
+  "wall_limited": false
+ },
+ "la23": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1032,
+  "bound": 1032,
+  "seconds": 3.22,
+  "work": 0.33,
+  "wall_limited": false
+ },
+ "la24": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 935,
+  "bound": 935,
+  "seconds": 15.57,
+  "work": 1.88,
+  "wall_limited": false
+ },
+ "la25": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 977,
+  "bound": 977,
+  "seconds": 22.31,
+  "work": 3.68,
+  "wall_limited": false
+ },
+ "la26": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1218,
+  "bound": 1218,
+  "seconds": 7.37,
+  "work": 1.07,
+  "wall_limited": false
+ },
+ "la27": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1235,
+  "bound": 1235,
+  "seconds": 56.63,
+  "work": 8.69,
+  "wall_limited": false
+ },
+ "la28": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1216,
+  "bound": 1216,
+  "seconds": 10.86,
+  "work": 1.7,
+  "wall_limited": false
+ },
+ "la29": {
+  "status": "FEASIBLE",
+  "proven": false,
+  "value": 1167,
+  "bound": 1114,
+  "seconds": 326.94,
+  "work": 40.0,
+  "wall_limited": false
+ },
+ "la30": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1355,
+  "bound": 1355,
+  "seconds": 5.95,
+  "work": 0.85,
+  "wall_limited": false
+ },
+ "la31": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1784,
+  "bound": 1784,
+  "seconds": 19.67,
+  "work": 2.2,
+  "wall_limited": false
+ },
+ "la32": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1850,
+  "bound": 1850,
+  "seconds": 10.76,
+  "work": 0.65,
+  "wall_limited": false
+ },
+ "la33": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1719,
+  "bound": 1719,
+  "seconds": 31.71,
+  "work": 2.71,
+  "wall_limited": false
+ },
+ "la34": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1721,
+  "bound": 1721,
+  "seconds": 34.64,
+  "work": 3.63,
+  "wall_limited": false
+ },
+ "la35": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1888,
+  "bound": 1888,
+  "seconds": 18.03,
+  "work": 2.21,
+  "wall_limited": false
+ },
+ "la36": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1268,
+  "bound": 1268,
+  "seconds": 14.79,
+  "work": 1.73,
+  "wall_limited": false
+ },
+ "la37": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1397,
+  "bound": 1397,
+  "seconds": 7.76,
+  "work": 0.98,
+  "wall_limited": false
+ },
+ "la38": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1196,
+  "bound": 1196,
+  "seconds": 71.57,
+  "work": 15.41,
+  "wall_limited": false
+ },
+ "la39": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1233,
+  "bound": 1233,
+  "seconds": 8.9,
+  "work": 1.39,
+  "wall_limited": false
+ },
+ "la40": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 1222,
+  "bound": 1222,
+  "seconds": 40.52,
+  "work": 6.52,
+  "wall_limited": false
+ },
+ "mk01": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 40,
+  "bound": 40,
+  "seconds": 0.74,
+  "work": 0.05,
+  "wall_limited": false
+ },
+ "mk02": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 26,
+  "bound": 26,
+  "seconds": 19.99,
+  "work": 3.44,
+  "wall_limited": false
+ },
+ "mk03": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 204,
+  "bound": 204,
+  "seconds": 14.89,
+  "work": 1.23,
+  "wall_limited": false
+ },
+ "mk04": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 60,
+  "bound": 60,
+  "seconds": 6.9,
+  "work": 0.84,
+  "wall_limited": false
+ },
+ "mk05": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 172,
+  "bound": 172,
+  "seconds": 28.39,
+  "work": 4.62,
+  "wall_limited": false
+ },
+ "mk07": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 139,
+  "bound": 139,
+  "seconds": 26.29,
+  "work": 4.13,
+  "wall_limited": false
+ },
+ "mk08": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 523,
+  "bound": 523,
+  "seconds": 15.27,
+  "work": 1.01,
+  "wall_limited": false
+ },
+ "mk06": {
+  "status": "FEASIBLE",
+  "proven": false,
+  "value": 59,
+  "bound": 48,
+  "seconds": 283.31,
+  "work": 16.22,
+  "wall_limited": false
+ },
+ "mk09": {
+  "status": "OPTIMAL",
+  "proven": true,
+  "value": 307,
+  "bound": 307,
+  "seconds": 59.94,
+  "work": 3.6,
+  "wall_limited": false
+ },
+ "mk10": {
+  "status": "FEASIBLE",
+  "proven": false,
+  "value": 212,
+  "bound": 188,
+  "seconds": 431.97,
+  "work": 17.03,
+  "wall_limited": false
+ }
+}

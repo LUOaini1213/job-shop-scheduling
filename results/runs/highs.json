@@ -1,0 +1,532 @@
+{
+ "ft06": {
+  "rows": 222,
+  "columns": 127,
+  "status": "Optimal",
+  "seconds": 4.89,
+  "nodes": 103,
+  "proven": true,
+  "value": 55,
+  "bound": 55
+ },
+ "ft10": {
+  "rows": 1010,
+  "columns": 551,
+  "status": "Time limit reached",
+  "seconds": 121.02,
+  "nodes": 6791,
+  "proven": false,
+  "value": 1074,
+  "bound": 796
+ },
+ "ft20": {
+  "rows": 2005,
+  "columns": 1051,
+  "status": "Time limit reached",
+  "seconds": 120.26,
+  "nodes": 3165,
+  "proven": false,
+  "value": 1267,
+  "bound": 1164
+ },
+ "la01": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Optimal",
+  "seconds": 27.14,
+  "nodes": 3380,
+  "proven": true,
+  "value": 666,
+  "bound": 666
+ },
+ "la02": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 120.04,
+  "nodes": 6535,
+  "proven": false,
+  "value": 708,
+  "bound": 655
+ },
+ "la03": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 120.06,
+  "nodes": 17080,
+  "proven": false,
+  "value": 641,
+  "bound": 588
+ },
+ "la04": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 120.35,
+  "nodes": 14490,
+  "proven": false,
+  "value": 590,
+  "bound": 567
+ },
+ "la05": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Optimal",
+  "seconds": 0.2,
+  "nodes": 0,
+  "proven": true,
+  "value": 593,
+  "bound": 593
+ },
+ "la06": {
+  "rows": 1130,
+  "columns": 601,
+  "status": "Optimal",
+  "seconds": 0.34,
+  "nodes": 0,
+  "proven": true,
+  "value": 926,
+  "bound": 926
+ },
+ "la07": {
+  "rows": 1130,
+  "columns": 601,
+  "status": "Time limit reached",
+  "seconds": 120.2,
+  "nodes": 1260,
+  "proven": false,
+  "value": 970,
+  "bound": 890
+ },
+ "la08": {
+  "rows": 1130,
+  "columns": 601,
+  "status": "Time limit reached",
+  "seconds": 120.04,
+  "nodes": 6082,
+  "proven": false,
+  "value": 910,
+  "bound": 863
+ },
+ "la09": {
+  "rows": 1130,
+  "columns": 601,
+  "status": "Time limit reached",
+  "seconds": 120.04,
+  "nodes": 17694,
+  "proven": false,
+  "value": 990,
+  "bound": 951
+ },
+ "la10": {
+  "rows": 1130,
+  "columns": 601,
+  "status": "Optimal",
+  "seconds": 15.55,
+  "nodes": 1899,
+  "proven": true,
+  "value": 958,
+  "bound": 958
+ },
+ "la11": {
+  "rows": 2005,
+  "columns": 1051,
+  "status": "Time limit reached",
+  "seconds": 120.15,
+  "nodes": 5060,
+  "proven": false,
+  "value": 1268,
+  "bound": 1222
+ },
+ "la12": {
+  "rows": 2005,
+  "columns": 1051,
+  "status": "Optimal",
+  "seconds": 0.14,
+  "nodes": 0,
+  "proven": true,
+  "value": 1039,
+  "bound": 1039
+ },
+ "la13": {
+  "rows": 2005,
+  "columns": 1051,
+  "status": "Time limit reached",
+  "seconds": 120.11,
+  "nodes": 3096,
+  "proven": false,
+  "value": 1166,
+  "bound": 1150
+ },
+ "la14": {
+  "rows": 2005,
+  "columns": 1051,
+  "status": "Optimal",
+  "seconds": 0.08,
+  "nodes": 0,
+  "proven": true,
+  "value": 1292,
+  "bound": 1292
+ },
+ "la15": {
+  "rows": 2005,
+  "columns": 1051,
+  "status": "Time limit reached",
+  "seconds": 122.35,
+  "nodes": 3411,
+  "proven": false,
+  "value": 1336,
+  "bound": 1207
+ },
+ "la16": {
+  "rows": 1010,
+  "columns": 551,
+  "status": "Time limit reached",
+  "seconds": 126.75,
+  "nodes": 715,
+  "proven": false,
+  "value": 1045,
+  "bound": 776
+ },
+ "la17": {
+  "rows": 1010,
+  "columns": 551,
+  "status": "Time limit reached",
+  "seconds": 120.14,
+  "nodes": 821,
+  "proven": false,
+  "value": 844,
+  "bound": 730
+ },
+ "la18": {
+  "rows": 1010,
+  "columns": 551,
+  "status": "Time limit reached",
+  "seconds": 121.77,
+  "nodes": 5355,
+  "proven": false,
+  "value": 937,
+  "bound": 736
+ },
+ "la19": {
+  "rows": 1010,
+  "columns": 551,
+  "status": "Time limit reached",
+  "seconds": 121.57,
+  "nodes": 2429,
+  "proven": false,
+  "value": 891,
+  "bound": 700
+ },
+ "la20": {
+  "rows": 1010,
+  "columns": 551,
+  "status": "Time limit reached",
+  "seconds": 120.07,
+  "nodes": 4384,
+  "proven": false,
+  "value": 920,
+  "bound": 814
+ },
+ "la21": {
+  "rows": 2260,
+  "columns": 1201,
+  "status": "Time limit reached",
+  "seconds": 122.06,
+  "nodes": 2629,
+  "proven": false,
+  "value": 1205,
+  "bound": 954
+ },
+ "la22": {
+  "rows": 2260,
+  "columns": 1201,
+  "status": "Time limit reached",
+  "seconds": 120.21,
+  "nodes": 1217,
+  "proven": false,
+  "value": 1079,
+  "bound": 913
+ },
+ "la23": {
+  "rows": 2260,
+  "columns": 1201,
+  "status": "Time limit reached",
+  "seconds": 120.42,
+  "nodes": 1011,
+  "proven": false,
+  "value": 1162,
+  "bound": 1032
+ },
+ "la24": {
+  "rows": 2260,
+  "columns": 1201,
+  "status": "Time limit reached",
+  "seconds": 122.54,
+  "nodes": 1142,
+  "proven": false,
+  "value": 1101,
+  "bound": 872
+ },
+ "la25": {
+  "rows": 2260,
+  "columns": 1201,
+  "status": "Time limit reached",
+  "seconds": 120.3,
+  "nodes": 1922,
+  "proven": false,
+  "value": 1164,
+  "bound": 872
+ },
+ "la26": {
+  "rows": 4010,
+  "columns": 2101,
+  "status": "Time limit reached",
+  "seconds": 120.79,
+  "nodes": 921,
+  "proven": false,
+  "value": 1372,
+  "bound": 1218
+ },
+ "la27": {
+  "rows": 4010,
+  "columns": 2101,
+  "status": "Time limit reached",
+  "seconds": 121.22,
+  "nodes": 498,
+  "proven": false,
+  "value": 1442,
+  "bound": 1235
+ },
+ "la28": {
+  "rows": 4010,
+  "columns": 2101,
+  "status": "Time limit reached",
+  "seconds": 120.53,
+  "nodes": 1,
+  "proven": false,
+  "value": 1474,
+  "bound": 1216
+ },
+ "la29": {
+  "rows": 4010,
+  "columns": 2101,
+  "status": "Time limit reached",
+  "seconds": 120.89,
+  "nodes": 713,
+  "proven": false,
+  "value": 1337,
+  "bound": 1105
+ },
+ "la30": {
+  "rows": 4010,
+  "columns": 2101,
+  "status": "Time limit reached",
+  "seconds": 146.97,
+  "nodes": 647,
+  "proven": false,
+  "value": 1534,
+  "bound": 1355
+ },
+ "la31": {
+  "rows": 9010,
+  "columns": 4651,
+  "status": "Time limit reached",
+  "seconds": 120.61,
+  "nodes": 323,
+  "proven": false,
+  "value": 1918,
+  "bound": 1784
+ },
+ "la32": {
+  "rows": 9010,
+  "columns": 4651,
+  "status": "Time limit reached",
+  "seconds": 120.36,
+  "nodes": 612,
+  "proven": false,
+  "value": 1875,
+  "bound": 1850
+ },
+ "la33": {
+  "rows": 9010,
+  "columns": 4651,
+  "status": "Time limit reached",
+  "seconds": 120.23,
+  "nodes": 326,
+  "proven": false,
+  "value": 1873,
+  "bound": 1719
+ },
+ "la34": {
+  "rows": 9010,
+  "columns": 4651,
+  "status": "Time limit reached",
+  "seconds": 120.53,
+  "nodes": 427,
+  "proven": false,
+  "value": 1925,
+  "bound": 1721
+ },
+ "la35": {
+  "rows": 9010,
+  "columns": 4651,
+  "status": "Time limit reached",
+  "seconds": 120.43,
+  "nodes": 366,
+  "proven": false,
+  "value": 2118,
+  "bound": 1888
+ },
+ "la36": {
+  "rows": 3390,
+  "columns": 1801,
+  "status": "Time limit reached",
+  "seconds": 120.21,
+  "nodes": 1681,
+  "proven": false,
+  "value": 1485,
+  "bound": 1098
+ },
+ "la37": {
+  "rows": 3390,
+  "columns": 1801,
+  "status": "Time limit reached",
+  "seconds": 120.13,
+  "nodes": 2353,
+  "proven": false,
+  "value": 1588,
+  "bound": 1187
+ },
+ "la38": {
+  "rows": 3390,
+  "columns": 1801,
+  "status": "Time limit reached",
+  "seconds": 122.45,
+  "nodes": 1626,
+  "proven": false,
+  "value": 1387,
+  "bound": 980
+ },
+ "la39": {
+  "rows": 3390,
+  "columns": 1801,
+  "status": "Time limit reached",
+  "seconds": 121.98,
+  "nodes": 707,
+  "proven": false,
+  "value": 1500,
+  "bound": 1137
+ },
+ "la40": {
+  "rows": 3390,
+  "columns": 1801,
+  "status": "Time limit reached",
+  "seconds": 120.23,
+  "nodes": 712,
+  "proven": false,
+  "value": 1440,
+  "bound": 1069
+ },
+ "mk01": {
+  "rows": 2428,
+  "columns": 1045,
+  "status": "Time limit reached",
+  "seconds": 120.09,
+  "nodes": 3296,
+  "proven": false,
+  "value": 44,
+  "bound": 36
+ },
+ "mk02": {
+  "rows": 8628,
+  "columns": 1683,
+  "status": "Time limit reached",
+  "seconds": 122.79,
+  "nodes": 785,
+  "proven": false,
+  "value": 29,
+  "bound": 26
+ },
+ "mk03": {
+  "rows": 24410,
+  "columns": 8142,
+  "status": "Time limit reached",
+  "seconds": 144.2,
+  "nodes": 35,
+  "proven": false,
+  "value": 222,
+  "bound": 204
+ },
+ "mk04": {
+  "rows": 4268,
+  "columns": 1958,
+  "status": "Time limit reached",
+  "seconds": 145.39,
+  "nodes": 666,
+  "proven": false,
+  "value": 76,
+  "bound": 60
+ },
+ "mk05": {
+  "rows": 7997,
+  "columns": 3619,
+  "status": "Time limit reached",
+  "seconds": 120.24,
+  "nodes": 154,
+  "proven": false,
+  "value": 181,
+  "bound": 172
+ },
+ "mk06": {
+  "rows": 25060,
+  "columns": 8516,
+  "status": "Time limit reached",
+  "seconds": 120.94,
+  "nodes": 0,
+  "proven": false,
+  "value": 71,
+  "bound": 48
+ },
+ "mk07": {
+  "rows": 15435,
+  "columns": 4311,
+  "status": "Time limit reached",
+  "seconds": 120.33,
+  "nodes": 540,
+  "proven": false,
+  "value": 155,
+  "bound": 138
+ },
+ "mk08": {
+  "rows": 12715,
+  "columns": 6136,
+  "status": "Optimal",
+  "seconds": 0.53,
+  "nodes": 0,
+  "proven": true,
+  "value": 523,
+  "bound": 523
+ },
+ "mk09": {
+  "rows": 38085,
+  "columns": 14810,
+  "status": "Time limit reached",
+  "seconds": 125.9,
+  "nodes": 0,
+  "proven": false,
+  "value": 334,
+  "bound": 299
+ },
+ "mk10": {
+  "rows": 50780,
+  "columns": 18634,
+  "status": "Time limit reached",
+  "seconds": 120.36,
+  "nodes": 69,
+  "proven": false,
+  "value": 262,
+  "bound": 186
+ }
+}

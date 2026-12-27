@@ -71,7 +71,7 @@ a{color:inherit}
 
 <section>
 <h2>二、机器坏了，或者来了急单</h2>
-<p>事情发生在原计划进行到三成的时候。已经开工的工序不能改，后面的可以。</p>
+<p>事情发生在原计划进行到三成的时候。已经开工的工序不能改，后面的可以。正在坏机器上做的那道工序先停下，修好后接着做。</p>
 <div class="controls">
 <label>算例<select id="inst2"></select></label>
 <label>发生了什么<select id="what"></select></label>
@@ -112,7 +112,7 @@ function unpack(name,p,rush){                                     // plan -> lis
 function niceStep(span,px){const raw=span*70/px,b=Math.pow(10,Math.floor(Math.log10(raw)));return [1,2,5,10].map(x=>x*b).find(x=>x>=raw)}
 function gantt(box,name,bars,opt){
   opt=opt||{};box.textContent='';
-  const inst=D.instances[name],W=Math.max(300,box.clientWidth),L=W<600?46:58,R=10,rowH=inst.machines>10?20:24,top=4;
+  const inst=D.instances[name],W=Math.max(300,box.clientWidth),L=W<600?48:58,R=10,rowH=inst.machines>10?20:24,top=4;
   const T=opt.span||Math.max(...bars.map(b=>b.e)),x=v=>L+(W-L-R)*v/T,H=top+rowH*inst.machines+24;
   const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':opt.label||'甘特图'},box);
   const defs=el('defs',{},svg),pid='h'+box.id,pt=el('pattern',{id:pid,width:7,height:7,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
@@ -120,7 +120,7 @@ function gantt(box,name,bars,opt){
   const u=opt.unit||1,step=niceStep(T*u,W-L-R)/u;
   for(let v=0;v<=T+1e-9;v+=step){el('line',{x1:x(v),x2:x(v),y1:top,y2:top+rowH*inst.machines,stroke:'var(--grid)'},svg);
     if(x(v)<W-34||v===0){const t=el('text',{x:x(v),y:H-8,'text-anchor':v?'middle':'start'},svg);t.textContent=fmt(+(v*u).toFixed(2))+(opt.unit?' 时':'')}}
-  for(let m=0;m<inst.machines;m++){const t=el('text',{x:0,y:top+rowH*m+rowH/2+4},svg);t.textContent=(W<600?'机':'机器 ')+(m+1)}
+  for(let m=0;m<inst.machines;m++){const t=el('text',{x:0,y:top+rowH*m+rowH/2+4},svg);t.textContent=(W<600?'机器':'机器 ')+(m+1)}
   for(const b of bars){
     const rush=opt.rush!=null&&b.job===inst.jobs;
     const w=Math.max(1,x(b.e)-x(b.s)-1.5),y=top+rowH*b.m+2,g=el('g',{class:'bar','data-job':b.job},svg);

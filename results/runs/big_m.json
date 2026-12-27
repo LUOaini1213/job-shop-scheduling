@@ -1,0 +1,182 @@
+{
+ "ft06 tight": {
+  "rows": 222,
+  "columns": 127,
+  "status": "Optimal",
+  "seconds": 1.14,
+  "nodes": 103,
+  "proven": true,
+  "value": 55,
+  "bound": 55
+ },
+ "ft06 loose": {
+  "rows": 222,
+  "columns": 127,
+  "status": "Optimal",
+  "seconds": 1.81,
+  "nodes": 103,
+  "proven": true,
+  "value": 55,
+  "bound": 55
+ },
+ "ft06 tight, no load rows": {
+  "rows": 216,
+  "columns": 127,
+  "status": "Optimal",
+  "seconds": 1.05,
+  "nodes": 1,
+  "proven": true,
+  "value": 55,
+  "bound": 55
+ },
+ "la01 tight": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Optimal",
+  "seconds": 11.79,
+  "nodes": 3380,
+  "proven": true,
+  "value": 666,
+  "bound": 666
+ },
+ "la01 loose": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Optimal",
+  "seconds": 7.08,
+  "nodes": 3380,
+  "proven": true,
+  "value": 666,
+  "bound": 666
+ },
+ "la01 tight, no load rows": {
+  "rows": 500,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 60.04,
+  "nodes": 18454,
+  "proven": false,
+  "value": 666,
+  "bound": 582
+ },
+ "la02 tight": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 60.04,
+  "nodes": 21803,
+  "proven": false,
+  "value": 666,
+  "bound": 655
+ },
+ "la02 loose": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 60.03,
+  "nodes": 22909,
+  "proven": false,
+  "value": 665,
+  "bound": 655
+ },
+ "la02 tight, no load rows": {
+  "rows": 500,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 60.04,
+  "nodes": 11922,
+  "proven": false,
+  "value": 679,
+  "bound": 537
+ },
+ "la03 tight": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 60.15,
+  "nodes": 10811,
+  "proven": false,
+  "value": 641,
+  "bound": 588
+ },
+ "la03 loose": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 60.21,
+  "nodes": 16361,
+  "proven": false,
+  "value": 641,
+  "bound": 588
+ },
+ "la03 tight, no load rows": {
+  "rows": 500,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 60.17,
+  "nodes": 11390,
+  "proven": false,
+  "value": 636,
+  "bound": 473
+ },
+ "la04 tight": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 60.05,
+  "nodes": 13710,
+  "proven": false,
+  "value": 590,
+  "bound": 567
+ },
+ "la04 loose": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 60.28,
+  "nodes": 7409,
+  "proven": false,
+  "value": 602,
+  "bound": 567
+ },
+ "la04 tight, no load rows": {
+  "rows": 500,
+  "columns": 276,
+  "status": "Time limit reached",
+  "seconds": 60.05,
+  "nodes": 14905,
+  "proven": false,
+  "value": 596,
+  "bound": 484
+ },
+ "la05 tight": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Optimal",
+  "seconds": 0.02,
+  "nodes": 0,
+  "proven": true,
+  "value": 593,
+  "bound": 593
+ },
+ "la05 loose": {
+  "rows": 505,
+  "columns": 276,
+  "status": "Optimal",
+  "seconds": 0.02,
+  "nodes": 0,
+  "proven": true,
+  "value": 593,
+  "bound": 593
+ },
+ "la05 tight, no load rows": {
+  "rows": 500,
+  "columns": 276,
+  "status": "Optimal",
+  "seconds": 12.45,
+  "nodes": 1026,
+  "proven": true,
+  "value": 593,
+  "bound": 593
+ }
+}

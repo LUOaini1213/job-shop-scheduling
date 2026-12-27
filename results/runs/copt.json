@@ -1,0 +1,22 @@
+{
+ "ft06": {
+  "same_value_as_highs": true,
+  "value": 55
+ },
+ "la01": {
+  "same_value_as_highs": true,
+  "value": 666
+ },
+ "la05": {
+  "same_value_as_highs": true,
+  "value": 593
+ },
+ "la06": {
+  "same_value_as_highs": true,
+  "value": 926
+ },
+ "la10": {
+  "same_value_as_highs": true,
+  "value": 958
+ }
+}

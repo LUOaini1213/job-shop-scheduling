@@ -6,19 +6,24 @@ import pytest
 from helpers import assert_ok, enumerate_best, tiny
 from jobshop.cp import solve_cp
 from jobshop.instance import load, published_bounds
-from jobshop.mip import build, solve_copt, solve_highs
+from jobshop.mip import build, highs_model, solve_copt, solve_highs
 from jobshop.rules import best_rule, dispatch
 from jobshop.tardiness import due_dates, job_weights, weighted_tardiness
 
 HAS_COPT = importlib.util.find_spec("coptpy") is not None
 
 
+def copt(inst, **kw):
+    return [solve_copt(inst, **kw)] if HAS_COPT else []
+
+
 @pytest.mark.parametrize("seed", range(6))
 def test_jobshop_matches_enumeration(seed):
     inst = tiny(seed)
     want = enumerate_best(inst)
-    for r in (solve_highs(inst), solve_highs(inst, tight=False), solve_highs(inst, load_rows=False), solve_cp(inst)):
-        assert r["proven"] and r["value"] == want == r["bound"]
+    for r in [solve_highs(inst), solve_highs(inst, tight=False), solve_highs(inst, load_rows=False),
+              solve_highs(inst, tight=False, presolve=False), solve_cp(inst)] + copt(inst):
+        assert r["proven"] and r["value"] == want == r.get("bound", want)
         assert_ok(inst, r["schedule"], claimed={"makespan": want})
 
 
@@ -27,7 +32,7 @@ def test_flexible_matches_enumeration(seed):
     inst = tiny(seed + 50, jobs=2, flexible=True)
     assert inst.flexible
     want = enumerate_best(inst)
-    for r in (solve_highs(inst), solve_cp(inst)):
+    for r in [solve_highs(inst), solve_cp(inst)] + copt(inst):
         assert r["proven"] and r["value"] == want
         assert_ok(inst, r["schedule"], claimed={"makespan": want})
 
@@ -39,8 +44,9 @@ def test_tardiness_matches_enumeration(seed):
     want = enumerate_best(inst, due, weight)
     known = dispatch(inst, "EDD", due, weight)
     ub = weighted_tardiness(inst, known, due, weight)
-    for r in (solve_highs(inst, due=due, weight=weight, known=known),
-              solve_cp(inst, due=due, weight=weight), solve_cp(inst, due=due, weight=weight, known_value=ub)):
+    for r in [solve_highs(inst, due=due, weight=weight, known=known),
+              solve_cp(inst, due=due, weight=weight), solve_cp(inst, due=due, weight=weight, known_value=ub)] \
+            + copt(inst, due=due, weight=weight, known=known):
         assert r["proven"] and r["value"] == want
         assert_ok(inst, r["schedule"], claimed={"weighted_tardiness": want}, due=due, weight=weight)
 
@@ -48,7 +54,7 @@ def test_tardiness_matches_enumeration(seed):
 def test_ft06_three_solvers_agree():
     inst = load("ft06")
     want = published_bounds()["makespan"]["ft06"][0]
-    results = [solve_highs(inst), solve_cp(inst)] + ([solve_copt(inst)] if HAS_COPT else [])
+    results = [solve_highs(inst), solve_cp(inst)] + copt(inst)
     for r in results:
         assert r["proven"] and r["value"] == want
         assert_ok(inst, r["schedule"], claimed={"makespan": want})
@@ -77,3 +83,19 @@ def test_big_m_is_never_larger_than_needed():
         slack_rows += worst < off_rhs
         assert abs(coef) <= abs(loose.value[loose.start[r] + 2]) == total
     assert slack_rows <= len(pair_rows) // 4                       # tight except where M was cut off at 0
+
+
+def test_highs_presolve_shrinks_a_loose_big_m_to_the_tight_one():
+    """Why both versions need the same number of nodes: after presolve they are the same problem."""
+    inst = load("la01")
+    ub = best_rule(inst)[1].makespan
+    raw, reduced = [], []
+    for tight in (True, False):
+        m = build(inst, ub, tight=tight)
+        raw.append(max(abs(v) for v in m.value))
+        h = highs_model(m)
+        h.presolve()
+        lp = h.getPresolvedLp()
+        reduced.append((lp.num_row_, lp.num_col_, list(lp.a_matrix_.value_), list(lp.row_upper_)))
+    assert raw[1] > 3 * raw[0]
+    assert reduced[0] == reduced[1]

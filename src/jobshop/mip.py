@@ -189,18 +189,11 @@ def _known_plan(inst, known, due, weight):
     return known, _value(inst, known, due, weight)
 
 
-def solve_highs(inst: Instance, *, due=None, weight=None, known: Schedule | None = None, time_limit=60.0,
-                threads=2, tight=True, load_rows=True) -> dict:
+def highs_model(m: Matrix):
+    """The matrix as a HiGHS object, nothing solved yet."""
     import highspy
-    known, ub = _known_plan(inst, known, due, weight)
-    m = build(inst, ub, due=due, weight=weight, tight=tight, load_rows=load_rows)
     h = highspy.Highs()
     h.setOptionValue("output_flag", False)
-    h.setOptionValue("threads", threads)
-    h.setOptionValue("time_limit", float(time_limit))
-    h.setOptionValue("random_seed", 0)
-    h.setOptionValue("mip_rel_gap", 0.0)
-    h.setOptionValue("mip_abs_gap", 0.999)            # all values are whole numbers
     lp = highspy.HighsLp()
     lp.num_col_, lp.num_row_ = len(m.cost), len(m.row_lo)
     lp.col_cost_, lp.col_lower_, lp.col_upper_ = np.array(m.cost), np.array(m.lo), np.array(m.hi)
@@ -212,6 +205,20 @@ def solve_highs(inst: Instance, *, due=None, weight=None, known: Schedule | None
     kinds = highspy.HighsVarType
     lp.integrality_ = [kinds.kInteger if i else kinds.kContinuous for i in m.integer]
     h.passModel(lp)
+    return h
+
+
+def solve_highs(inst: Instance, *, due=None, weight=None, known: Schedule | None = None, time_limit=60.0,
+                threads=2, tight=True, load_rows=True, presolve=True) -> dict:
+    known, ub = _known_plan(inst, known, due, weight)
+    m = build(inst, ub, due=due, weight=weight, tight=tight, load_rows=load_rows)
+    h = highs_model(m)
+    h.setOptionValue("threads", threads)
+    h.setOptionValue("time_limit", float(time_limit))
+    h.setOptionValue("random_seed", 0)
+    h.setOptionValue("presolve", "choose" if presolve else "off")
+    h.setOptionValue("mip_rel_gap", 0.0)
+    h.setOptionValue("mip_abs_gap", 0.999)            # all values are whole numbers
     z0 = start_vector(inst, m, known)
     h.setSolution(len(z0), np.array(list(z0), dtype=np.int32), np.array(list(z0.values())))
     t0 = time.perf_counter()
@@ -219,7 +226,7 @@ def solve_highs(inst: Instance, *, due=None, weight=None, known: Schedule | None
     secs = time.perf_counter() - t0
     info = h.getInfo()
     status = h.modelStatusToString(h.getModelStatus())
-    out = {"rows": lp.num_row_, "columns": lp.num_col_, "status": status, "seconds": round(secs, 2),
+    out = {"rows": len(m.row_lo), "columns": len(m.cost), "status": status, "seconds": round(secs, 2),
            "nodes": int(info.mip_node_count), "proven": status == "Optimal", "value": None, "bound": None}
     if np.isfinite(info.mip_dual_bound):
         out["bound"] = max(0, int(np.ceil(info.mip_dual_bound - 1e-6)))

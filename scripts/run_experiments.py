@@ -172,7 +172,8 @@ def stage_any_swap(_):
 
 
 def stage_big_m(_):
-    variants = {"tight": {}, "loose": {"tight": False}, "tight, no load rows": {"load_rows": False}}
+    variants = {"tight": {}, "loose": {"tight": False}, "tight, no load rows": {"load_rows": False},
+                "tight, no presolve": {"presolve": False}, "loose, no presolve": {"tight": False, "presolve": False}}
     for name in SMALL:
         for label, kw in variants.items():
             yield f"{name} {label}", lambda name=name, kw=kw, label=label: _exact_run(
@@ -289,11 +290,17 @@ def environment():
             "highspy": ver("highspy"), "ortools": ver("ortools"), "coptpy": ver("coptpy")}
 
 
+def by_clock(stage, key):
+    """HiGHS and COPT stop after a number of seconds, everything else after a number of steps."""
+    return stage in ("highs", "copt", "big_m") or key.endswith(" highs")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("stages", nargs="*")
     ap.add_argument("--out", default=str(RESULTS))
     ap.add_argument("--minutes", type=float, default=1e9)
+    ap.add_argument("--like", help="folder of an earlier run: skip what the clock stopped there without a proof")
     args = ap.parse_args(argv)
     out, stop = Path(args.out).resolve(), time.time() + 60 * args.minutes
     save_json(out / "config.json", {"settings": CONFIG, "page_minutes_per_unit": PAGE, "tabu_choice": tuned(),
@@ -303,8 +310,9 @@ def main(argv=None) -> int:
             print("coptpy is not installed, the COPT cross-check is skipped")
             continue
         store = Store(out, stage)
+        earlier = read_json(Path(args.like) / "runs" / f"{stage}.json", {}) if args.like else {}
         for key, job in STAGES[stage](out):
-            if store.has(key):
+            if store.has(key) or by_clock(stage, key) and earlier.get(key, {}).get("proven") is False:
                 continue
             if time.time() > stop:
                 print("time is up, run again to continue")
