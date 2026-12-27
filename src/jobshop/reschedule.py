@@ -5,6 +5,7 @@ Everything that started before the event is history and cannot change. Four poli
               the front of the queue on every machine it reaches
   free        plan the rest again for the earliest finish, ignoring how much changes
   penalty     the same, but every operation whose start time changes costs `price` time units
+  tie         earliest finish first; among equally early plans the one with the fewest changes
 """
 from __future__ import annotations
 
@@ -121,14 +122,16 @@ def measure(inst: Instance, base: Schedule, new: Schedule, event: Event) -> dict
     return out
 
 
-def replan(inst: Instance, base: Schedule, event: Event, price: int, *, work_limit=10.0, wall_limit=120.0):
-    """Plan the open operations again with CP-SAT. price = 0 is the `free` policy."""
+def replan(inst: Instance, base: Schedule, event: Event, price, *, work_limit=10.0, wall_limit=300.0):
+    """Plan the open operations again with CP-SAT. price = 0 is the `free` policy, price = "tie" the last one."""
     inst2 = extended(inst, event)
     past = history(inst, base, event)
     fallback = shift_only(inst, base, event)
     m = measure(inst, base, fallback, event)
-    ceiling = m["makespan"] + m["rush_late"] + price * m["start_changed"]
-    r = solve_cp(inst2, horizon=ceiling, work_limit=work_limit, wall_limit=wall_limit, hint=fallback,
+    factor, price = (inst2.n_ops + 1, 1) if price == "tie" else (1, price)
+    latest = m["makespan"] + m["rush_late"] + (price * m["start_changed"] if factor == 1 else 0)
+    ceiling = factor * (m["makespan"] + m["rush_late"]) + price * m["start_changed"]
+    r = solve_cp(inst2, horizon=latest, main_weight=factor, work_limit=work_limit, wall_limit=wall_limit, hint=fallback,
                  now=event.now, fixed=past, base_start={o: base.start[o] for o in range(inst.n_ops)},
                  change_cost=price,
                  down=(event.machine, event.now, event.now + event.length) if event.kind == "stop" else None,

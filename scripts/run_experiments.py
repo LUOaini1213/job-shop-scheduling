@@ -35,7 +35,7 @@ CONFIG = {
     "highs_seconds": 120, "copt_seconds": 600, "cp_work": 40.0, "cp_work_flexible": 15.0, "threads": 2, "seeds": SEEDS,
     "tabu_iterations": {"job shop": 40000, "flexible": 3000, "tardiness": 10000},
     "big_m_seconds": 60, "replan_instances": TEN + MK[:5], "replan_events_per_kind": 2,
-    "replan_prices": [0, 1, 5], "replan_work": 10.0, "tightness": ["1.3", "1.5"],
+    "replan_prices": [0, 1, 5, "tie"], "replan_work": 10.0, "tightness": ["1.3", "1.5"],
 }
 # Page: the instances have no time unit, so the page assumes one (minutes per unit) to talk about hours.
 PAGE = {"ft06": 10, "la01": 1, "la16": 1, "mk01": 15}
@@ -240,7 +240,7 @@ def _replan_job(name, base, event, price, label, work):
         new, info = shift_only(inst, base, event), {}
     else:
         r = replan(inst, base, event, price, work_limit=work)
-        new, info = r["schedule"], {k: r[k] for k in ("value", "bound", "proven", "seconds")}
+        new, info = r["schedule"], {k: r[k] for k in ("value", "bound", "proven", "seconds", "work", "wall_limited")}
     return ({**measure(inst, base, new, event), "base_makespan": base.makespan, "event": record_event(event), **info},
             [record(inst, base, event, new, label)])
 

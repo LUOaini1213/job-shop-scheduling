@@ -64,7 +64,7 @@ COPT 只用来核对最优值：在 HiGHS 已经证明最优、而且规模不�
 ### 两个小对照
 
 - 只动关键路径，还是随便动：{js_n} 个 10 × 10 算例，同样走 {c[tabu_iterations][job shop]} 步。只动关键路径比公布值平均长 {cr[critical_only_gap]}%，每步随机抽 8 对相邻工序来选的平均长 {cr[any_pair_gap]}%。
-- 大 M 取紧，还是取成全部加工时间之和：6 个小算例，HiGHS 每次 {b[seconds]} 秒。取紧证明了 {bt[proven]} 个，取松证明了 {bl[proven]} 个，取紧但去掉机器总负荷约束证明了 {bn[proven]} 个。在取紧和取松都证明最优的算例上，分支节点数合计是 {bt[nodes_on_common]} 和 {bl[nodes_on_common]}。
+- 大 M 取紧，还是取成全部加工时间之和：6 个小算例，HiGHS 每次 {b[seconds]} 秒。两种都证明了 {bt[proven]} 个和 {bl[proven]} 个，在都证明了的算例上分支节点数也相同，都是 {bt[nodes_on_common]}。去掉「机器总负荷」那条约束，只证明了 {bn[proven]} 个。关掉 HiGHS 的预处理再比，取紧证明 {bp[proven]} 个，取松证明 {bq[proven]} 个，在都证明了的算例上节点数是 {bp[nodes_on_common]} 和 {bq[nodes_on_common]}。
 
 ### 停机和急单
 
@@ -74,9 +74,11 @@ COPT 只用来核对最优值：在 HiGHS 已经证明最优、而且规模不�
 |---|---|---|---|---|---|
 {replan_rows}
 
-- 全部重排的完工时间平均比只往后推少 {o[free_vs_shift_abs]}%。
-- 每改动一道工序算 1 个时间单位的损失后，完工时间平均只比全部重排多 {o[price1_vs_free_percent]}%，改动的工序少了 {o[price1_fewer_changes_percent]}%。算 5 个单位时，分别是 {o[price5_vs_free_percent]}% 和 {o[price5_fewer_changes_percent]}%。
-- 惩罚的是开工时间的改动，不是先后次序，所以有时先后次序改得并不少。
+- 全部重排的完工时间平均比只往后推少 {o[free_vs_shift_abs]}%：{o[cases]} 个场景里 {o[free_earlier]} 个更早，{o[free_same]} 个一样，{o[free_later]} 个更晚。
+- 只往后推看起来最省事，其实也不少改：先后次序没变，但后面的工序一路顺延，平均有 {o[changed_shift]} 道工序的开工时间变了。全部重排是 {o[changed_0]} 道。
+- 每改一道算 1 个时间单位的损失，改动降到 {o[changed_1]} 道，比全部重排少 {o[price1_fewer_changes_percent]}%；完工时间平均比全部重排多 {o[price1_vs_free_percent]}%。算 5 个单位，改动 {o[changed_5]} 道，完工时间多 {o[price5_vs_free_percent]}%。
+- 先保完工时间、再少改动：完工时间平均比全部重排多 {o[tie_vs_free_percent]}%，改动 {o[changed_tie]} 道，少 {o[tie_fewer_changes_percent]}%。这种做法是看过前面的结果之后才加的。
+- 罚的是开工时间的改动，不是先后次序，所以先后次序改得并不少。
 
 ### 看重交货期的时候
 
@@ -93,7 +95,12 @@ COPT 只用来核对最优值：在 HiGHS 已经证明最优、而且规模不�
 
 ## 不好的结果和局限
 
-BADRESULTS
+- 禁忌搜索在柔性算例上明显不如在作业车间上：平均差 {m[tabu_gap]}%，{m_worst[1]} 差 {m_worst[0]}%。每一步要把关键工序逐个取出来重算，同样的时间里走的步数少得多。
+- 约束规划也有做不出来的：{j_open} 和 {mk_open} 在限定的步数内没有证明最优。MK10 上它的方案是 {mk10_cp}，禁忌搜索最好的种子是 {mk10_tabu}，公布的最好值是 {mk10_pub}，两种方法都还差一截。
+- 整数规划只证明了 {all_proven_highs} 个。10 个作业、10 台机器以上的作业车间算例，在 {c[highs_seconds]} 秒里一个都没有证明。
+- 大 M 取紧还是取松，在 HiGHS 的默认设置下没有差别。它会先做预处理，自己把过大的 M 收紧，处理完两种写法变成同一个问题（测试里核对过）。关掉预处理才看得出差别，见 [docs/results.md](docs/results.md)。
+- 惩罚改动没有达到事先定的要求。要求是改动少 20% 以上，而且完工时间多出不到 1%；每改一道算 1 个单位时，完工时间平均多了 {o[price1_vs_free_percent]}%。原因是 1 个单位对 MK 算例太重，它们的完工时间只有几十到两百。固定价格不能照搬到不同的车间。
+- 设计文档里定的失败标准，{failed_text}。
 
 - 标准算例只有工序、机器和用时。没有换型、班次、物料、运输和返工。
 - 停机的长短是假设一开始就知道的，真实情况里往往边修边改。

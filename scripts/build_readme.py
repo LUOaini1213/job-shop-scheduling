@@ -47,9 +47,10 @@ def results_page(s):
         out.append(f"| {n.upper()} | {f} | {r['published']} | {r['rule_value']}（{r['rule']}） | {r['tabu_mean']} | {r['tabu_best']} | "
                    f"{r['tabu_worst']} | {r['cp']} | {yes(r['cp_proven'], r['cp_bound'])} |")
     b = s["controls"]["big_m"]
-    out += ["", "## 大 M 的三种写法", "", f"HiGHS，每次最多 {b['seconds']} 秒。格子里是分支节点数；没有证明最优的加括号。", "",
-            "| 算例 | 取紧 | 取成全部加工时间之和 | 取紧，去掉机器总负荷约束 |", "|---|---|---|---|"]
-    vs = ["tight", "loose", "tight, no load rows"]
+    out += ["", "## 大 M 的几种写法", "", f"HiGHS，每次最多 {b['seconds']} 秒。格子里是分支节点数；没有证明最优的加括号。", "",
+            "| 算例 | 取紧 | 取成全部加工时间之和 | 取紧，去掉机器总负荷约束 | 取紧，关掉预处理 | 取松，关掉预处理 |",
+            "|---|---|---|---|---|---|"]
+    vs = list(b["variants"])
     for n in SMALL:
         cell = lambda v: str(b["variants"][v]["nodes"][n]) if b["variants"][v]["proven_each"][n] else f"（{b['variants'][v]['nodes'][n]}）"
         out.append(f"| {n.upper()} | " + " | ".join(cell(v) for v in vs) + " |")
@@ -64,6 +65,7 @@ def values(d):
     s, c = d["summary"], d["config"]
     j, m, o = s["static"]["job_shop"], s["static"]["flexible"], dict(s["replan"]["overall"])
     o["free_vs_shift_abs"] = abs(o["free_vs_shift_percent"])
+    o.update({f"changed_{k}": v for k, v in o["changed"].items()})
     cr, b, w = s["controls"]["critical_path"], s["controls"]["big_m"], s["tardiness"]
     e, tn = c["environment"], d["tuning"]
     v = {"j": j, "m": m, "o": o, "cr": cr, "b": b, "w": w, "wa": w["sum all"], "w13": w["sum 1.3"], "w15": w["sum 1.5"],
@@ -72,10 +74,14 @@ def values(d):
          "all_proven_cp": j["cp_proven"] + m["cp_proven"], "all_n": j["instances"] + m["instances"],
          "all_proven_highs": j["highs_proven"] + m["highs_proven"],
          "bt": b["variants"]["tight"], "bl": b["variants"]["loose"], "bn": b["variants"]["tight, no load rows"],
+         "bp": b["variants"]["tight, no presolve"], "bq": b["variants"]["loose, no presolve"],
+         "mk10_cp": s["static"]["table"]["mk10"]["cp"], "mk10_tabu": s["static"]["table"]["mk10"]["tabu_best"],
+         "mk10_pub": s["static"]["table"]["mk10"]["published"][1],
          "mk_open": "、".join(x.upper() for x in m["cp_not_proven"]) or "无",
          "j_open": "、".join(x.upper() for x in j["cp_not_proven"]) or "无",
          "j_worst": j["tabu_largest_gap"], "m_worst": m["tabu_largest_gap"], "js_n": len(TEN)}
-    names = {"shift": "只往后推", "0": "全部重排", "1": "重排，改一道算 1 个单位", "5": "重排，改一道算 5 个单位"}
+    names = {"shift": "只往后推", "0": "全部重排", "1": "重排，改一道算 1 个单位", "5": "重排，改一道算 5 个单位",
+             "tie": "重排，先保完工时间，再少改动"}
     rows = []
     for g, title in (("job_shop", "作业车间"), ("flexible", "柔性")):
         for kind, kt in (("stop", "停机"), ("rush", "急单")):

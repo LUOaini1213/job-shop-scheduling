@@ -16,7 +16,7 @@ from .rules import best_rule
 
 def solve_cp(inst: Instance, *, due=None, weight=None, horizon=None, work_limit=60.0, wall_limit=900.0,
              seed=0, known_value=None, hint: Schedule | None = None, now=0, fixed=None, down=None,
-             base_start=None, change_cost=0, rush=None) -> dict:
+             base_start=None, change_cost=0, main_weight=1, rush=None) -> dict:
     """Plan `inst`.
 
     due, weight   minimise weighted tardiness instead of the makespan
@@ -26,6 +26,8 @@ def solve_cp(inst: Instance, *, due=None, weight=None, horizon=None, work_limit=
     down          (machine, from, to): stopped machine
     base_start    {o: start in the old plan}; with change_cost, every operation whose start changes costs that much
     known_value   value of a known plan; limits how late each job can end when tardiness is minimised
+    main_weight   factor on everything except the changes; larger than the number of operations means that
+                  changes only decide between plans that are otherwise equally good
     rush          (job, due, weight): lateness of the rush order, added to the makespan
     """
     fixed = fixed or {}
@@ -89,6 +91,7 @@ def solve_cp(inst: Instance, *, due=None, weight=None, horizon=None, work_limit=
         late = model.new_int_var(0, horizon, "rush_late")
         model.add(late >= end[last[rush[0]]] - rush[1])
         terms.append(rush[2] * late)
+    terms = [main_weight * t for t in terms]
     if change_cost and base_start:
         for o, s0 in base_start.items():
             if o not in fixed:

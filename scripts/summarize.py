@@ -14,7 +14,7 @@ from jobshop.instance import FT, LA, MK, load, published_bounds
 from run_experiments import CONFIG, SEEDS, SMALL, TEN
 
 JOB = FT + LA
-POLICIES = ["shift", "0", "1", "5"]
+POLICIES = ["shift", "0", "1", "5", "tie"]
 
 
 def r1(x):
@@ -83,16 +83,18 @@ def controls(pub):
     rows = {n: {"critical_only": r1(mean(tabu[f"{n} {s}"]["value"] for s in SEEDS)),
                 "any_pair": r1(mean(anyswap[f"{n} {s}"]["value"] for s in SEEDS)), "published": pub[n][1]} for n in TEN}
     gap = lambda key: r1(mean(100 * (rows[n][key] / rows[n]["published"] - 1) for n in TEN))
-    variants = ["tight", "loose", "tight, no load rows"]
+    variants = ["tight", "loose", "tight, no load rows", "tight, no presolve", "loose, no presolve"]
     out = {"instances": len(TEN), "critical_only_gap": gap("critical_only"), "any_pair_gap": gap("any_pair"), "table": rows}
     bm = {v: {"proven": sum(big[f"{n} {v}"]["proven"] for n in SMALL), "of": len(SMALL),
               "nodes": {n: big[f"{n} {v}"]["nodes"] for n in SMALL},
               "proven_each": {n: big[f"{n} {v}"]["proven"] for n in SMALL},
               "bound": {n: big[f"{n} {v}"]["bound"] for n in SMALL}} for v in variants}
-    common = [n for n in SMALL if all(big[f"{n} {v}"]["proven"] for v in variants[:2])]
-    for v in variants:
-        bm[v]["nodes_on_common"] = sum(big[f"{n} {v}"]["nodes"] for n in common)
-    return {"critical_path": out, "big_m": {"seconds": CONFIG["big_m_seconds"], "variants": bm, "common": common}}
+    both = lambda vs: [n for n in SMALL if all(big[f"{n} {v}"]["proven"] for v in vs)]
+    for pair in (variants[:2], variants[3:]):
+        for v in pair:
+            bm[v]["nodes_on_common"] = sum(big[f"{n} {v}"]["nodes"] for n in both(pair))
+            bm[v]["common"] = both(pair)
+    return {"critical_path": out, "big_m": {"seconds": CONFIG["big_m_seconds"], "variants": bm}}
 
 
 def replan():
@@ -124,10 +126,13 @@ def replan():
     every = [k[:-6] for k in data if k.endswith(" shift")]
     pick = lambda p, f: [data[f"{c} {p}"][f] for c in every]
     vs = lambda p, q: r2(mean(100 * (a / b - 1) for a, b in zip(pick(p, "makespan"), pick(q, "makespan"))))
-    out["overall"] = {"cases": len(every), "free_vs_shift_percent": vs("0", "shift"), "price1_vs_free_percent": vs("1", "0"),
-                      "price5_vs_free_percent": vs("5", "0"),
+    earlier = [a - b for a, b in zip(pick("0", "makespan"), pick("shift", "makespan"))]
+    out["overall"] = {"cases": len(every), "free_earlier": sum(x < 0 for x in earlier), "free_same": sum(x == 0 for x in earlier),
+                      "free_later": sum(x > 0 for x in earlier), "free_vs_shift_percent": vs("0", "shift"), "price1_vs_free_percent": vs("1", "0"),
+                      "price5_vs_free_percent": vs("5", "0"), "tie_vs_free_percent": vs("tie", "0"),
                       "changed": {p: r1(mean(pick(p, "start_changed"))) for p in POLICIES},
                       "price1_fewer_changes_percent": r1(100 * (1 - sum(pick("1", "start_changed")) / sum(pick("0", "start_changed")))),
+                      "tie_fewer_changes_percent": r1(100 * (1 - sum(pick("tie", "start_changed")) / sum(pick("0", "start_changed")))),
                       "price5_fewer_changes_percent": r1(100 * (1 - sum(pick("5", "start_changed")) / sum(pick("0", "start_changed"))))}
     return out
 

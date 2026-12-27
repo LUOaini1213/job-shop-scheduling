@@ -91,6 +91,10 @@ def test_free_replan_matches_enumeration(seed):
     assert r["proven"] and r["schedule"].makespan == want
     ok(inst, base, e, r["schedule"])
     assert want <= shift_only(inst, base, e).makespan
+    tie = replan(inst, base, e, "tie")["schedule"]
+    ok(inst, base, e, tie)
+    assert tie.makespan == want
+    assert measure(inst, base, tie, e)["start_changed"] <= measure(inst, base, r["schedule"], e)["start_changed"]
 
 
 def no_idle_time(inst, base, e, new):
@@ -117,7 +121,7 @@ def test_policies_on_real_instances(name):
         span = base.makespan
         assert span * 2 // 10 <= e.now <= span * 6 // 10
         plans = {"shift": shift_only(inst, base, e)}
-        plans.update({p: replan(inst, base, e, p, work_limit=0.4)["schedule"] for p in (0, 5)})
+        plans.update({p: replan(inst, base, e, p, work_limit=0.4)["schedule"] for p in ((0, 5, "tie") if name == "la01" else (0, 5))})
         cost = {}
         for label, new in plans.items():
             ok(inst, base, e, new)
@@ -128,6 +132,8 @@ def test_policies_on_real_instances(name):
         no_idle_time(inst, base, e, plans[0])
         assert sum(x * y for x, y in zip(cost[5], (1, 5))) <= sum(x * y for x, y in zip(cost["shift"], (1, 5)))
         assert cost[5][1] < cost[0][1]
+        if "tie" in cost:
+            assert cost["tie"][0] == cost[0][0] and cost["tie"][1] < cost[0][1]    # as early, fewer changes
         rec = record(inst, base, e, plans["shift"], "x")
         rec["now"] += 10 ** 6
         assert check_record(rec) != []
