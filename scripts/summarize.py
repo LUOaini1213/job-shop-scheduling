@@ -31,14 +31,17 @@ def runs(stage):
 
 def static(pub):
     rules, cp, highs, tabu, copt = (runs(s) for s in ("rules", "cp", "highs", "tabu", "copt"))
+    every, rand = runs("rules_all"), runs("rules_random")
     table = {}
     for n in JOB + MK:
         t = [tabu[f"{n} {s}"]["value"] for s in SEEDS]
         lo, hi = pub[n]
         inst = load(n)
         table[n] = {"jobs": inst.n_jobs, "machines": inst.n_machines, "operations": inst.n_ops, "published": [lo, hi],
-                    "rule": rules[n]["best_rule"], "rule_value": rules[n]["best"],
-                    "rule_gap": r1(100 * (rules[n]["best"] / hi - 1)),
+                    "rule": every[n]["best_rule"], "rule_value": every[n]["best"], "rules_tried": len(every[n]["values"]),
+                    "rule_gap": r1(100 * (every[n]["best"] / hi - 1)),
+                    "basic_rule": rules[n]["best_rule"], "basic_rule_value": rules[n]["best"], "random_value": min(rand[n]["value"], every[n]["best"]),
+                    "simple_bound": rules[n]["lower_bound"],
                     "cp": cp[n]["value"], "cp_bound": cp[n]["bound"], "cp_proven": cp[n]["proven"],
                     "highs": highs[n]["value"], "highs_bound": highs[n]["bound"], "highs_proven": highs[n]["proven"],
                     "tabu_mean": r1(mean(t)), "tabu_best": min(t), "tabu_worst": max(t), "tabu_median": median(t),
@@ -54,13 +57,22 @@ def static(pub):
             "highs_proven": sum(table[n]["highs_proven"] for n in names),
             "highs_matches_published": sum(table[n]["highs"] == table[n]["published"][1] for n in names),
             "highs_bound_is_optimal": sum(table[n]["highs_bound"] == table[n]["published"][1] for n in names),
-            "rule_gap": r1(gap(lambda t: t["rule_value"])),
+            "of_these_by_load_row": sum(table[n]["highs_bound"] == table[n]["published"][1] == table[n]["simple_bound"]
+                                        for n in names),
+            "rules_tried": max(table[n]["rules_tried"] for n in names),
+            "rule_gap": r2(gap(lambda t: t["rule_value"])), "basic_rule_gap": r2(gap(lambda t: t["basic_rule_value"])),
+            "random_gap": r2(gap(lambda t: t["random_value"])),
+            "single_rules": {r: r1(mean(100 * (every[n]["values"][r] / table[n]["published"][1] - 1) for n in names))
+                             for r in every[names[0]]["values"]},
+            "rule_is_optimal": sum(table[n]["rule_value"] == table[n]["published"][1] for n in names),
             "tabu_gap": r2(mean(100 * (exact_mean(n) / table[n]["published"][1] - 1) for n in names)),
             "tabu_gap_best_seed": r2(gap(lambda t: t["tabu_best"])), "tabu_gap_worst_seed": r2(gap(lambda t: t["tabu_worst"])),
             "tabu_largest_gap": max((table[n]["tabu_gap"], n) for n in names),
             "tabu_reaches_published_in_some_seed": sum(table[n]["tabu_best"] == table[n]["published"][1] for n in names),
             "tabu_reaches_published_in_all_seeds": sum(table[n]["tabu_worst"] == table[n]["published"][1] for n in names),
-            "tabu_below_rule_percent": r1(mean(100 * (1 - exact_mean(n) / table[n]["rule_value"]) for n in names)),
+            "tabu_below_rule_percent": r2(mean(100 * (1 - exact_mean(n) / table[n]["rule_value"]) for n in names)),
+            "tabu_below_basic_rule_percent": r2(mean(100 * (1 - exact_mean(n) / table[n]["basic_rule_value"]) for n in names)),
+            "tabu_below_random_percent": r2(mean(100 * (1 - exact_mean(n) / table[n]["random_value"]) for n in names)),
             "not_better_than_rule": [n for n in names if table[n]["tabu_median"] >= table[n]["rule_value"]],
         }
 
@@ -82,10 +94,12 @@ def static(pub):
 def controls(pub):
     tabu, anyswap, big = runs("tabu"), runs("any_swap"), runs("big_m")
     rows = {n: {"critical_only": r1(mean(tabu[f"{n} {s}"]["value"] for s in SEEDS)),
-                "any_pair": r1(mean(anyswap[f"{n} {s}"]["value"] for s in SEEDS)), "published": pub[n][1]} for n in TEN}
-    gap = lambda key: r1(mean(100 * (rows[n][key] / rows[n]["published"] - 1) for n in TEN))
+                **{f"any_pair_{how}": r1(mean(anyswap[f"{n} {s} {how}"]["value"] for s in SEEDS)) for how in ("estimate", "exact")},
+                "published": pub[n][1]} for n in TEN}
+    gap = lambda key: r2(mean(100 * (rows[n][key] / rows[n]["published"] - 1) for n in TEN))
     variants = ["tight", "loose", "tight, no load rows", "tight, no presolve", "loose, no presolve"]
-    out = {"instances": len(TEN), "critical_only_gap": gap("critical_only"), "any_pair_gap": gap("any_pair"), "table": rows}
+    out = {"instances": len(TEN), "critical_only_gap": gap("critical_only"), "any_pair_gap": gap("any_pair_estimate"),
+           "any_pair_exact_gap": gap("any_pair_exact"), "table": rows}
     bm = {v: {"proven": sum(big[f"{n} {v}"]["proven"] for n in SMALL), "of": len(SMALL),
               "nodes": {n: big[f"{n} {v}"]["nodes"] for n in SMALL},
               "proven_each": {n: big[f"{n} {v}"]["proven"] for n in SMALL},
@@ -100,7 +114,7 @@ def controls(pub):
 
 
 def replan():
-    data = runs("replan")
+    data, simple = runs("replan"), runs("replan_simple")
     out = {}
     names = CONFIG["replan_instances"]
     groups = {"job_shop": [n for n in names if n not in MK], "flexible": [n for n in names if n in MK], "all": names}
@@ -108,14 +122,17 @@ def replan():
         for kind in ("stop", "rush"):
             cases = [f"{n} {kind} {i}" for n in members for i in range(CONFIG["replan_events_per_kind"])]
             block = {"cases": len(cases)}
-            for p in POLICIES:
-                rows = [data[f"{c} {p}"] for c in cases]
+            for p in POLICIES + ["simple"]:
+                rows = [simple[c] if p == "simple" else data[f"{c} {p}"] for c in cases]
                 ref = [data[f"{c} shift"] for c in cases]
                 block[p] = {
                     "delay_percent": r2(mean(100 * (r["makespan"] / r["base_makespan"] - 1) for r in rows)),
                     "makespan_vs_shift_percent": r2(mean(100 * (1 - r["makespan"] / q["makespan"]) for r, q in zip(rows, ref))),
-                    "start_changed": r1(mean(r["start_changed"] for r in rows)),
-                    "start_changed_percent": r1(mean(100 * r["start_changed"] / r["open_operations"] for r in rows)),
+                    "makespan_vs_simple_percent": r2(mean(100 * (1 - r["makespan"] / simple[c]["makespan"])
+                                                          for r, c in zip(rows, cases))),
+                    "changed": r1(mean(r["changed"] for r in rows)),
+                    "changed_percent": r1(mean(100 * r["changed"] / r["open_operations"] for r in rows)),
+                    "machine_changed": r1(mean(r["machine_changed"] for r in rows)),
                     "order_changed": r1(mean(r["order_changed"] for r in rows)),
                     "order_changed_percent": r1(mean(100 * r["order_changed"] / r["open_operations"] for r in rows)),
                     "rush_late_percent": r2(mean(100 * r["rush_late"] / r["base_makespan"] for r in rows)),
@@ -126,27 +143,36 @@ def replan():
             block["open_operations"] = r1(mean(data[f"{c} shift"]["open_operations"] for c in cases))
             out[f"{g} {kind}"] = block
     every = [k[:-6] for k in data if k.endswith(" shift")]
-    pick = lambda p, f: [data[f"{c} {p}"][f] for c in every]
-    vs = lambda p, q: r2(mean(100 * (a / b - 1) for a, b in zip(pick(p, "makespan"), pick(q, "makespan"))))
-    earlier = [a - b for a, b in zip(pick("0", "makespan"), pick("shift", "makespan"))]
-    out["overall"] = {"cases": len(every), "free_earlier": sum(x < 0 for x in earlier), "free_same": sum(x == 0 for x in earlier),
-                      "free_later": sum(x > 0 for x in earlier), "free_vs_shift_percent": vs("0", "shift"), "price1_vs_free_percent": vs("1", "0"),
-                      "price5_vs_free_percent": vs("5", "0"), "tie_vs_free_percent": vs("tie", "0"),
-                      "changed": {p: r1(mean(pick(p, "start_changed"))) for p in POLICIES},
-                      "price1_fewer_changes_percent": r1(100 * (1 - sum(pick("1", "start_changed")) / sum(pick("0", "start_changed")))),
-                      "tie_fewer_changes_percent": r1(100 * (1 - sum(pick("tie", "start_changed")) / sum(pick("0", "start_changed")))),
-                      "price5_fewer_changes_percent": r1(100 * (1 - sum(pick("5", "start_changed")) / sum(pick("0", "start_changed"))))}
+    pick = lambda p, f: [(simple[c] if p == "simple" else data[f"{c} {p}"])[f] for c in every]
+    vs = lambda p, q: [100 * (a / b - 1) for a, b in zip(pick(p, "makespan"), pick(q, "makespan"))]
+    fewer = lambda p, q: r1(100 * (1 - sum(pick(p, "changed")) / sum(pick(q, "changed"))))
+    versus = lambda p, q: {"percent": r2(mean(vs(p, q))), "largest_percent": r2(max(vs(p, q))), "earlier": sum(x < 0 for x in vs(p, q)),
+                           "same": sum(x == 0 for x in vs(p, q)), "later": sum(x > 0 for x in vs(p, q))}
+    unproven = {p: [c for c in every if not data[f"{c} {p}"].get("proven", True)] for p in POLICIES}
+    out["overall"] = {
+        "cases": len(every), "free_vs_shift": versus("0", "shift"), "free_vs_simple": versus("0", "simple"),
+        "price1_vs_free": versus("1", "0"), "price5_vs_free": versus("5", "0"), "tie_vs_free": versus("tie", "0"),
+        "changed": {p: r1(mean(pick(p, "changed"))) for p in POLICIES + ["simple"]},
+        "fewer_changes_than_free": {p: fewer(p, "0") for p in ("1", "5", "tie")},
+        "fewer_changes_than_shift": {p: fewer(p, "shift") for p in ("1", "5", "tie")},
+        "tie_changes_versus_shift": {"fewer": sum(a < b for a, b in zip(pick("tie", "changed"), pick("shift", "changed"))),
+                                     "same": sum(a == b for a, b in zip(pick("tie", "changed"), pick("shift", "changed"))),
+                                     "more": sum(a > b for a, b in zip(pick("tie", "changed"), pick("shift", "changed")))},
+        "solved": sum(len(every) for p in POLICIES if p != "shift"), "unproven": {p: len(v) for p, v in unproven.items()},
+        "unproven_total": sum(len(v) for v in unproven.values()),
+        "simple_plans_tried": {k: max(len(simple[c]["values"]) for c in every if f" {k} " in c) for k in ("stop", "rush")}}
     return out
 
 
 def tardiness(pub):
-    data = runs("tardiness")
+    data, every = runs("tardiness"), runs("tardiness_rules")
     rows, conflicts = {}, []
     for f in CONFIG["tightness"]:
         for n in TEN:
             t = [data[f"{n} {f} tabu {s}"]["value"] for s in SEEDS]
             cp, rule = data[f"{n} {f} cp"], data[f"{n} {f} rules"]
-            rows[f"{n} {f}"] = {"published": pub[f][n], "rule": rule["best_rule"], "rule_value": rule["best"],
+            rows[f"{n} {f}"] = {"published": pub[f][n], "rule": every[f"{n} {f}"]["best_rule"], "rule_value": every[f"{n} {f}"]["best"],
+                                "basic_rule": rule["best_rule"], "basic_rule_value": rule["best"],
                                 "tabu_mean": r1(mean(t)), "tabu_best": min(t), "tabu_worst": max(t),
                                 "cp": cp["value"], "cp_bound": cp["bound"], "cp_proven": cp["proven"]}
             if cp["proven"] and cp["value"] != pub[f][n] or cp["bound"] > pub[f][n]:
@@ -155,14 +181,15 @@ def tardiness(pub):
                  "both_proven": data[f"{n} 1.3 cp"]["proven"] and data[f"{n} 1.3 highs"]["proven"]} for n in SMALL}
     conflicts += [n for n, r in small.items() if r["both_proven"] and r["cp"] != r["highs"]]
     tot = lambda key, sel=rows: r1(sum(sel[k][key] for k in sel))
-    out = {"cases": len(rows), "table": rows, "small": small, "small_both_proven": sum(r["both_proven"] for r in small.values()),
+    out = {"cases": len(rows), "rules_tried": max(len(v["values"]) for v in every.values()), "table": rows, "small": small, "small_both_proven": sum(r["both_proven"] for r in small.values()),
            "conflicts": conflicts, "cp_proven": sum(r["cp_proven"] for r in rows.values()),
            "cp_matches_published": sum(r["cp"] == r["published"] for r in rows.values()),
            "tabu_matches_published": sum(r["tabu_best"] == r["published"] for r in rows.values())}
     for f in CONFIG["tightness"] + ["all"]:
         sel = {k: r for k, r in rows.items() if f == "all" or k.endswith(f)}
-        s = {key: tot(key, sel) for key in ("published", "rule_value", "tabu_mean", "tabu_best", "cp")}
+        s = {key: tot(key, sel) for key in ("published", "rule_value", "basic_rule_value", "tabu_mean", "tabu_best", "cp")}
         s["tabu_below_rule_percent"] = r1(100 * (1 - s["tabu_mean"] / s["rule_value"]))
+        s["tabu_below_basic_rule_percent"] = r1(100 * (1 - s["tabu_mean"] / s["basic_rule_value"]))
         s["tabu_above_published_percent"] = r1(100 * (s["tabu_mean"] / s["published"] - 1))
         s["cp_above_published_percent"] = r1(100 * (s["cp"] / s["published"] - 1))
         out[f"sum {f}"] = s
@@ -185,9 +212,10 @@ def main() -> int:
     s["failed_criteria"] = {
         "F1": failed > 0, "F2": bool(s["static"]["conflicts"] or t["conflicts"]),
         "F3": j["tabu_gap"] > 3 or m["tabu_gap"] > 5 or bool(not_better),
-        "F4": cr["any_pair_gap"] <= cr["critical_only_gap"], "F5": o["free_vs_shift_percent"] > -1,
-        "F6": o["price1_fewer_changes_percent"] < 20 or o["price1_vs_free_percent"] > 1,
-        "F6 price 5": o["price5_fewer_changes_percent"] < 20 or o["price5_vs_free_percent"] > 1,
+        "F4": min(cr["any_pair_gap"], cr["any_pair_exact_gap"]) <= cr["critical_only_gap"],
+        "F5": o["free_vs_shift"]["percent"] > -1,
+        "F6": o["fewer_changes_than_free"]["1"] < 20 or o["price1_vs_free"]["percent"] > 1,
+        "F6 price 5": o["fewer_changes_than_free"]["5"] < 20 or o["price5_vs_free"]["percent"] > 1,
         "F7": t["sum all"]["tabu_below_rule_percent"] < 10}
     save_json(RESULTS / "summary.json", s)
     print("schedules", s["checked"], "failed criteria", s["failed_criteria"])

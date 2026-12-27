@@ -22,8 +22,9 @@ from jobshop.check import check_record
 from jobshop.cp import solve_cp
 from jobshop.instance import FT, LA, MK, Schedule, load
 from jobshop.mip import solve_copt, solve_highs
-from jobshop.reschedule import Event, draw_events, left_shift, measure, record, replan, shift_only
-from jobshop.rules import MAKESPAN_RULES, TARDINESS_RULES, dispatch
+from jobshop.reschedule import Event, draw_events, left_shift, measure, record, replan, shift_only, simple_plans
+from jobshop.rules import (MAKESPAN_RULES, MORE_RULES, MORE_TARDINESS_RULES, TARDINESS_RULES, dispatch, every_rule,
+                           randomised_rules)
 from jobshop.tabu import simple_lower_bound, tabu_flexible, tabu_jobshop, tabu_tardiness
 from jobshop.tardiness import due_dates, job_weights, weighted_tardiness
 
@@ -36,6 +37,7 @@ CONFIG = {
     "tabu_iterations": {"job shop": 40000, "flexible": 3000, "tardiness": 10000},
     "big_m_seconds": 60, "replan_instances": TEN + MK[:5], "replan_events_per_kind": 2,
     "replan_prices": [0, 1, 5, "tie"], "replan_work": 10.0, "tightness": ["1.3", "1.5"],
+    "random_rule_runs": 300,
 }
 # Page: the instances have no time unit, so the page assumes one (minutes per unit) to talk about hours.
 PAGE = {"ft06": 10, "la01": 1, "la16": 1, "mk01": 15}
@@ -111,6 +113,26 @@ def stage_rules(_):
         yield name, job
 
 
+def stage_rules_all(_):
+    """A stronger yardstick than the five basic rules: more rules, built in every way. No search uses it."""
+    for name in ALL:
+        def job(name=name):
+            inst = load(name)
+            plans = every_rule(inst, MAKESPAN_RULES + MORE_RULES)
+            values = {r: s.makespan for r, s in plans.items()}
+            best = min(values, key=values.get)
+            return {"values": values, "best_rule": best, "best": values[best]}, [simple_record(inst, plans[best], name)]
+        yield name, job
+
+
+def stage_rules_random(_):
+    for name in ALL:
+        def job(name=name):
+            sched = randomised_rules(load(name), CONFIG["random_rule_runs"])
+            return {"value": sched.makespan}, [simple_record(load(name), sched, name)]
+        yield name, job
+
+
 def _exact_run(inst, r, label, **kw):
     sched = r.pop("schedule", None)
     return r, ([simple_record(inst, sched, label, **kw)] if sched else [])
@@ -161,14 +183,15 @@ def stage_tabu(_):
 
 def stage_any_swap(_):
     cfg = tuned()["job shop"]
-    for name in TEN:
-        for seed in SEEDS:
-            def job(name=name, seed=seed):
-                r = tabu_jobshop(load(name), seed=seed, iterations=CONFIG["tabu_iterations"]["job shop"],
-                                 any_swap=True, **cfg)
-                sched = r.pop("schedule")
-                return r, [simple_record(load(name), sched, f"{name} {seed}")]
-            yield f"{name} {seed}", job
+    for how in ("estimate", "exact"):
+        for name in TEN:
+            for seed in SEEDS:
+                def job(name=name, seed=seed, how=how):
+                    r = tabu_jobshop(load(name), seed=seed, iterations=CONFIG["tabu_iterations"]["job shop"],
+                                     any_swap=how, **cfg)
+                    sched = r.pop("schedule")
+                    return r, [simple_record(load(name), sched, f"{name} {seed} {how}")]
+                yield f"{name} {seed} {how}", job
 
 
 def stage_big_m(_):
@@ -229,6 +252,21 @@ def stage_tardiness(_):
             yield f"{name} {f} tabu {seed}", job_tabu
 
 
+def stage_tardiness_rules(_):
+    """Every rule of both lists, built in both ways, for the twelve reported tardiness cases."""
+    for name in TEN:
+        for f in CONFIG["tightness"]:
+            def job(name=name, f=f):
+                inst = load(name)
+                due, w = due_dates(inst, f), job_weights(inst.n_jobs)
+                plans = every_rule(inst, MAKESPAN_RULES + MORE_RULES + TARDINESS_RULES + MORE_TARDINESS_RULES, due=due, weight=w)
+                values = {r: weighted_tardiness(inst, s, due, w) for r, s in plans.items()}
+                best = min(values, key=values.get)
+                return ({"values": values, "best_rule": best, "best": values[best]},
+                        [simple_record(inst, plans[best], f"{name} {f}", due, w)])
+            yield f"{name} {f}", job
+
+
 def base_plan(out, name):
     recs = {r["label"]: r for r in read_json(out / "schedules" / "cp.json", [])}
     return left_shift(load(name), plan_of(recs[name]))
@@ -259,6 +297,22 @@ def stage_replan(out):
                 yield label, lambda a=(name, base, event, price, label, CONFIG["replan_work"]): _replan_job(*a)
 
 
+def stage_replan_simple(out):
+    """What a planner could reach without a solver; the best of these is the yardstick for re-planning."""
+    for name in CONFIG["replan_instances"]:
+        base = base_plan(out, name)
+        for i, event in enumerate(draw_events(load(name), base, CONFIG["replan_events_per_kind"])):
+            def job(name=name, base=base, event=event, label=f"{name} {event.kind} {i % CONFIG['replan_events_per_kind']}"):
+                inst = load(name)
+                plans = simple_plans(inst, base, event)
+                m = {k: measure(inst, base, s, event) for k, s in plans.items()}
+                best = min(m, key=lambda k: (m[k]["makespan"] + m[k]["rush_late"], m[k]["makespan"], m[k]["changed"]))
+                values = {k: [v["makespan"], v["rush_late"], v["changed"], v["order_changed"]] for k, v in m.items()}
+                return ({"values": values, "best": best, **m[best], "base_makespan": base.makespan},
+                        [record(inst, base, event, plans[best], label)])
+            yield f"{name} {event.kind} {i % CONFIG['replan_events_per_kind']}", job
+
+
 def stage_page(out):
     """The stops and rush orders one can click on the page; the event is always at 30 % of the plan."""
     for name, minutes in PAGE.items():
@@ -269,14 +323,30 @@ def stage_page(out):
                   for m in range(inst.n_machines) for h in PAGE_HOURS]
         events += [(f"rush {j}", Event("rush", now, rush_job=j)) for j in range(inst.n_jobs)]
         for tag, event in events:
-            for price in (None, 0, 1):
+            for price in (None, 0, 1, "tie"):
                 label = f"{name} {tag} {'shift' if price is None else price}"
                 yield label, lambda a=(name, base, event, price, label, 5.0): _replan_job(*a)
 
 
-STAGES = {"rules": stage_rules, "cp": stage_cp, "tabu": stage_tabu, "highs": stage_highs, "copt": stage_copt,
-          "big_m": stage_big_m, "any_swap": stage_any_swap, "tardiness": stage_tardiness, "replan": stage_replan,
+STAGES = {"rules": stage_rules, "rules_all": stage_rules_all, "rules_random": stage_rules_random, "cp": stage_cp, "tabu": stage_tabu, "highs": stage_highs, "copt": stage_copt,
+          "big_m": stage_big_m, "any_swap": stage_any_swap, "tardiness": stage_tardiness,
+          "tardiness_rules": stage_tardiness_rules, "replan": stage_replan, "replan_simple": stage_replan_simple,
           "page": stage_page}
+
+
+def processor():
+    """Name of the processor this runs on."""
+    try:
+        if platform.system() == "Windows":
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as key:
+                return winreg.QueryValueEx(key, "ProcessorNameString")[0].strip()
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return platform.processor() or platform.machine()
 
 
 def environment():
@@ -288,8 +358,22 @@ def environment():
     system = f"{platform.system()} {platform.release()}"
     if platform.system() == "Windows" and int(platform.version().split(".")[-1]) >= 22000:
         system = "Windows 11"                        # some Python versions still report 10
-    return {"processor": "Intel Core i7-11370H，4 核 8 线程，16 GB，同时有别的任务在跑", "system": system, "python": platform.python_version(),
+    return {"processor": processor(), "threads": os.cpu_count(), "system": system, "python": platform.python_version(),
             "highspy": ver("highspy"), "ortools": ver("ortools"), "coptpy": ver("coptpy")}
+
+
+def save_config(out, new_results):
+    """Settings and environment belong to the results, so a run that computes nothing leaves them alone.
+    A package that is missing now keeps the version its stored results were computed with."""
+    path = out / "config.json"
+    old = read_json(path, {})
+    if old and not new_results:
+        return
+    before = old.get("environment", {})
+    env = {k: v if v is not None else before.get(k) for k, v in environment().items()}
+    if "note" in before and before.get("processor") == env.get("processor"):
+        env["note"] = before["note"]                 # a remark added by hand, for instance that the machine was busy
+    save_json(path, {"settings": CONFIG, "page_minutes_per_unit": PAGE, "tabu_choice": tuned(), "environment": env})
 
 
 def by_clock(stage, key):
@@ -306,8 +390,8 @@ def main(argv=None) -> int:
     ap.add_argument("--keys", default="", help="only items whose name contains this text")
     args = ap.parse_args(argv)
     out, stop = Path(args.out).resolve(), time.time() + 60 * args.minutes
-    save_json(out / "config.json", {"settings": CONFIG, "page_minutes_per_unit": PAGE, "tabu_choice": tuned(),
-                                    "environment": environment()})
+    save_config(out, False)
+    computed = False
     for stage in args.stages or list(STAGES):
         if stage == "copt" and environment()["coptpy"] is None:
             print("coptpy is not installed, the COPT cross-check is skipped")
@@ -323,6 +407,9 @@ def main(argv=None) -> int:
             run, plans = job()
             if run is not None:
                 store.add(key, run, plans)
+                if not computed:
+                    save_config(out, True)
+                    computed = True
         print(f"stage {stage} complete: {len(store.runs)} items", flush=True)
     return 0
 

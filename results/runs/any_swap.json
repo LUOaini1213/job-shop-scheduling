@@ -1,182 +1,362 @@
 {
- "ft10 0": {
-  "value": 1017,
+ "ft10 0 estimate": {
+  "value": 967,
   "iterations": 40000,
-  "best_iteration": 11002,
+  "best_iteration": 12251,
   "evaluated": 320000
  },
- "ft10 1": {
-  "value": 1036,
+ "ft10 1 estimate": {
+  "value": 982,
   "iterations": 40000,
-  "best_iteration": 15001,
+  "best_iteration": 9849,
   "evaluated": 320000
  },
- "ft10 2": {
-  "value": 1049,
+ "ft10 2 estimate": {
+  "value": 971,
   "iterations": 40000,
-  "best_iteration": 32004,
+  "best_iteration": 31760,
   "evaluated": 320000
  },
- "ft10 3": {
-  "value": 1037,
+ "ft10 3 estimate": {
+  "value": 980,
   "iterations": 40000,
-  "best_iteration": 13001,
+  "best_iteration": 39136,
   "evaluated": 320000
  },
- "ft10 4": {
-  "value": 1047,
+ "ft10 4 estimate": {
+  "value": 971,
   "iterations": 40000,
-  "best_iteration": 29003,
+  "best_iteration": 25635,
   "evaluated": 320000
  },
- "la16 0": {
-  "value": 1054,
+ "la16 0 estimate": {
+  "value": 957,
   "iterations": 40000,
-  "best_iteration": 0,
+  "best_iteration": 37945,
   "evaluated": 320000
  },
- "la16 1": {
-  "value": 1054,
+ "la16 1 estimate": {
+  "value": 961,
   "iterations": 40000,
-  "best_iteration": 0,
+  "best_iteration": 36793,
   "evaluated": 320000
  },
- "la16 2": {
-  "value": 1050,
+ "la16 2 estimate": {
+  "value": 989,
   "iterations": 40000,
-  "best_iteration": 35001,
+  "best_iteration": 13839,
   "evaluated": 320000
  },
- "la16 3": {
-  "value": 1048,
+ "la16 3 estimate": {
+  "value": 982,
   "iterations": 40000,
-  "best_iteration": 6001,
+  "best_iteration": 21620,
   "evaluated": 320000
  },
- "la16 4": {
-  "value": 1054,
+ "la16 4 estimate": {
+  "value": 991,
   "iterations": 40000,
-  "best_iteration": 0,
+  "best_iteration": 19934,
   "evaluated": 320000
  },
- "la17 0": {
-  "value": 831,
+ "la17 0 estimate": {
+  "value": 793,
   "iterations": 40000,
-  "best_iteration": 1,
+  "best_iteration": 1834,
   "evaluated": 320000
  },
- "la17 1": {
-  "value": 819,
+ "la17 1 estimate": {
+  "value": 790,
   "iterations": 40000,
-  "best_iteration": 35013,
+  "best_iteration": 15881,
   "evaluated": 320000
  },
- "la17 2": {
-  "value": 830,
+ "la17 2 estimate": {
+  "value": 792,
   "iterations": 40000,
-  "best_iteration": 13002,
+  "best_iteration": 29929,
   "evaluated": 320000
  },
- "la17 3": {
-  "value": 830,
+ "la17 3 estimate": {
+  "value": 785,
   "iterations": 40000,
-  "best_iteration": 16004,
+  "best_iteration": 19828,
   "evaluated": 320000
  },
- "la17 4": {
-  "value": 831,
+ "la17 4 estimate": {
+  "value": 791,
   "iterations": 40000,
-  "best_iteration": 3,
+  "best_iteration": 39105,
   "evaluated": 320000
  },
- "la18 0": {
-  "value": 958,
+ "la18 0 estimate": {
+  "value": 860,
   "iterations": 40000,
-  "best_iteration": 20002,
+  "best_iteration": 2621,
   "evaluated": 320000
  },
- "la18 1": {
-  "value": 942,
+ "la18 1 estimate": {
+  "value": 867,
   "iterations": 40000,
-  "best_iteration": 24002,
+  "best_iteration": 5018,
   "evaluated": 320000
  },
- "la18 2": {
-  "value": 932,
+ "la18 2 estimate": {
+  "value": 875,
   "iterations": 40000,
-  "best_iteration": 33010,
+  "best_iteration": 37630,
   "evaluated": 320000
  },
- "la18 3": {
-  "value": 945,
+ "la18 3 estimate": {
+  "value": 858,
   "iterations": 40000,
-  "best_iteration": 25005,
+  "best_iteration": 15991,
   "evaluated": 320000
  },
- "la18 4": {
-  "value": 945,
+ "la18 4 estimate": {
+  "value": 869,
   "iterations": 40000,
-  "best_iteration": 17003,
+  "best_iteration": 38268,
   "evaluated": 320000
  },
- "la19 0": {
-  "value": 923,
+ "la19 0 estimate": {
+  "value": 866,
   "iterations": 40000,
-  "best_iteration": 23001,
+  "best_iteration": 8216,
   "evaluated": 320000
  },
- "la19 1": {
-  "value": 925,
+ "la19 1 estimate": {
+  "value": 860,
   "iterations": 40000,
-  "best_iteration": 17001,
+  "best_iteration": 15017,
   "evaluated": 320000
  },
- "la19 2": {
+ "la19 2 estimate": {
+  "value": 875,
+  "iterations": 40000,
+  "best_iteration": 581,
+  "evaluated": 320000
+ },
+ "la19 3 estimate": {
+  "value": 875,
+  "iterations": 40000,
+  "best_iteration": 1301,
+  "evaluated": 320000
+ },
+ "la19 4 estimate": {
+  "value": 859,
+  "iterations": 40000,
+  "best_iteration": 18959,
+  "evaluated": 320000
+ },
+ "la20 0 estimate": {
+  "value": 939,
+  "iterations": 40000,
+  "best_iteration": 3192,
+  "evaluated": 320000
+ },
+ "la20 1 estimate": {
+  "value": 928,
+  "iterations": 40000,
+  "best_iteration": 28454,
+  "evaluated": 320000
+ },
+ "la20 2 estimate": {
+  "value": 934,
+  "iterations": 40000,
+  "best_iteration": 2125,
+  "evaluated": 320000
+ },
+ "la20 3 estimate": {
   "value": 922,
   "iterations": 40000,
-  "best_iteration": 7001,
+  "best_iteration": 31160,
   "evaluated": 320000
  },
- "la19 3": {
-  "value": 922,
+ "la20 4 estimate": {
+  "value": 934,
   "iterations": 40000,
-  "best_iteration": 12001,
+  "best_iteration": 8807,
   "evaluated": 320000
  },
- "la19 4": {
-  "value": 911,
+ "ft10 0 exact": {
+  "value": 971,
   "iterations": 40000,
-  "best_iteration": 2001,
+  "best_iteration": 20426,
   "evaluated": 320000
  },
- "la20 0": {
-  "value": 964,
+ "ft10 1 exact": {
+  "value": 980,
   "iterations": 40000,
-  "best_iteration": 0,
+  "best_iteration": 13268,
   "evaluated": 320000
  },
- "la20 1": {
-  "value": 964,
+ "ft10 2 exact": {
+  "value": 971,
   "iterations": 40000,
-  "best_iteration": 0,
+  "best_iteration": 14559,
   "evaluated": 320000
  },
- "la20 2": {
-  "value": 964,
+ "ft10 3 exact": {
+  "value": 988,
   "iterations": 40000,
-  "best_iteration": 0,
+  "best_iteration": 32814,
   "evaluated": 320000
  },
- "la20 3": {
-  "value": 964,
+ "ft10 4 exact": {
+  "value": 977,
   "iterations": 40000,
-  "best_iteration": 0,
+  "best_iteration": 30341,
   "evaluated": 320000
  },
- "la20 4": {
-  "value": 964,
+ "la16 0 exact": {
+  "value": 956,
   "iterations": 40000,
-  "best_iteration": 0,
+  "best_iteration": 16018,
+  "evaluated": 320000
+ },
+ "la16 1 exact": {
+  "value": 979,
+  "iterations": 40000,
+  "best_iteration": 7718,
+  "evaluated": 320000
+ },
+ "la16 2 exact": {
+  "value": 959,
+  "iterations": 40000,
+  "best_iteration": 31667,
+  "evaluated": 320000
+ },
+ "la16 3 exact": {
+  "value": 954,
+  "iterations": 40000,
+  "best_iteration": 33883,
+  "evaluated": 320000
+ },
+ "la16 4 exact": {
+  "value": 969,
+  "iterations": 40000,
+  "best_iteration": 32306,
+  "evaluated": 320000
+ },
+ "la17 0 exact": {
+  "value": 793,
+  "iterations": 40000,
+  "best_iteration": 38180,
+  "evaluated": 320000
+ },
+ "la17 1 exact": {
+  "value": 793,
+  "iterations": 40000,
+  "best_iteration": 7057,
+  "evaluated": 320000
+ },
+ "la17 2 exact": {
+  "value": 784,
+  "iterations": 40000,
+  "best_iteration": 17734,
+  "evaluated": 320000
+ },
+ "la17 3 exact": {
+  "value": 795,
+  "iterations": 40000,
+  "best_iteration": 29819,
+  "evaluated": 320000
+ },
+ "la17 4 exact": {
+  "value": 795,
+  "iterations": 40000,
+  "best_iteration": 11829,
+  "evaluated": 320000
+ },
+ "la18 0 exact": {
+  "value": 861,
+  "iterations": 40000,
+  "best_iteration": 16260,
+  "evaluated": 320000
+ },
+ "la18 1 exact": {
+  "value": 900,
+  "iterations": 40000,
+  "best_iteration": 17157,
+  "evaluated": 320000
+ },
+ "la18 2 exact": {
+  "value": 863,
+  "iterations": 40000,
+  "best_iteration": 34350,
+  "evaluated": 320000
+ },
+ "la18 3 exact": {
+  "value": 865,
+  "iterations": 40000,
+  "best_iteration": 33915,
+  "evaluated": 320000
+ },
+ "la18 4 exact": {
+  "value": 861,
+  "iterations": 40000,
+  "best_iteration": 5050,
+  "evaluated": 320000
+ },
+ "la19 0 exact": {
+  "value": 875,
+  "iterations": 40000,
+  "best_iteration": 16729,
+  "evaluated": 320000
+ },
+ "la19 1 exact": {
+  "value": 880,
+  "iterations": 40000,
+  "best_iteration": 12454,
+  "evaluated": 320000
+ },
+ "la19 2 exact": {
+  "value": 880,
+  "iterations": 40000,
+  "best_iteration": 11751,
+  "evaluated": 320000
+ },
+ "la19 3 exact": {
+  "value": 873,
+  "iterations": 40000,
+  "best_iteration": 34035,
+  "evaluated": 320000
+ },
+ "la19 4 exact": {
+  "value": 866,
+  "iterations": 40000,
+  "best_iteration": 23255,
+  "evaluated": 320000
+ },
+ "la20 0 exact": {
+  "value": 941,
+  "iterations": 40000,
+  "best_iteration": 5559,
+  "evaluated": 320000
+ },
+ "la20 1 exact": {
+  "value": 944,
+  "iterations": 40000,
+  "best_iteration": 12527,
+  "evaluated": 320000
+ },
+ "la20 2 exact": {
+  "value": 924,
+  "iterations": 40000,
+  "best_iteration": 26459,
+  "evaluated": 320000
+ },
+ "la20 3 exact": {
+  "value": 944,
+  "iterations": 40000,
+  "best_iteration": 12023,
+  "evaluated": 320000
+ },
+ "la20 4 exact": {
+  "value": 941,
+  "iterations": 40000,
+  "best_iteration": 3396,
   "evaluated": 320000
  }
 }

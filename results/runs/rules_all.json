@@ -1,0 +1,267 @@
+{
+ "ft06": {
+  "values": {"SPT": 88, "SPT active": 94, "LPT": 77, "LPT active": 86, "MWKR": 61, "MWKR active": 67, "LWKR": 83, "LWKR active": 96, "FIFO": 65, "FIFO active": 65, "MOPNR": 59, "MOPNR active": 60, "LOPNR": 87, "LOPNR active": 96, "LRM": 60, "LRM active": 57, "SRM": 70, "SRM active": 96, "SPT/TWKR": 68, "SPT/TWKR active": 65, "LPT/TWKR": 72, "LPT/TWKR active": 73, "SPT/TWK": 77, "SPT/TWK active": 80, "LPT/TWK": 67, "LPT/TWK active": 79, "WINQ": 73, "WINQ active": 72},
+  "best_rule": "LRM active",
+  "best": 57
+ },
+ "ft10": {
+  "values": {"SPT": 1074, "SPT active": 1429, "LPT": 1295, "LPT active": 1355, "MWKR": 1108, "MWKR active": 1178, "LWKR": 1334, "LWKR active": 1520, "FIFO": 1184, "FIFO active": 1184, "MOPNR": 1135, "MOPNR active": 1224, "LOPNR": 1280, "LOPNR active": 1580, "LRM": 1090, "LRM active": 1165, "SRM": 1334, "SRM active": 1563, "SPT/TWKR": 1007, "SPT/TWKR active": 1111, "LPT/TWKR": 1310, "LPT/TWKR active": 1635, "SPT/TWK": 1057, "SPT/TWK active": 1485, "LPT/TWK": 1274, "LPT/TWK active": 1331, "WINQ": 1209, "WINQ active": 1349},
+  "best_rule": "SPT/TWKR",
+  "best": 1007
+ },
+ "ft20": {
+  "values": {"SPT": 1267, "SPT active": 1675, "LPT": 1631, "LPT active": 1661, "MWKR": 1501, "MWKR active": 1556, "LWKR": 1392, "LWKR active": 1658, "FIFO": 1645, "FIFO active": 1645, "MOPNR": 1580, "MOPNR active": 1643, "LOPNR": 1425, "LOPNR active": 1746, "LRM": 1454, "LRM active": 1601, "SRM": 1451, "SRM active": 1636, "SPT/TWKR": 1259, "SPT/TWKR active": 1487, "LPT/TWKR": 1670, "LPT/TWKR active": 1836, "SPT/TWK": 1386, "SPT/TWK active": 1796, "LPT/TWK": 1702, "LPT/TWK active": 1772, "WINQ": 1476, "WINQ active": 1668},
+  "best_rule": "SPT/TWKR",
+  "best": 1259
+ },
+ "la01": {
+  "values": {"SPT": 751, "SPT active": 1185, "LPT": 822, "LPT active": 927, "MWKR": 735, "MWKR active": 735, "LWKR": 933, "LWKR active": 1078, "FIFO": 772, "FIFO active": 772, "MOPNR": 754, "MOPNR active": 775, "LOPNR": 933, "LOPNR active": 1078, "LRM": 671, "LRM active": 747, "SRM": 933, "SRM active": 966, "SPT/TWKR": 708, "SPT/TWKR active": 820, "LPT/TWKR": 972, "LPT/TWKR active": 1188, "SPT/TWK": 727, "SPT/TWK active": 941, "LPT/TWK": 877, "LPT/TWK active": 1057, "WINQ": 988, "WINQ active": 1081},
+  "best_rule": "LRM",
+  "best": 671
+ },
+ "la02": {
+  "values": {"SPT": 821, "SPT active": 1055, "LPT": 990, "LPT active": 1025, "MWKR": 817, "MWKR active": 860, "LWKR": 830, "LWKR active": 955, "FIFO": 830, "FIFO active": 830, "MOPNR": 817, "MOPNR active": 901, "LOPNR": 830, "LOPNR active": 955, "LRM": 835, "LRM active": 905, "SRM": 786, "SRM active": 1068, "SPT/TWKR": 717, "SPT/TWKR active": 770, "LPT/TWKR": 927, "LPT/TWKR active": 1060, "SPT/TWK": 755, "SPT/TWK active": 835, "LPT/TWK": 990, "LPT/TWK active": 1048, "WINQ": 841, "WINQ active": 926},
+  "best_rule": "SPT/TWKR",
+  "best": 717
+ },
+ "la03": {
+  "values": {"SPT": 672, "SPT active": 795, "LPT": 825, "LPT active": 894, "MWKR": 696, "MWKR active": 713, "LWKR": 822, "LWKR active": 981, "FIFO": 755, "FIFO active": 755, "MOPNR": 696, "MOPNR active": 726, "LOPNR": 822, "LOPNR active": 946, "LRM": 696, "LRM active": 787, "SRM": 806, "SRM active": 939, "SPT/TWKR": 650, "SPT/TWKR active": 734, "LPT/TWKR": 823, "LPT/TWKR active": 975, "SPT/TWK": 673, "SPT/TWK active": 913, "LPT/TWK": 857, "LPT/TWK active": 904, "WINQ": 770, "WINQ active": 895},
+  "best_rule": "SPT/TWKR",
+  "best": 650
+ },
+ "la04": {
+  "values": {"SPT": 711, "SPT active": 842, "LPT": 818, "LPT active": 899, "MWKR": 758, "MWKR active": 817, "LWKR": 833, "LWKR active": 963, "FIFO": 695, "FIFO active": 695, "MOPNR": 712, "MOPNR active": 695, "LOPNR": 1023, "LOPNR active": 969, "LRM": 696, "LRM active": 783, "SRM": 758, "SRM active": 1094, "SPT/TWKR": 659, "SPT/TWKR active": 750, "LPT/TWKR": 800, "LPT/TWKR active": 1113, "SPT/TWK": 682, "SPT/TWK active": 886, "LPT/TWK": 800, "LPT/TWK active": 912, "WINQ": 668, "WINQ active": 937},
+  "best_rule": "SPT/TWKR",
+  "best": 659
+ },
+ "la05": {
+  "values": {"SPT": 610, "SPT active": 977, "LPT": 693, "LPT active": 720, "MWKR": 593, "MWKR active": 621, "LWKR": 766, "LWKR active": 936, "FIFO": 610, "FIFO active": 610, "MOPNR": 593, "MOPNR active": 593, "LOPNR": 713, "LOPNR active": 871, "LRM": 593, "LRM active": 621, "SRM": 670, "SRM active": 962, "SPT/TWKR": 593, "SPT/TWKR active": 630, "LPT/TWKR": 610, "LPT/TWKR active": 915, "SPT/TWK": 620, "SPT/TWK active": 742, "LPT/TWK": 620, "LPT/TWK active": 704, "WINQ": 671, "WINQ active": 742},
+  "best_rule": "MWKR",
+  "best": 593
+ },
+ "la06": {
+  "values": {"SPT": 1200, "SPT active": 1439, "LPT": 1125, "LPT active": 1142, "MWKR": 926, "MWKR active": 926, "LWKR": 1067, "LWKR active": 1612, "FIFO": 926, "FIFO active": 926, "MOPNR": 926, "MOPNR active": 926, "LOPNR": 1200, "LOPNR active": 1611, "LRM": 926, "LRM active": 968, "SRM": 1246, "SRM active": 1471, "SPT/TWKR": 926, "SPT/TWKR active": 983, "LPT/TWKR": 1284, "LPT/TWKR active": 1370, "SPT/TWK": 1032, "SPT/TWK active": 1184, "LPT/TWK": 1105, "LPT/TWK active": 1127, "WINQ": 1097, "WINQ active": 1089},
+  "best_rule": "MWKR",
+  "best": 926
+ },
+ "la07": {
+  "values": {"SPT": 1034, "SPT active": 1242, "LPT": 1069, "LPT active": 1299, "MWKR": 970, "MWKR active": 1031, "LWKR": 1136, "LWKR active": 1290, "FIFO": 1088, "FIFO active": 1088, "MOPNR": 1022, "MOPNR active": 1031, "LOPNR": 1129, "LOPNR active": 1505, "LRM": 960, "LRM active": 1039, "SRM": 1178, "SRM active": 1285, "SPT/TWKR": 994, "SPT/TWKR active": 1084, "LPT/TWKR": 1228, "LPT/TWKR active": 1376, "SPT/TWK": 955, "SPT/TWK active": 1160, "LPT/TWK": 1190, "LPT/TWK active": 1226, "WINQ": 1052, "WINQ active": 1214},
+  "best_rule": "SPT/TWK",
+  "best": 955
+ },
+ "la08": {
+  "values": {"SPT": 942, "SPT active": 1318, "LPT": 1035, "LPT active": 1146, "MWKR": 957, "MWKR active": 1066, "LWKR": 1176, "LWKR active": 1474, "FIFO": 980, "FIFO active": 980, "MOPNR": 951, "MOPNR active": 996, "LOPNR": 1176, "LOPNR active": 1333, "LRM": 893, "LRM active": 1039, "SRM": 995, "SRM active": 1187, "SPT/TWKR": 863, "SPT/TWKR active": 1059, "LPT/TWKR": 1196, "LPT/TWKR active": 1295, "SPT/TWK": 918, "SPT/TWK active": 1184, "LPT/TWK": 1045, "LPT/TWK active": 1108, "WINQ": 1058, "WINQ active": 1090},
+  "best_rule": "SPT/TWKR",
+  "best": 863
+ },
+ "la09": {
+  "values": {"SPT": 1045, "SPT active": 1287, "LPT": 1183, "LPT active": 1214, "MWKR": 1015, "MWKR active": 1046, "LWKR": 1334, "LWKR active": 1566, "FIFO": 1018, "FIFO active": 1018, "MOPNR": 951, "MOPNR active": 973, "LOPNR": 1353, "LOPNR active": 1611, "LRM": 951, "LRM active": 986, "SRM": 1335, "SRM active": 1483, "SPT/TWKR": 951, "SPT/TWKR active": 1046, "LPT/TWKR": 1233, "LPT/TWKR active": 1263, "SPT/TWK": 1138, "SPT/TWK active": 1300, "LPT/TWK": 1274, "LPT/TWK active": 1205, "WINQ": 1069, "WINQ active": 1269},
+  "best_rule": "MOPNR",
+  "best": 951
+ },
+ "la10": {
+  "values": {"SPT": 1049, "SPT active": 1604, "LPT": 1132, "LPT active": 1129, "MWKR": 966, "MWKR active": 1052, "LWKR": 1312, "LWKR active": 1532, "FIFO": 1006, "FIFO active": 1006, "MOPNR": 958, "MOPNR active": 958, "LOPNR": 1312, "LOPNR active": 1593, "LRM": 958, "LRM active": 1031, "SRM": 1324, "SRM active": 1351, "SPT/TWKR": 958, "SPT/TWKR active": 1052, "LPT/TWKR": 1291, "LPT/TWKR active": 1278, "SPT/TWK": 1054, "SPT/TWK active": 1192, "LPT/TWK": 1167, "LPT/TWK active": 1375, "WINQ": 1051, "WINQ active": 1231},
+  "best_rule": "MOPNR",
+  "best": 958
+ },
+ "la11": {
+  "values": {"SPT": 1473, "SPT active": 1785, "LPT": 1467, "LPT active": 1523, "MWKR": 1268, "MWKR active": 1316, "LWKR": 1525, "LWKR active": 1838, "FIFO": 1272, "FIFO active": 1272, "MOPNR": 1222, "MOPNR active": 1249, "LOPNR": 1446, "LOPNR active": 1744, "LRM": 1222, "LRM active": 1249, "SRM": 1446, "SRM active": 1858, "SPT/TWKR": 1222, "SPT/TWKR active": 1337, "LPT/TWKR": 1518, "LPT/TWKR active": 1482, "SPT/TWK": 1368, "SPT/TWK active": 1692, "LPT/TWK": 1477, "LPT/TWK active": 1588, "WINQ": 1515, "WINQ active": 1645},
+  "best_rule": "MOPNR",
+  "best": 1222
+ },
+ "la12": {
+  "values": {"SPT": 1203, "SPT active": 1545, "LPT": 1240, "LPT active": 1279, "MWKR": 1137, "MWKR active": 1167, "LWKR": 1305, "LWKR active": 1539, "FIFO": 1039, "FIFO active": 1039, "MOPNR": 1066, "MOPNR active": 1122, "LOPNR": 1300, "LOPNR active": 1715, "LRM": 1050, "LRM active": 1108, "SRM": 1365, "SRM active": 1560, "SPT/TWKR": 1039, "SPT/TWKR active": 1185, "LPT/TWKR": 1244, "LPT/TWKR active": 1406, "SPT/TWK": 1100, "SPT/TWK active": 1360, "LPT/TWK": 1264, "LPT/TWK active": 1227, "WINQ": 1202, "WINQ active": 1517},
+  "best_rule": "FIFO",
+  "best": 1039
+ },
+ "la13": {
+  "values": {"SPT": 1275, "SPT active": 1595, "LPT": 1230, "LPT active": 1420, "MWKR": 1166, "MWKR active": 1240, "LWKR": 1354, "LWKR active": 1663, "FIFO": 1199, "FIFO active": 1199, "MOPNR": 1150, "MOPNR active": 1150, "LOPNR": 1303, "LOPNR active": 1791, "LRM": 1189, "LRM active": 1255, "SRM": 1396, "SRM active": 1702, "SPT/TWKR": 1150, "SPT/TWKR active": 1258, "LPT/TWKR": 1615, "LPT/TWKR active": 1553, "SPT/TWK": 1253, "SPT/TWK active": 1556, "LPT/TWK": 1299, "LPT/TWK active": 1361, "WINQ": 1314, "WINQ active": 1401},
+  "best_rule": "MOPNR",
+  "best": 1150
+ },
+ "la14": {
+  "values": {"SPT": 1427, "SPT active": 1721, "LPT": 1434, "LPT active": 1567, "MWKR": 1292, "MWKR active": 1292, "LWKR": 1725, "LWKR active": 1929, "FIFO": 1292, "FIFO active": 1292, "MOPNR": 1292, "MOPNR active": 1292, "LOPNR": 1725, "LOPNR active": 1945, "LRM": 1292, "LRM active": 1292, "SRM": 1701, "SRM active": 1924, "SPT/TWKR": 1292, "SPT/TWKR active": 1296, "LPT/TWKR": 1399, "LPT/TWKR active": 1514, "SPT/TWK": 1292, "SPT/TWK active": 1480, "LPT/TWK": 1394, "LPT/TWK active": 1512, "WINQ": 1438, "WINQ active": 1493},
+  "best_rule": "MWKR",
+  "best": 1292
+ },
+ "la15": {
+  "values": {"SPT": 1339, "SPT active": 1793, "LPT": 1612, "LPT active": 1612, "MWKR": 1343, "MWKR active": 1415, "LWKR": 1648, "LWKR active": 1836, "FIFO": 1587, "FIFO active": 1587, "MOPNR": 1434, "MOPNR active": 1523, "LOPNR": 1648, "LOPNR active": 1783, "LRM": 1363, "LRM active": 1493, "SRM": 1728, "SRM active": 1852, "SPT/TWKR": 1334, "SPT/TWKR active": 1432, "LPT/TWKR": 1738, "LPT/TWKR active": 1829, "SPT/TWK": 1277, "SPT/TWK active": 1732, "LPT/TWK": 1670, "LPT/TWK active": 1747, "WINQ": 1400, "WINQ active": 1592},
+  "best_rule": "SPT/TWK",
+  "best": 1277
+ },
+ "la16": {
+  "values": {"SPT": 1156, "SPT active": 1464, "LPT": 1229, "LPT active": 1336, "MWKR": 1054, "MWKR active": 1219, "LWKR": 1347, "LWKR active": 1416, "FIFO": 1180, "FIFO active": 1180, "MOPNR": 1101, "MOPNR active": 1144, "LOPNR": 1209, "LOPNR active": 1406, "LRM": 1081, "LRM active": 1124, "SRM": 1158, "SRM active": 1680, "SPT/TWKR": 1055, "SPT/TWKR active": 1053, "LPT/TWKR": 1396, "LPT/TWKR active": 1563, "SPT/TWK": 1284, "SPT/TWK active": 1492, "LPT/TWK": 1316, "LPT/TWK active": 1240, "WINQ": 1208, "WINQ active": 1294},
+  "best_rule": "SPT/TWKR active",
+  "best": 1053
+ },
+ "la17": {
+  "values": {"SPT": 924, "SPT active": 1128, "LPT": 1082, "LPT active": 1122, "MWKR": 846, "MWKR active": 914, "LWKR": 1203, "LWKR active": 1353, "FIFO": 943, "FIFO active": 943, "MOPNR": 897, "MOPNR active": 883, "LOPNR": 1237, "LOPNR active": 1359, "LRM": 845, "LRM active": 895, "SRM": 1237, "SRM active": 1412, "SPT/TWKR": 939, "SPT/TWKR active": 948, "LPT/TWKR": 1096, "LPT/TWKR active": 1193, "SPT/TWK": 913, "SPT/TWK active": 1012, "LPT/TWK": 1082, "LPT/TWK active": 1217, "WINQ": 955, "WINQ active": 1154},
+  "best_rule": "LRM",
+  "best": 845
+ },
+ "la18": {
+  "values": {"SPT": 981, "SPT active": 1250, "LPT": 1114, "LPT active": 1542, "MWKR": 970, "MWKR active": 1010, "LWKR": 1154, "LWKR active": 1615, "FIFO": 1049, "FIFO active": 1049, "MOPNR": 967, "MOPNR active": 1002, "LOPNR": 1154, "LOPNR active": 1546, "LRM": 983, "LRM active": 993, "SRM": 1131, "SRM active": 1486, "SPT/TWKR": 1004, "SPT/TWKR active": 1135, "LPT/TWKR": 1060, "LPT/TWKR active": 1286, "SPT/TWK": 975, "SPT/TWK active": 1207, "LPT/TWK": 1060, "LPT/TWK active": 1203, "WINQ": 1111, "WINQ active": 1244},
+  "best_rule": "MOPNR",
+  "best": 967
+ },
+ "la19": {
+  "values": {"SPT": 940, "SPT active": 1286, "LPT": 1062, "LPT active": 1120, "MWKR": 1013, "MWKR active": 1084, "LWKR": 986, "LWKR active": 1309, "FIFO": 983, "FIFO active": 983, "MOPNR": 1083, "MOPNR active": 1077, "LOPNR": 1035, "LOPNR active": 1136, "LRM": 1000, "LRM active": 1110, "SRM": 986, "SRM active": 1375, "SPT/TWKR": 960, "SPT/TWKR active": 1122, "LPT/TWKR": 1062, "LPT/TWKR active": 1264, "SPT/TWK": 940, "SPT/TWK active": 1200, "LPT/TWK": 1062, "LPT/TWK active": 1150, "WINQ": 1069, "WINQ active": 1333},
+  "best_rule": "SPT",
+  "best": 940
+ },
+ "la20": {
+  "values": {"SPT": 1000, "SPT active": 1436, "LPT": 1272, "LPT active": 1250, "MWKR": 964, "MWKR active": 1076, "LWKR": 1232, "LWKR active": 1437, "FIFO": 1272, "FIFO active": 1272, "MOPNR": 951, "MOPNR active": 1029, "LOPNR": 1232, "LOPNR active": 1430, "LRM": 984, "LRM active": 1105, "SRM": 1251, "SRM active": 1461, "SPT/TWKR": 972, "SPT/TWKR active": 1148, "LPT/TWKR": 1258, "LPT/TWKR active": 1489, "SPT/TWK": 1000, "SPT/TWK active": 1252, "LPT/TWK": 1235, "LPT/TWK active": 1415, "WINQ": 1230, "WINQ active": 1395},
+  "best_rule": "MOPNR",
+  "best": 951
+ },
+ "la21": {
+  "values": {"SPT": 1324, "SPT active": 1657, "LPT": 1451, "LPT active": 1560, "MWKR": 1264, "MWKR active": 1267, "LWKR": 1518, "LWKR active": 1828, "FIFO": 1265, "FIFO active": 1265, "MOPNR": 1299, "MOPNR active": 1284, "LOPNR": 1487, "LOPNR active": 1604, "LRM": 1230, "LRM active": 1304, "SRM": 1651, "SRM active": 1582, "SPT/TWKR": 1253, "SPT/TWKR active": 1471, "LPT/TWKR": 1430, "LPT/TWKR active": 1653, "SPT/TWK": 1318, "SPT/TWK active": 1623, "LPT/TWK": 1365, "LPT/TWK active": 1586, "WINQ": 1224, "WINQ active": 1553},
+  "best_rule": "WINQ",
+  "best": 1224
+ },
+ "la22": {
+  "values": {"SPT": 1180, "SPT active": 1659, "LPT": 1315, "LPT active": 1485, "MWKR": 1079, "MWKR active": 1170, "LWKR": 1589, "LWKR active": 1834, "FIFO": 1312, "FIFO active": 1312, "MOPNR": 1122, "MOPNR active": 1173, "LOPNR": 1501, "LOPNR active": 1759, "LRM": 1060, "LRM active": 1173, "SRM": 1479, "SRM active": 1713, "SPT/TWKR": 1058, "SPT/TWKR active": 1188, "LPT/TWKR": 1581, "LPT/TWKR active": 1527, "SPT/TWK": 1129, "SPT/TWK active": 1497, "LPT/TWK": 1375, "LPT/TWK active": 1563, "WINQ": 1316, "WINQ active": 1370},
+  "best_rule": "SPT/TWKR",
+  "best": 1058
+ },
+ "la23": {
+  "values": {"SPT": 1162, "SPT active": 1786, "LPT": 1302, "LPT active": 1521, "MWKR": 1185, "MWKR active": 1223, "LWKR": 1374, "LWKR active": 1947, "FIFO": 1354, "FIFO active": 1354, "MOPNR": 1169, "MOPNR active": 1231, "LOPNR": 1358, "LOPNR active": 1691, "LRM": 1155, "LRM active": 1215, "SRM": 1577, "SRM active": 1936, "SPT/TWKR": 1124, "SPT/TWKR active": 1386, "LPT/TWKR": 1561, "LPT/TWKR active": 1597, "SPT/TWK": 1284, "SPT/TWK active": 1544, "LPT/TWK": 1466, "LPT/TWK active": 1493, "WINQ": 1143, "WINQ active": 1624},
+  "best_rule": "SPT/TWKR",
+  "best": 1124
+ },
+ "la24": {
+  "values": {"SPT": 1203, "SPT active": 1692, "LPT": 1245, "LPT active": 1469, "MWKR": 1101, "MWKR active": 1231, "LWKR": 1214, "LWKR active": 1648, "FIFO": 1141, "FIFO active": 1141, "MOPNR": 1122, "MOPNR active": 1201, "LOPNR": 1393, "LOPNR active": 1719, "LRM": 1085, "LRM active": 1181, "SRM": 1231, "SRM active": 1748, "SPT/TWKR": 1041, "SPT/TWKR active": 1273, "LPT/TWKR": 1381, "LPT/TWKR active": 1676, "SPT/TWK": 1094, "SPT/TWK active": 1489, "LPT/TWK": 1386, "LPT/TWK active": 1388, "WINQ": 1154, "WINQ active": 1316},
+  "best_rule": "SPT/TWKR",
+  "best": 1041
+ },
+ "la25": {
+  "values": {"SPT": 1449, "SPT active": 1768, "LPT": 1374, "LPT active": 1459, "MWKR": 1166, "MWKR active": 1233, "LWKR": 1487, "LWKR active": 1774, "FIFO": 1283, "FIFO active": 1283, "MOPNR": 1129, "MOPNR active": 1203, "LOPNR": 1626, "LOPNR active": 1601, "LRM": 1112, "LRM active": 1141, "SRM": 1335, "SRM active": 1602, "SPT/TWKR": 1099, "SPT/TWKR active": 1254, "LPT/TWKR": 1493, "LPT/TWKR active": 1794, "SPT/TWK": 1346, "SPT/TWK active": 1582, "LPT/TWK": 1301, "LPT/TWK active": 1433, "WINQ": 1265, "WINQ active": 1597},
+  "best_rule": "SPT/TWKR",
+  "best": 1099
+ },
+ "la26": {
+  "values": {"SPT": 1498, "SPT active": 2146, "LPT": 1643, "LPT active": 1840, "MWKR": 1435, "MWKR active": 1490, "LWKR": 1606, "LWKR active": 2264, "FIFO": 1372, "FIFO active": 1372, "MOPNR": 1376, "MOPNR active": 1495, "LOPNR": 1633, "LOPNR active": 2292, "LRM": 1386, "LRM active": 1496, "SRM": 1826, "SRM active": 2102, "SPT/TWKR": 1480, "SPT/TWKR active": 1648, "LPT/TWKR": 1722, "LPT/TWKR active": 2169, "SPT/TWK": 1412, "SPT/TWK active": 1898, "LPT/TWK": 1527, "LPT/TWK active": 1831, "WINQ": 1537, "WINQ active": 1640},
+  "best_rule": "FIFO",
+  "best": 1372
+ },
+ "la27": {
+  "values": {"SPT": 1784, "SPT active": 2201, "LPT": 1644, "LPT active": 1737, "MWKR": 1442, "MWKR active": 1567, "LWKR": 1728, "LWKR active": 2282, "FIFO": 1644, "FIFO active": 1644, "MOPNR": 1541, "MOPNR active": 1614, "LOPNR": 1669, "LOPNR active": 2178, "LRM": 1413, "LRM active": 1619, "SRM": 1933, "SRM active": 2361, "SPT/TWKR": 1369, "SPT/TWKR active": 1535, "LPT/TWKR": 1798, "LPT/TWKR active": 2091, "SPT/TWK": 1507, "SPT/TWK active": 2023, "LPT/TWK": 1707, "LPT/TWK active": 1880, "WINQ": 1527, "WINQ active": 1793},
+  "best_rule": "SPT/TWKR",
+  "best": 1369
+ },
+ "la28": {
+  "values": {"SPT": 1610, "SPT active": 2055, "LPT": 1844, "LPT active": 1893, "MWKR": 1487, "MWKR active": 1618, "LWKR": 1750, "LWKR active": 2357, "FIFO": 1474, "FIFO active": 1474, "MOPNR": 1479, "MOPNR active": 1526, "LOPNR": 1805, "LOPNR active": 2056, "LRM": 1468, "LRM active": 1562, "SRM": 1822, "SRM active": 2127, "SPT/TWKR": 1391, "SPT/TWKR active": 1676, "LPT/TWKR": 1735, "LPT/TWKR active": 1871, "SPT/TWK": 1596, "SPT/TWK active": 1883, "LPT/TWK": 1675, "LPT/TWK active": 1887, "WINQ": 1418, "WINQ active": 1812},
+  "best_rule": "SPT/TWKR",
+  "best": 1391
+ },
+ "la29": {
+  "values": {"SPT": 1556, "SPT active": 2230, "LPT": 1720, "LPT active": 1906, "MWKR": 1337, "MWKR active": 1470, "LWKR": 1665, "LWKR active": 1971, "FIFO": 1540, "FIFO active": 1540, "MOPNR": 1386, "MOPNR active": 1420, "LOPNR": 1568, "LOPNR active": 2174, "LRM": 1352, "LRM active": 1424, "SRM": 1826, "SRM active": 2081, "SPT/TWKR": 1408, "SPT/TWKR active": 1534, "LPT/TWKR": 1644, "LPT/TWKR active": 2059, "SPT/TWK": 1611, "SPT/TWK active": 1820, "LPT/TWK": 1585, "LPT/TWK active": 1730, "WINQ": 1584, "WINQ active": 1785},
+  "best_rule": "MWKR",
+  "best": 1337
+ },
+ "la30": {
+  "values": {"SPT": 1792, "SPT active": 2194, "LPT": 1953, "LPT active": 1871, "MWKR": 1534, "MWKR active": 1565, "LWKR": 2067, "LWKR active": 2236, "FIFO": 1648, "FIFO active": 1648, "MOPNR": 1564, "MOPNR active": 1627, "LOPNR": 1974, "LOPNR active": 2328, "LRM": 1577, "LRM active": 1508, "SRM": 2014, "SRM active": 2247, "SPT/TWKR": 1427, "SPT/TWKR active": 1676, "LPT/TWKR": 1824, "LPT/TWKR active": 2243, "SPT/TWK": 1482, "SPT/TWK active": 2158, "LPT/TWK": 1827, "LPT/TWK active": 2034, "WINQ": 1583, "WINQ active": 1983},
+  "best_rule": "SPT/TWKR",
+  "best": 1427
+ },
+ "la31": {
+  "values": {"SPT": 1951, "SPT active": 2921, "LPT": 2245, "LPT active": 2395, "MWKR": 1931, "MWKR active": 2024, "LWKR": 2322, "LWKR active": 2853, "FIFO": 1918, "FIFO active": 1918, "MOPNR": 1865, "MOPNR active": 1944, "LOPNR": 2306, "LOPNR active": 3057, "LRM": 1903, "LRM active": 2017, "SRM": 2462, "SRM active": 2565, "SPT/TWKR": 1882, "SPT/TWKR active": 2127, "LPT/TWKR": 2492, "LPT/TWKR active": 2605, "SPT/TWK": 2136, "SPT/TWK active": 2662, "LPT/TWK": 2162, "LPT/TWK active": 2477, "WINQ": 1988, "WINQ active": 2086},
+  "best_rule": "MOPNR",
+  "best": 1865
+ },
+ "la32": {
+  "values": {"SPT": 2165, "SPT active": 2984, "LPT": 2470, "LPT active": 2813, "MWKR": 1875, "MWKR active": 2020, "LWKR": 2341, "LWKR active": 3016, "FIFO": 2110, "FIFO active": 2110, "MOPNR": 1976, "MOPNR active": 2021, "LOPNR": 2380, "LOPNR active": 2893, "LRM": 1850, "LRM active": 2077, "SRM": 2383, "SRM active": 3101, "SPT/TWKR": 1850, "SPT/TWKR active": 2244, "LPT/TWKR": 2566, "LPT/TWKR active": 2805, "SPT/TWK": 2303, "SPT/TWK active": 2819, "LPT/TWK": 2413, "LPT/TWK active": 2525, "WINQ": 2168, "WINQ active": 2417},
+  "best_rule": "LRM",
+  "best": 1850
+ },
+ "la33": {
+  "values": {"SPT": 1901, "SPT active": 2600, "LPT": 2297, "LPT active": 2519, "MWKR": 1875, "MWKR active": 1997, "LWKR": 2125, "LWKR active": 2678, "FIFO": 1873, "FIFO active": 1873, "MOPNR": 1803, "MOPNR active": 1993, "LOPNR": 2511, "LOPNR active": 2884, "LRM": 1766, "LRM active": 1953, "SRM": 2474, "SRM active": 2643, "SPT/TWKR": 1719, "SPT/TWKR active": 2179, "LPT/TWKR": 2346, "LPT/TWKR active": 2483, "SPT/TWK": 1955, "SPT/TWK active": 2684, "LPT/TWK": 2382, "LPT/TWK active": 2524, "WINQ": 1936, "WINQ active": 2248},
+  "best_rule": "SPT/TWKR",
+  "best": 1719
+ },
+ "la34": {
+  "values": {"SPT": 2070, "SPT active": 2932, "LPT": 2330, "LPT active": 2431, "MWKR": 1935, "MWKR active": 1997, "LWKR": 2223, "LWKR active": 2732, "FIFO": 1925, "FIFO active": 1925, "MOPNR": 1874, "MOPNR active": 1986, "LOPNR": 2443, "LOPNR active": 3055, "LRM": 1825, "LRM active": 2047, "SRM": 2177, "SRM active": 2925, "SPT/TWKR": 1721, "SPT/TWKR active": 2100, "LPT/TWKR": 2357, "LPT/TWKR active": 2453, "SPT/TWK": 1940, "SPT/TWK active": 2657, "LPT/TWK": 2201, "LPT/TWK active": 2563, "WINQ": 1927, "WINQ active": 2420},
+  "best_rule": "SPT/TWKR",
+  "best": 1721
+ },
+ "la35": {
+  "values": {"SPT": 2118, "SPT active": 2610, "LPT": 2349, "LPT active": 2619, "MWKR": 2118, "MWKR active": 2108, "LWKR": 2316, "LWKR active": 2871, "FIFO": 2142, "FIFO active": 2142, "MOPNR": 1898, "MOPNR active": 2175, "LOPNR": 2316, "LOPNR active": 2646, "LRM": 2009, "LRM active": 2232, "SRM": 2370, "SRM active": 3037, "SPT/TWKR": 1888, "SPT/TWKR active": 2372, "LPT/TWKR": 2553, "LPT/TWKR active": 2578, "SPT/TWK": 2080, "SPT/TWK active": 2896, "LPT/TWK": 2479, "LPT/TWK active": 2510, "WINQ": 2147, "WINQ active": 2548},
+  "best_rule": "SPT/TWKR",
+  "best": 1888
+ },
+ "la36": {
+  "values": {"SPT": 1799, "SPT active": 2226, "LPT": 1737, "LPT active": 2130, "MWKR": 1510, "MWKR active": 1513, "LWKR": 1899, "LWKR active": 2519, "FIFO": 1516, "FIFO active": 1516, "MOPNR": 1456, "MOPNR active": 1544, "LOPNR": 1857, "LOPNR active": 2339, "LRM": 1396, "LRM active": 1514, "SRM": 1879, "SRM active": 2171, "SPT/TWKR": 1491, "SPT/TWKR active": 1556, "LPT/TWKR": 1782, "LPT/TWKR active": 2042, "SPT/TWK": 1515, "SPT/TWK active": 1959, "LPT/TWK": 1750, "LPT/TWK active": 2002, "WINQ": 1600, "WINQ active": 1798},
+  "best_rule": "LRM",
+  "best": 1396
+ },
+ "la37": {
+  "values": {"SPT": 1655, "SPT active": 2193, "LPT": 1944, "LPT active": 2065, "MWKR": 1588, "MWKR active": 1734, "LWKR": 1996, "LWKR active": 2276, "FIFO": 1873, "FIFO active": 1873, "MOPNR": 1619, "MOPNR active": 1755, "LOPNR": 2091, "LOPNR active": 2302, "LRM": 1584, "LRM active": 1671, "SRM": 2058, "SRM active": 2452, "SPT/TWKR": 1595, "SPT/TWKR active": 1805, "LPT/TWKR": 1994, "LPT/TWKR active": 2183, "SPT/TWK": 1699, "SPT/TWK active": 2279, "LPT/TWK": 1816, "LPT/TWK active": 2000, "WINQ": 1610, "WINQ active": 1958},
+  "best_rule": "LRM",
+  "best": 1584
+ },
+ "la38": {
+  "values": {"SPT": 1404, "SPT active": 1948, "LPT": 1732, "LPT active": 1804, "MWKR": 1421, "MWKR active": 1526, "LWKR": 1820, "LWKR active": 2167, "FIFO": 1475, "FIFO active": 1475, "MOPNR": 1468, "MOPNR active": 1597, "LOPNR": 1833, "LOPNR active": 2079, "LRM": 1387, "LRM active": 1440, "SRM": 1752, "SRM active": 2051, "SPT/TWKR": 1428, "SPT/TWKR active": 1662, "LPT/TWKR": 1776, "LPT/TWKR active": 2010, "SPT/TWK": 1539, "SPT/TWK active": 1798, "LPT/TWK": 1775, "LPT/TWK active": 1880, "WINQ": 1475, "WINQ active": 1988},
+  "best_rule": "LRM",
+  "best": 1387
+ },
+ "la39": {
+  "values": {"SPT": 1534, "SPT active": 1953, "LPT": 1625, "LPT active": 1900, "MWKR": 1500, "MWKR active": 1524, "LWKR": 1586, "LWKR active": 2070, "FIFO": 1532, "FIFO active": 1532, "MOPNR": 1418, "MOPNR active": 1539, "LOPNR": 1733, "LOPNR active": 1972, "LRM": 1495, "LRM active": 1651, "SRM": 1848, "SRM active": 2118, "SPT/TWKR": 1381, "SPT/TWKR active": 1635, "LPT/TWKR": 1697, "LPT/TWKR active": 2252, "SPT/TWK": 1575, "SPT/TWK active": 1931, "LPT/TWK": 1666, "LPT/TWK active": 1985, "WINQ": 1589, "WINQ active": 1793},
+  "best_rule": "SPT/TWKR",
+  "best": 1381
+ },
+ "la40": {
+  "values": {"SPT": 1476, "SPT active": 1804, "LPT": 1822, "LPT active": 1914, "MWKR": 1440, "MWKR active": 1549, "LWKR": 1570, "LWKR active": 2306, "FIFO": 1531, "FIFO active": 1531, "MOPNR": 1458, "MOPNR active": 1548, "LOPNR": 1586, "LOPNR active": 2146, "LRM": 1400, "LRM active": 1570, "SRM": 1557, "SRM active": 2132, "SPT/TWKR": 1424, "SPT/TWKR active": 1645, "LPT/TWKR": 1749, "LPT/TWKR active": 2014, "SPT/TWK": 1655, "SPT/TWK active": 1831, "LPT/TWK": 1710, "LPT/TWK active": 1763, "WINQ": 1381, "WINQ active": 1964},
+  "best_rule": "WINQ",
+  "best": 1381
+ },
+ "mk01": {
+  "values": {"SPT": 51, "SPT queue": 55, "SPT active": 81, "LPT": 50, "LPT queue": 56, "LPT active": 64, "MWKR": 44, "MWKR queue": 48, "MWKR active": 51, "LWKR": 51, "LWKR queue": 56, "LWKR active": 70, "FIFO": 45, "FIFO queue": 46, "FIFO active": 46, "MOPNR": 44, "MOPNR queue": 49, "MOPNR active": 48, "LOPNR": 59, "LOPNR queue": 64, "LOPNR active": 77, "LRM": 44, "LRM queue": 42, "LRM active": 44, "SRM": 50, "SRM queue": 74, "SRM active": 77, "SPT/TWKR": 48, "SPT/TWKR queue": 44, "SPT/TWKR active": 50, "LPT/TWKR": 58, "LPT/TWKR queue": 62, "LPT/TWKR active": 85, "SPT/TWK": 61, "SPT/TWK queue": 55, "SPT/TWK active": 74, "LPT/TWK": 64, "LPT/TWK queue": 74, "LPT/TWK active": 81, "WINQ": 53, "WINQ queue": 54, "WINQ active": 70},
+  "best_rule": "LRM queue",
+  "best": 42
+ },
+ "mk02": {
+  "values": {"SPT": 34, "SPT queue": 55, "SPT active": 53, "LPT": 34, "LPT queue": 54, "LPT active": 58, "MWKR": 31, "MWKR queue": 40, "MWKR active": 39, "LWKR": 34, "LWKR queue": 47, "LWKR active": 79, "FIFO": 32, "FIFO queue": 39, "FIFO active": 36, "MOPNR": 34, "MOPNR queue": 39, "MOPNR active": 37, "LOPNR": 36, "LOPNR queue": 46, "LOPNR active": 59, "LRM": 33, "LRM queue": 34, "LRM active": 31, "SRM": 35, "SRM queue": 63, "SRM active": 63, "SPT/TWKR": 32, "SPT/TWKR queue": 36, "SPT/TWKR active": 39, "LPT/TWKR": 41, "LPT/TWKR queue": 51, "LPT/TWKR active": 62, "SPT/TWK": 47, "SPT/TWK queue": 45, "SPT/TWK active": 53, "LPT/TWK": 37, "LPT/TWK queue": 49, "LPT/TWK active": 63, "WINQ": 35, "WINQ queue": 45, "WINQ active": 53},
+  "best_rule": "MWKR",
+  "best": 31
+ },
+ "mk03": {
+  "values": {"SPT": 296, "SPT queue": 268, "SPT active": 485, "LPT": 248, "LPT queue": 252, "LPT active": 350, "MWKR": 231, "MWKR queue": 204, "MWKR active": 211, "LWKR": 306, "LWKR queue": 295, "LWKR active": 364, "FIFO": 222, "FIFO queue": 213, "FIFO active": 211, "MOPNR": 256, "MOPNR queue": 222, "MOPNR active": 213, "LOPNR": 288, "LOPNR queue": 273, "LOPNR active": 424, "LRM": 249, "LRM queue": 213, "LRM active": 204, "SRM": 288, "SRM queue": 291, "SRM active": 318, "SPT/TWKR": 270, "SPT/TWKR queue": 241, "SPT/TWKR active": 264, "LPT/TWKR": 288, "LPT/TWKR queue": 313, "LPT/TWKR active": 354, "SPT/TWK": 259, "SPT/TWK queue": 273, "SPT/TWK active": 400, "LPT/TWK": 262, "LPT/TWK queue": 262, "LPT/TWK active": 272, "WINQ": 248, "WINQ queue": 244, "WINQ active": 382},
+  "best_rule": "MWKR queue",
+  "best": 204
+ },
+ "mk04": {
+  "values": {"SPT": 86, "SPT queue": 78, "SPT active": 105, "LPT": 111, "LPT queue": 106, "LPT active": 134, "MWKR": 76, "MWKR queue": 75, "MWKR active": 84, "LWKR": 134, "LWKR queue": 112, "LWKR active": 167, "FIFO": 81, "FIFO queue": 88, "FIFO active": 89, "MOPNR": 82, "MOPNR queue": 75, "MOPNR active": 81, "LOPNR": 125, "LOPNR queue": 121, "LOPNR active": 163, "LRM": 75, "LRM queue": 82, "LRM active": 81, "SRM": 134, "SRM queue": 112, "SRM active": 154, "SPT/TWKR": 79, "SPT/TWKR queue": 74, "SPT/TWKR active": 86, "LPT/TWKR": 119, "LPT/TWKR queue": 125, "LPT/TWKR active": 167, "SPT/TWK": 94, "SPT/TWK queue": 86, "SPT/TWK active": 108, "LPT/TWK": 121, "LPT/TWK queue": 120, "LPT/TWK active": 103, "WINQ": 91, "WINQ queue": 97, "WINQ active": 103},
+  "best_rule": "SPT/TWKR queue",
+  "best": 74
+ },
+ "mk05": {
+  "values": {"SPT": 247, "SPT queue": 224, "SPT active": 271, "LPT": 214, "LPT queue": 201, "LPT active": 233, "MWKR": 196, "MWKR queue": 189, "MWKR active": 190, "LWKR": 226, "LWKR queue": 235, "LWKR active": 283, "FIFO": 181, "FIFO queue": 188, "FIFO active": 188, "MOPNR": 196, "MOPNR queue": 189, "MOPNR active": 190, "LOPNR": 226, "LOPNR queue": 235, "LOPNR active": 283, "LRM": 197, "LRM queue": 187, "LRM active": 193, "SRM": 226, "SRM queue": 244, "SRM active": 266, "SPT/TWKR": 192, "SPT/TWKR queue": 186, "SPT/TWKR active": 202, "LPT/TWKR": 240, "LPT/TWKR queue": 230, "LPT/TWKR active": 299, "SPT/TWK": 225, "SPT/TWK queue": 224, "SPT/TWK active": 265, "LPT/TWK": 197, "LPT/TWK queue": 236, "LPT/TWK active": 245, "WINQ": 234, "WINQ queue": 235, "WINQ active": 243},
+  "best_rule": "FIFO",
+  "best": 181
+ },
+ "mk06": {
+  "values": {"SPT": 75, "SPT queue": 82, "SPT active": 115, "LPT": 78, "LPT queue": 109, "LPT active": 140, "MWKR": 78, "MWKR queue": 99, "MWKR active": 104, "LWKR": 78, "LWKR queue": 109, "LWKR active": 145, "FIFO": 71, "FIFO queue": 97, "FIFO active": 98, "MOPNR": 79, "MOPNR queue": 89, "MOPNR active": 99, "LOPNR": 79, "LOPNR queue": 106, "LOPNR active": 140, "LRM": 71, "LRM queue": 73, "LRM active": 76, "SRM": 88, "SRM queue": 109, "SRM active": 142, "SPT/TWKR": 69, "SPT/TWKR queue": 81, "SPT/TWKR active": 89, "LPT/TWKR": 85, "LPT/TWKR queue": 112, "LPT/TWKR active": 142, "SPT/TWK": 75, "SPT/TWK queue": 82, "SPT/TWK active": 115, "LPT/TWK": 78, "LPT/TWK queue": 109, "LPT/TWK active": 140, "WINQ": 78, "WINQ queue": 97, "WINQ active": 125},
+  "best_rule": "SPT/TWKR",
+  "best": 69
+ },
+ "mk07": {
+  "values": {"SPT": 204, "SPT queue": 227, "SPT active": 231, "LPT": 186, "LPT queue": 274, "LPT active": 296, "MWKR": 155, "MWKR queue": 221, "MWKR active": 218, "LWKR": 183, "LWKR queue": 269, "LWKR active": 285, "FIFO": 159, "FIFO queue": 215, "FIFO active": 202, "MOPNR": 179, "MOPNR queue": 204, "MOPNR active": 201, "LOPNR": 191, "LOPNR queue": 247, "LOPNR active": 320, "LRM": 171, "LRM queue": 168, "LRM active": 168, "SRM": 194, "SRM queue": 268, "SRM active": 317, "SPT/TWKR": 207, "SPT/TWKR queue": 169, "SPT/TWKR active": 160, "LPT/TWKR": 190, "LPT/TWKR queue": 290, "LPT/TWKR active": 321, "SPT/TWK": 204, "SPT/TWK queue": 204, "SPT/TWK active": 232, "LPT/TWK": 171, "LPT/TWK queue": 273, "LPT/TWK active": 296, "WINQ": 213, "WINQ queue": 220, "WINQ active": 266},
+  "best_rule": "MWKR",
+  "best": 155
+ },
+ "mk08": {
+  "values": {"SPT": 610, "SPT queue": 601, "SPT active": 824, "LPT": 660, "LPT queue": 649, "LPT active": 742, "MWKR": 523, "MWKR queue": 523, "MWKR active": 524, "LWKR": 606, "LWKR queue": 606, "LWKR active": 756, "FIFO": 523, "FIFO queue": 531, "FIFO active": 531, "MOPNR": 524, "MOPNR queue": 523, "MOPNR active": 530, "LOPNR": 634, "LOPNR queue": 607, "LOPNR active": 766, "LRM": 524, "LRM queue": 523, "LRM active": 525, "SRM": 627, "SRM queue": 600, "SRM active": 667, "SPT/TWKR": 547, "SPT/TWKR queue": 524, "SPT/TWKR active": 593, "LPT/TWKR": 668, "LPT/TWKR queue": 620, "LPT/TWKR active": 742, "SPT/TWK": 568, "SPT/TWK queue": 560, "SPT/TWK active": 774, "LPT/TWK": 603, "LPT/TWK queue": 581, "LPT/TWK active": 646, "WINQ": 573, "WINQ queue": 597, "WINQ active": 678},
+  "best_rule": "MWKR",
+  "best": 523
+ },
+ "mk09": {
+  "values": {"SPT": 396, "SPT queue": 431, "SPT active": 645, "LPT": 377, "LPT queue": 450, "LPT active": 624, "MWKR": 334, "MWKR queue": 337, "MWKR active": 353, "LWKR": 410, "LWKR queue": 452, "LWKR active": 665, "FIFO": 345, "FIFO queue": 341, "FIFO active": 350, "MOPNR": 319, "MOPNR queue": 348, "MOPNR active": 350, "LOPNR": 427, "LOPNR queue": 451, "LOPNR active": 675, "LRM": 346, "LRM queue": 326, "LRM active": 351, "SRM": 434, "SRM queue": 448, "SRM active": 669, "SPT/TWKR": 353, "SPT/TWKR queue": 334, "SPT/TWKR active": 378, "LPT/TWKR": 392, "LPT/TWKR queue": 498, "LPT/TWKR active": 712, "SPT/TWK": 458, "SPT/TWK queue": 447, "SPT/TWK active": 621, "LPT/TWK": 409, "LPT/TWK queue": 455, "LPT/TWK active": 588, "WINQ": 388, "WINQ queue": 405, "WINQ active": 534},
+  "best_rule": "MOPNR",
+  "best": 319
+ },
+ "mk10": {
+  "values": {"SPT": 337, "SPT queue": 375, "SPT active": 653, "LPT": 308, "LPT queue": 392, "LPT active": 480, "MWKR": 262, "MWKR queue": 271, "MWKR active": 282, "LWKR": 318, "LWKR queue": 362, "LWKR active": 476, "FIFO": 310, "FIFO queue": 292, "FIFO active": 278, "MOPNR": 263, "MOPNR queue": 270, "MOPNR active": 274, "LOPNR": 334, "LOPNR queue": 366, "LOPNR active": 493, "LRM": 277, "LRM queue": 235, "LRM active": 246, "SRM": 350, "SRM queue": 360, "SRM active": 550, "SPT/TWKR": 279, "SPT/TWKR queue": 253, "SPT/TWKR active": 294, "LPT/TWKR": 329, "LPT/TWKR queue": 379, "LPT/TWKR active": 494, "SPT/TWK": 330, "SPT/TWK queue": 353, "SPT/TWK active": 538, "LPT/TWK": 306, "LPT/TWK queue": 375, "LPT/TWK active": 452, "WINQ": 354, "WINQ queue": 382, "WINQ active": 449},
+  "best_rule": "LRM queue",
+  "best": 235
+ }
+}

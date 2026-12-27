@@ -41,6 +41,8 @@ th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);font-
 th:first-child,td:first-child{text-align:left}
 th{font-weight:600;color:var(--ink2);font-size:14px}
 tr.on td{font-weight:650}
+td:not(:first-child){white-space:nowrap}
+@media (max-width:600px){th,td{padding:6px 4px;font-size:13px}}
 .wide{overflow-x:auto}
 details{margin-top:10px}
 summary{cursor:pointer;color:var(--ink2);font-size:14px}
@@ -91,7 +93,9 @@ a{color:inherit}
 
 <section>
 <h2>数据来源</h2>
-<p class="note">FT 和 LA 算例来自 <a href="https://people.brunel.ac.uk/~mastjjb/jeb/orlib/jobshopinfo.html">OR-Library</a>（J E Beasley，<a href="https://people.brunel.ac.uk/~mastjjb/jeb/orlib/legal.html">MIT 许可</a>）；MK 算例来自 <a href="https://github.com/SchedulingLab/fjsp-instances">SchedulingLab/fjsp-instances</a>（<a href="https://github.com/SchedulingLab/fjsp-instances/blob/main/LICENSE">MIT 许可</a>）。作者 Wenjie Luo，个人学习项目。</p>
+<p class="note">FT 和 LA 算例来自 <a href="https://people.brunel.ac.uk/~mastjjb/jeb/orlib/jobshopinfo.html">OR-Library</a>（J E Beasley，<a href="https://people.brunel.ac.uk/~mastjjb/jeb/orlib/legal.html">MIT 许可</a>）；MK 算例来自 <a href="https://github.com/SchedulingLab/fjsp-instances">SchedulingLab/fjsp-instances</a>（<a href="https://github.com/SchedulingLab/fjsp-instances/blob/main/LICENSE">MIT 许可</a>）。</p>
+<p class="note">页面上公布的最优值和上下界只引用数值。FT、LA：<a href="https://github.com/tamy0612/JSPLIB">JSPLIB</a>（仓里没有写许可）和 <a href="https://github.com/thomasWeise/jsspInstancesAndResults">Thomas Weise 的汇总</a>（<a href="https://github.com/thomasWeise/jsspInstancesAndResults/blob/master/LICENSE">GPL-3.0</a>），两处一致。MK：<a href="https://github.com/ScheduleOpt/benchmarks">ScheduleOpt/benchmarks</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）。查看日期 2026-12-27。</p>
+<p class="note">作者 Wenjie Luo，个人学习项目，用 AI 编程工具完成。</p>
 </section>
 </main>
 <div id="tip" role="status"></div>
@@ -101,6 +105,7 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
 const dark=()=>matchMedia('(prefers-color-scheme:dark)').matches;
+const ruleName=r=>r.replace(' queue','，机器挑活').replace(' active','，活动排程');
 const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1);
 let picked=null;
 function opsOf(name){return D.instances[name].ops}               // [job, position] for every operation
@@ -158,22 +163,22 @@ function drawOne(){
   const f=$('facts');f.textContent='';
   const pub=I.published[0]===I.published[1]?String(I.published[0]):`${I.published[0]} 到 ${I.published[1]} 之间`;
   for(const [a,b] of [['完工时间',p.v],['公布的最优值',pub],['比公布的最好值多',(100*(p.v/I.published[1]-1)).toFixed(1)+'%'],
-    ['怎么来的',S.plan==='rule'?'规则 '+I.rule:I.proven?'已证明最优':'限定步数内没有证明最优']]){
+    ['怎么来的',S.plan==='rule'?`${I.tried} 种排法里最好的：${ruleName(I.rule)}`:I.proven?'已证明最优':'限定步数内没有证明最优']]){
     const d=document.createElement('div'),x=document.createElement('b');d.textContent=a;x.textContent=b;d.append(x);f.append(d)}
   legend($('legend1'),[['var(--critical)','关键路径'],['var(--normal)','其他工序']]);
   gantt($('g1'),S.inst,bars,{span:T,label:`${S.inst} 的甘特图，完工时间 ${p.v}`});
   rowsTable($('t1'),bars);
 }
-const POL=[['shift','只往后推'],['free','全部重排'],['less','重排但少改动']];
+const POL=[['shift','只往后推'],['free','全部重排'],['less','重排，每改一道记一点损失'],['tie','先保完工时间，再少改动']];
 function drawTwo(){
   const P=D.scenarios[S.inst2],I=D.instances[S.inst2],u=P.minutes/60,isStop=S.what.startsWith('stop');
   $('hoursBox').style.display=isStop?'':'none';
   const key=isStop?S.what+' '+S.hours:S.what,ev=P.events[key],rush=isStop?null:+S.what.split(' ')[1];
-  const h=v=>(v*u).toFixed(1)+' 小时';
+  const n=v=>(v*u).toFixed(1),h=v=>n(v)+' 小时';
   $('story').textContent=isStop?`第 ${h(P.now)}，机器 ${ev.stop[0]+1} 停了 ${S.hours} 小时。原计划要 ${h(P.base.v)}做完。`:
     `第 ${h(P.now)}，作业 ${rush+1} 又来了一份，客人催得急，要在第 ${h(ev.due)}之前做完。原计划要 ${h(P.base.v)}做完。`;
-  const head=['做法','全部做完','比原计划晚','改了开工时间的工序','改了先后次序的工序'].concat(isStop?[]:['急单晚交']);
-  table($('cmp'),head,POL.map(([k,s])=>{const q=ev[k];return [s,h(q.v),h(q.v-P.base.v),`${q.n[0]} / ${ev.open}`,q.n[1]].concat(isStop?[]:[h(q.n[2])])}),POL.findIndex(x=>x[0]===S.policy));
+  const head=['做法','做完要几小时','比原计划晚几小时','改了开工时间或机器的工序','改了先后次序的工序'].concat(isStop?[]:['急单晚交几小时']);
+  table($('cmp'),head,POL.map(([k,s])=>{const q=ev[k];return [s,n(q.v),n(q.v-P.base.v),`${q.n[0]} / ${ev.open}`,q.n[1]].concat(isStop?[]:[n(q.n[2])])}),POL.findIndex(x=>x[0]===S.policy));
   choices($('policy'),POL,S.policy,k=>{S.policy=k;drawTwo()});
   const q=ev[S.policy],T=Math.max(P.base.v,...POL.map(x=>ev[x[0]].v));
   legend($('legend2'),[['var(--critical)','关键路径'],['var(--normal)','其他工序']].concat(isStop?[['stop','机器停着']]:[['var(--rush)','急单（橙边表示在关键路径上）']],[['line','事情发生的时刻']]));
@@ -182,7 +187,7 @@ function drawTwo(){
   const bars=unpack(S.inst2,q,rush);
   gantt($('g3'),S.inst2,bars,{span:T,unit:u,now:P.now,stop:ev.stop,rush,label:'改后的甘特图'});
   rowsTable($('t3'),bars,u,rush==null?-1:I.jobs);
-  $('unit').textContent=`算例本身没有时间单位。为了能说「停几小时」，这里假设 ${S.inst2} 的 1 个时间单位是 ${P.minutes} 分钟。「重排但少改动」把每改动一道工序的开工时间算作 1 个时间单位的损失。改动只数原计划里还没开工的工序。`;
+  $('unit').textContent=`算例本身没有时间单位。为了能说「停几小时」，这里假设 ${S.inst2} 的 1 个时间单位是 ${P.minutes} 分钟。「每改一道记一点损失」是把每道换了开工时间或机器的工序算作晚 1 个时间单位。「先保完工时间，再少改动」是在做完得最早的方案里挑改动最少的。改动只数原计划里还没开工的工序。`;
 }
 function fill(sel,items,cur){sel.textContent='';for(const [v,s] of items){const o=new Option(s,v);if(v===cur)o.selected=true;sel.add(o)}}
 function events(){const I=D.instances[S.inst2],a=[];for(let m=0;m<I.machines;m++)a.push(['stop '+m,`机器 ${m+1} 坏了`]);

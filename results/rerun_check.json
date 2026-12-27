@@ -1,23 +1,28 @@
 {
  "date": "2026-12-28",
  "stages": {
-  "any_swap": {"items": 30, "identical": 30, "same_proven_value": 0, "stopped_by_clock": 0, "different": 0},
-  "big_m": {"items": 30, "identical": 0, "same_proven_value": 14, "stopped_by_clock": 16, "different": 0},
-  "copt": {"items": 5, "identical": 0, "same_proven_value": 5, "stopped_by_clock": 0, "different": 0},
-  "cp": {"items": 53, "identical": 53, "same_proven_value": 0, "stopped_by_clock": 0, "different": 0},
-  "highs": {"items": 53, "identical": 0, "same_proven_value": 8, "stopped_by_clock": 45, "different": 0},
-  "page": {"items": 351, "identical": 351, "same_proven_value": 0, "stopped_by_clock": 0, "different": 0},
-  "replan": {"items": 220, "identical": 220, "same_proven_value": 0, "stopped_by_clock": 0, "different": 0},
-  "rules": {"items": 53, "identical": 53, "same_proven_value": 0, "stopped_by_clock": 0, "different": 0},
-  "tabu": {"items": 265, "identical": 265, "same_proven_value": 0, "stopped_by_clock": 0, "different": 0},
-  "tardiness": {"items": 102, "identical": 96, "same_proven_value": 1, "stopped_by_clock": 5, "different": 0}
+  "any_swap": {"items": 60, "identical": 60, "same_proven_value": 0, "stopped_by_clock": 0, "not_run": 0, "different": 0},
+  "big_m": {"items": 30, "identical": 0, "same_proven_value": 14, "stopped_by_clock": 16, "not_run": 0, "different": 0},
+  "copt": {"items": 5, "identical": 0, "same_proven_value": 5, "stopped_by_clock": 0, "not_run": 0, "different": 0},
+  "cp": {"items": 53, "identical": 53, "same_proven_value": 0, "stopped_by_clock": 0, "not_run": 0, "different": 0},
+  "highs": {"items": 53, "identical": 0, "same_proven_value": 8, "stopped_by_clock": 45, "not_run": 0, "different": 0},
+  "page": {"items": 468, "identical": 468, "same_proven_value": 0, "stopped_by_clock": 0, "not_run": 0, "different": 0},
+  "replan": {"items": 220, "identical": 220, "same_proven_value": 0, "stopped_by_clock": 0, "not_run": 0, "different": 0},
+  "replan_simple": {"items": 44, "identical": 44, "same_proven_value": 0, "stopped_by_clock": 0, "not_run": 0, "different": 0},
+  "rules": {"items": 53, "identical": 53, "same_proven_value": 0, "stopped_by_clock": 0, "not_run": 0, "different": 0},
+  "rules_all": {"items": 53, "identical": 53, "same_proven_value": 0, "stopped_by_clock": 0, "not_run": 0, "different": 0},
+  "rules_random": {"items": 53, "identical": 53, "same_proven_value": 0, "stopped_by_clock": 0, "not_run": 0, "different": 0},
+  "tabu": {"items": 265, "identical": 265, "same_proven_value": 0, "stopped_by_clock": 0, "not_run": 0, "different": 0},
+  "tardiness": {"items": 102, "identical": 96, "same_proven_value": 1, "stopped_by_clock": 5, "not_run": 0, "different": 0},
+  "tardiness_rules": {"items": 12, "identical": 12, "same_proven_value": 0, "stopped_by_clock": 0, "not_run": 0, "different": 0}
  },
  "differences": [],
  "total": {
-  "items": 1162,
-  "identical": 1068,
+  "items": 1471,
+  "identical": 1377,
   "same_proven_value": 28,
   "stopped_by_clock": 66,
+  "not_run": 0,
   "different": 0
  }
 }

@@ -26,14 +26,15 @@ def plans(stage):
 
 
 def payload():
-    cp, rules, cp_runs = plans("cp"), plans("rules"), read_json(RESULTS / "runs" / "cp.json")
-    rule_runs, bounds = read_json(RESULTS / "runs" / "rules.json"), published_bounds()["makespan"]
+    cp, rules, cp_runs = plans("cp"), plans("rules_all"), read_json(RESULTS / "runs" / "cp.json")
+    best_runs, bounds = read_json(RESULTS / "runs" / "rules_all.json"), published_bounds()["makespan"]
     out = {"hours": PAGE_HOURS, "instances": {}, "scenarios": {}}
     for name in ALL:
         inst = load(name)
         out["instances"][name] = {
             "jobs": inst.n_jobs, "machines": inst.n_machines, "flexible": inst.flexible, "published": bounds[name],
-            "ops": [[inst.job_of[o], inst.pos_of[o]] for o in range(inst.n_ops)], "rule": rule_runs[name]["best_rule"],
+            "ops": [[inst.job_of[o], inst.pos_of[o]] for o in range(inst.n_ops)], "rule": best_runs[name]["best_rule"],
+            "tried": len(best_runs[name]["values"]),
             "proven": cp_runs[name]["proven"],
             "spare": inst.n_machines - len({m for alts in inst.ops for m, _ in alts}),
             "plans": {"exact": pack(inst, left_shift(inst, plan_of(cp[name]))), "rule": pack(inst, plan_of(rules[name]))}}
@@ -54,8 +55,8 @@ def payload():
                 entry["stop"] = stop
             else:
                 entry["due"] = rush_due(extended(inst, event), event)
-            entry[{"shift": "shift", "0": "free", "1": "less"}[policy]] = {
-                **pack(extended(inst, event), plan_of(rec), stop), "n": [m["start_changed"], m["order_changed"], m["rush_late"]]}
+            entry[{"shift": "shift", "0": "free", "1": "less", "tie": "tie"}[policy]] = {
+                **pack(extended(inst, event), plan_of(rec), stop), "n": [m["changed"], m["order_changed"], m["rush_late"]]}
         out["scenarios"][name] = {"minutes": minutes, "now": now, "base": pack(inst, base), "events": events}
     return out
 

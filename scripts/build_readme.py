@@ -11,7 +11,7 @@ from jobshop.instance import FT, LA, MK
 from run_experiments import CONFIG, SMALL, TEN
 
 # Numbers in the text that are definitions, not results.
-FIXED_NUMBERS = {1.5, 0.01, 2000.0}
+FIXED_NUMBERS = {1.5, 0.01, 2000.0, 9.3}        # 9.3 is the withdrawn value of the control experiment
 
 
 def pct(x, d=1):
@@ -32,13 +32,17 @@ def results_page(s):
            "由 `scripts/build_readme.py` 从 `results/summary.json` 生成。公布值的出处见 [sources.md](sources.md)。", "",
            "「是」表示求解器证明了没有更好的方案；「否」表示限时或限步数内没有证明，这时括号里是它给出的下界。", "",
            "规则的名字：SPT 用时最短的先做，LPT 用时最长的先做，MWKR 所属作业剩余工作最多的先做，LWKR 剩余工作最少的先做，"
-           "FIFO 等得最久的先做，EDD 交货期最早的先做，WSPT 单位时间重要程度最高的先做，ATC 在 WSPT 的基础上再看离交货期还有多少宽裕。", "",
-           "| 算例 | 作业 × 机器 | 公布值 | 最好的规则 | 约束规划 | 证明最优 | 整数规划 HiGHS | 证明最优 | 禁忌搜索平均 | 最好 | 最差 | 平均差距 |",
-           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+           "FIFO 等得最久的先做，MOPNR 剩余工序最多的先做，LRM 做完这道以后剩余工作最多的先做，SPT/TWKR 用时除以作业剩余工作，小的先做，"
+           "SPT/TWK 除以作业的总工作，EDD 交货期最早的先做，MDD 交货期和最早可能完成的时刻取较晚的、早的先做，S/OPN 平均每道剩余工序的宽裕最少的先做，"
+           "WSPT 单位时间重要程度最高的先做，ATC 在 WSPT 的基础上再看离交货期还有多少宽裕（后面的数字是宽裕的折算系数，不写是 2）。"
+           "queue 表示先空出来的机器自己挑活，active 表示活动排程，都不写表示挑出工序后交给最早做完它的机器。", "",
+           "「最好的规则」是所有排法里最好的一种，「五种基本」只在 SPT、LPT、MWKR、LWKR、FIFO 里挑。", "",
+           "| 算例 | 作业 × 机器 | 公布值 | 最好的规则 | 五种基本 | 约束规划 | 证明最优 | 整数规划 HiGHS | 证明最优 | 禁忌搜索平均 | 最好 | 最差 | 平均差距 |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     yes = lambda ok, b: "是" if ok else f"否（{b}）"
     for n in FT + LA + MK:
         r = t[n]
-        out.append(f"| {n.upper()} | {r['jobs']} × {r['machines']} | {bounds(r['published'])} | {r['rule_value']}（{r['rule']}） | {r['cp']} | "
+        out.append(f"| {n.upper()} | {r['jobs']} × {r['machines']} | {bounds(r['published'])} | {r['rule_value']}（{r['rule']}） | {r['basic_rule_value']} | {r['cp']} | "
                    f"{yes(r['cp_proven'], r['cp_bound'])} | {r['highs']} | {yes(r['highs_proven'], r['highs_bound'])} | {r['tabu_mean']} | "
                    f"{r['tabu_best']} | {r['tabu_worst']} | {pct(r['tabu_gap'], 2)} |")
     w = s["tardiness"]
@@ -66,8 +70,11 @@ def values(d):
     """Every {placeholder} of the template."""
     s, c = d["summary"], d["config"]
     j, m, o = s["static"]["job_shop"], s["static"]["flexible"], dict(s["replan"]["overall"])
-    o["free_vs_shift_abs"] = abs(o["free_vs_shift_percent"])
-    o.update({f"changed_{k}": v for k, v in o["changed"].items()})
+    for k in ("free_vs_shift", "free_vs_simple"):
+        o[k] = {**o[k], "abs": abs(o[k]["percent"])}
+    for k in ("changed", "fewer_changes_than_free", "unproven"):              # "0" and "1" cannot be used as keys in a template
+        o.update({f"{k}_{p}": x for p, x in o[k].items()})
+    o["unproven_priced"] = o["unproven"]["1"] + o["unproven"]["5"]
     cr, b, w = s["controls"]["critical_path"], s["controls"]["big_m"], s["tardiness"]
     e, tn = c["environment"], d["tuning"]
     v = {"j": j, "m": m, "o": o, "cr": cr, "b": b, "w": w, "wa": w["sum all"], "w13": w["sum 1.3"], "w15": w["sum 1.5"],
@@ -82,8 +89,17 @@ def values(d):
          "mk_open": "、".join(x.upper() for x in m["cp_not_proven"]) or "无",
          "j_open": "、".join(x.upper() for x in j["cp_not_proven"]) or "无",
          "j_worst": j["tabu_largest_gap"], "m_worst": m["tabu_largest_gap"], "js_n": len(TEN),
+         "stop": s["replan"]["all stop"]["0"], "rush": s["replan"]["all rush"]["0"], "by_branching": j["highs_bound_is_optimal"] - j["of_these_by_load_row"],
+         "spt_twkr": j["single_rules"]["SPT/TWKR"], "note": e.get("note", ""), "copt_version": f"coptpy {e['coptpy']}" if e.get("coptpy") else "没有装 coptpy",
          "j_worst_name": j["tabu_largest_gap"][1].upper(), "m_worst_name": m["tabu_largest_gap"][1].upper()}
-    names = {"shift": "只往后推", "0": "全部重排", "1": "重排，改一道算 1 个单位", "5": "重排，改一道算 5 个单位",
+    st = s["static"]
+    v["copt_text"] = (
+        f"COPT 只用来核对最优值：在 HiGHS 已经证明最优、而且规模不超过免费版上限（2000 行、2000 列）的算例里，核对了 {st['copt_checked']} 个，"
+        f"得到同样的最优值的有 {st['copt_same']} 个。其余算例没有用 COPT 跑。" if st["copt_checked"] else
+        "COPT 核对是可选的，这份结果是在没有装 COPT 的环境里算的，没有做这项核对。")
+    v["copt_english"] = (f"COPT is used only to confirm optimal values ({st['copt_same']} of {st['copt_checked']} equal)" if st["copt_checked"]
+                         else "The optional COPT cross-check was not run")
+    names = {"shift": "只往后推", "simple": "不用求解器的做法里最好的", "0": "全部重排", "1": "重排，改一道算 1 个单位", "5": "重排，改一道算 5 个单位",
              "tie": "重排，先保完工时间，再少改动"}
     rows = []
     for g, title in (("job_shop", "作业车间"), ("flexible", "柔性")):
@@ -92,7 +108,7 @@ def values(d):
             for p, label in names.items():
                 r = block[p]
                 late = f"{r['rush_on_time']} / {block['cases']}" if kind == "rush" else "不适用"
-                rows.append(f"| {title}，{kt} | {label} | {pct(r['delay_percent'], 2)} | {pct(r['start_changed_percent'])} | "
+                rows.append(f"| {title}，{kt} | {label} | {pct(r['delay_percent'], 2)} | {pct(r['changed_percent'])} | "
                             f"{pct(r['order_changed_percent'])} | {late} |")
     v["replan_rows"] = "\n".join(rows)
     v["failed"] = [k for k, bad in s["failed_criteria"].items() if bad]

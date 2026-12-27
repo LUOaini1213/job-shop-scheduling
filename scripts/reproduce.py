@@ -26,11 +26,13 @@ def compare(old_dir: Path, new_dir: Path) -> dict:
         stage = path.stem
         old, new = read_json(path), read_json(new_dir / "runs" / path.name, {})
         plans = [{r["label"]: r["rows"] for r in read_json(d / "schedules" / path.name, [])} for d in (old_dir, new_dir)]
-        n = {"items": len(old), "identical": 0, "same_proven_value": 0, "stopped_by_clock": 0, "different": 0}
+        n = {"items": len(old), "identical": 0, "same_proven_value": 0, "stopped_by_clock": 0, "not_run": 0, "different": 0}
         for key, a in old.items():
             b = new.get(key)
             clock = run_experiments.by_clock(stage, key)
-            if clock and a.get("proven") is False:
+            if stage == "copt" and not new:
+                kind = "not_run"                             # coptpy is optional
+            elif clock and a.get("proven") is False:
                 kind = "stopped_by_clock"
             elif b is None:
                 kind = "different"
@@ -46,7 +48,7 @@ def compare(old_dir: Path, new_dir: Path) -> dict:
                 out["differences"].append(f"{stage}: {key}")
         out["stages"][stage] = n
     out["total"] = {k: sum(s[k] for s in out["stages"].values()) for k in
-                    ("items", "identical", "same_proven_value", "stopped_by_clock", "different")}
+                    ("items", "identical", "same_proven_value", "stopped_by_clock", "not_run", "different")}
     return out
 
 
