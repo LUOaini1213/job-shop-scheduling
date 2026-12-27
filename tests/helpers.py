@@ -36,10 +36,13 @@ def tiny(seed, jobs=3, machines=3, flexible=False):
     return Instance(f"tiny{seed}", machines, tuple(out))
 
 
-def enumerate_best(inst, due=None, weight=None):
+def enumerate_best(inst, due=None, weight=None, release=None, fixed=None, longer=None):
     """True optimum by trying every machine choice and every order on every machine.
 
-    Written on its own: start times come from repeated relaxation, not from the package's graph code."""
+    Written on its own: start times come from repeated relaxation, not from the package's graph code.
+    release {(j, k): earliest start}, fixed {(j, k): start}, longer {(j, k): extra time} describe a plan
+    that is already under way."""
+    release, fixed, longer = release or {}, fixed or {}, longer or {}
     jobs = plain(inst)
     ops = [(j, k) for j, job in enumerate(jobs) for k in range(len(job))]
     best = None
@@ -51,11 +54,11 @@ def enumerate_best(inst, due=None, weight=None):
         for perms in itertools.product(*[itertools.permutations(g) for g in groups.values()]):
             links = [((j, k - 1), (j, k)) for j, k in ops if k]
             links += [(a, b) for p in perms for a, b in zip(p, p[1:])]
-            start = dict.fromkeys(ops, 0)
+            start = {op: fixed.get(op, release.get(op, 0)) for op in ops}
             for _ in range(len(ops) + 1):
                 changed = False
                 for a, b in links:
-                    t = start[a] + where[a][1]
+                    t = start[a] + where[a][1] + longer.get(a, 0)
                     if t > start[b]:
                         start[b] = t
                         changed = True
@@ -63,7 +66,9 @@ def enumerate_best(inst, due=None, weight=None):
                     break
             else:
                 continue                                    # orders contradict each other
-            end = [max(start[j, k] + where[j, k][1] for k in range(len(job))) for j, job in enumerate(jobs)]
+            if any(start[op] != t for op, t in fixed.items()):
+                continue                                    # would have to change the past
+            end = [max(start[j, k] + where[j, k][1] + longer.get((j, k), 0) for k in range(len(job))) for j, job in enumerate(jobs)]
             val = max(end) if due is None else sum(w * max(0, e - d) for e, d, w in zip(end, due, weight))
             if best is None or val < best:
                 best = val

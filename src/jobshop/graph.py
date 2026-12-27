@@ -30,13 +30,20 @@ def heads(jp, js, mp, ms, dur, release=None):
     order = [o for o in range(n) if not wait[o]]
     for o in order:                         # the list grows while it is being read
         end = head[o] + dur[o]
-        for s in (js[o], ms[o]):
-            if s >= 0:
-                if end > head[s]:
-                    head[s] = end
-                wait[s] -= 1
-                if not wait[s]:
-                    order.append(s)
+        s = js[o]                           # next operation of the job
+        if s >= 0:
+            if end > head[s]:
+                head[s] = end
+            wait[s] -= 1
+            if not wait[s]:
+                order.append(s)
+        s = ms[o]                           # next operation on the machine
+        if s >= 0:
+            if end > head[s]:
+                head[s] = end
+            wait[s] -= 1
+            if not wait[s]:
+                order.append(s)
     return head, order
 
 
