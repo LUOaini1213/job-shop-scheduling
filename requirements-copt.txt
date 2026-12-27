@@ -1,0 +1,4 @@
+# Optional: only needed for the cross-check in src/jobshop/mip.py (solve_copt).
+# Without a licence the package runs in a size-limited mode.
+coptpy==9.0.1
+scipy==1.17.1
