@@ -194,3 +194,19 @@ def test_swap_links_matches_sequences():
         assert (mp, ms) == order_links([[a, c, b, d]], 4)
         swap_links(mp, ms, a, c)
         assert (mp, ms) == order_links([[c, a, b, d]], 4)
+
+
+def test_worked_example_one_swap_reaches_the_optimum():
+    """Three jobs, two machines: 14 with LPT, 12 after swapping the last two operations of the first block."""
+    inst = Instance("example", 2, ((((0, 3),), ((1, 4),)), (((0, 2),), ((1, 5),)), (((1, 3),), ((0, 4),))))
+    s = dispatch(inst, "LPT")
+    jp, js, mp, ms, head, tail, seqs = state(inst, s)
+    assert s.makespan == 14 and seqs == [[0, 5, 2], [4, 1, 3]]
+    path = critical_path(jp, mp, head, s.dur, 3, lambda a, b: b)
+    assert path == [0, 5, 2, 3]
+    moves = n5_moves(blocks(path, s.machine))
+    assert moves == [("after", 5, [2])]                     # J3 behind J2 on machine 1, nothing else
+    assert estimate(moves[0], head, tail, s.dur, jp, js, mp, ms) <= 12
+    apply_move(seqs[0], moves[0])
+    h, _ = heads(jp, js, *order_links(seqs, inst.n_ops), s.dur)
+    assert max(h[o] + s.dur[o] for o in range(6)) == 12 == enumerate_best(inst) == simple_lower_bound(inst)

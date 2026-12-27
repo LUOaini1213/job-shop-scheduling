@@ -90,7 +90,9 @@ def simple_record(inst, sched, label, due=None, weight=None):
 
 
 def tuned():
-    t = read_json(RESULTS / "tuning.json")
+    t = read_json(RESULTS / "tuning.json", {})
+    if "flexible" not in t:
+        return None                                  # tuning is not finished; the tabu stages cannot start yet
     keys = {"job shop": ("neighbourhood", "tenure", "stall"), "flexible": ("tenure", "stall")}
     return {k: {f: t[k]["chosen"][f] for f in fs} for k, fs in keys.items()}
 

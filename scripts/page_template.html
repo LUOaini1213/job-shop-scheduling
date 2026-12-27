@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>车间排产：看方案，试停机</title>
+<style>
+:root{color-scheme:light;--page:#f6f6f4;--surface:#fff;--ink:#191919;--ink2:#5c5c5c;--line:#dcdcd8;--grid:#ececea;
+--normal:#84b9f3;--critical:#f47230;--rush:#00b894;--stop:#8a8a86;--pick:#191919}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--page:#111;--surface:#191919;--ink:#efefef;--ink2:#a6a6a6;
+--line:#3a3a38;--grid:#2a2a29;--normal:#2370cd;--critical:#e76624;--rush:#00a888;--stop:#8a8a86;--pick:#fff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;line-height:1.3;margin:8px 0}
+h2{font-size:20px;margin:0 0 4px}
+p{margin:6px 0}
+.note{color:var(--ink2);font-size:14px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:18px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:12px 0}
+label{font-size:14px;color:var(--ink2);display:flex;flex-direction:column;gap:3px}
+select,button{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);
+border-radius:7px;padding:7px 10px;min-height:40px}
+button{cursor:pointer}
+button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.group{display:flex;flex-wrap:wrap;gap:6px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:10px 0}
+.facts div{font-size:14px;color:var(--ink2)}
+.facts b{display:block;font-size:22px;line-height:1.3;color:var(--ink);font-weight:650}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--ink2);margin:8px 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.chart{width:100%;overflow:hidden}
+.chart svg{display:block;width:100%}
+.chart text{fill:var(--ink2);font-size:12px}
+.chart text.in{fill:#111;font-size:11px;pointer-events:none}
+.chart text.dark{fill:#fff}
+.bar{cursor:pointer}
+.dim{opacity:.28}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--ink2);font-size:14px}
+tr.on td{font-weight:650}
+.wide{overflow-x:auto}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--ink2);font-size:14px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--surface);font-size:13px;line-height:1.5;
+padding:6px 9px;border-radius:6px;max-width:240px;display:none}
+h3{font-size:16px;margin:14px 0 2px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>车间排产：看方案，试停机</h1>
+<p>每一行是一台机器，每一块是一道工序，块里的数字是作业编号。橙色的一串决定了什么时候能全部做完，叫关键路径：这一串里任何一道晚了，整体就晚。</p>
+<p class="note">算例是公开的标准算例，不是真实工厂数据。所有结果事先算好，页面不联网，也不现场求解。</p>
+
+<section>
+<h2>一、看排好的方案</h2>
+<div class="controls">
+<label>算例<select id="inst"></select></label>
+<div class="group" id="plan"></div>
+</div>
+<p class="note" id="about"></p>
+<div class="facts" id="facts"></div>
+<div class="legend" id="legend1"></div>
+<div class="chart" id="g1"></div>
+<details><summary>用表格看这份方案</summary><div class="wide" id="t1"></div></details>
+</section>
+
+<section>
+<h2>二、机器坏了，或者来了急单</h2>
+<p>事情发生在原计划进行到三成的时候。已经开工的工序不能改，后面的可以。</p>
+<div class="controls">
+<label>算例<select id="inst2"></select></label>
+<label>发生了什么<select id="what"></select></label>
+<label id="hoursBox">停多久<select id="hours"></select></label>
+</div>
+<p id="story"></p>
+<div class="wide" id="cmp"></div>
+<div class="controls"><div class="group" id="policy"></div></div>
+<div class="legend" id="legend2"></div>
+<h3>原计划</h3>
+<div class="chart" id="g2"></div>
+<h3 id="afterTitle"></h3>
+<div class="chart" id="g3"></div>
+<details><summary>用表格看改后的方案</summary><div class="wide" id="t3"></div></details>
+<p class="note" id="unit"></p>
+</section>
+
+<section>
+<h2>数据来源</h2>
+<p class="note">FT 和 LA 算例来自 <a href="https://people.brunel.ac.uk/~mastjjb/jeb/orlib/jobshopinfo.html">OR-Library</a>（J E Beasley，<a href="https://people.brunel.ac.uk/~mastjjb/jeb/orlib/legal.html">MIT 许可</a>）；MK 算例来自 <a href="https://github.com/SchedulingLab/fjsp-instances">SchedulingLab/fjsp-instances</a>（<a href="https://github.com/SchedulingLab/fjsp-instances/blob/main/LICENSE">MIT 许可</a>）。作者 Wenjie Luo，个人学习项目。</p>
+</section>
+</main>
+<div id="tip" role="status"></div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const dark=()=>matchMedia('(prefers-color-scheme:dark)').matches;
+const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1);
+let picked=null;
+function opsOf(name){return D.instances[name].ops}               // [job, position] for every operation
+function unpack(name,p,rush){                                     // plan -> list of bars
+  const ops=opsOf(name).concat(rush==null?[]:opsOf(name).filter(o=>o[0]===rush).map(o=>[D.instances[name].jobs,o[1]]));
+  const crit=new Set(p.c);
+  return p.s.map((s,i)=>({job:ops[i][0],k:ops[i][1],m:p.m[i],s,e:s+p.d[i],crit:crit.has(i),i}));
+}
+function niceStep(span,px){const raw=span*70/px,b=Math.pow(10,Math.floor(Math.log10(raw)));return [1,2,5,10].map(x=>x*b).find(x=>x>=raw)}
+function gantt(box,name,bars,opt){
+  opt=opt||{};box.textContent='';
+  const inst=D.instances[name],W=Math.max(300,box.clientWidth),L=W<600?46:58,R=10,rowH=inst.machines>10?20:24,top=4;
+  const T=opt.span||Math.max(...bars.map(b=>b.e)),x=v=>L+(W-L-R)*v/T,H=top+rowH*inst.machines+24;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':opt.label||'甘特图'},box);
+  const defs=el('defs',{},svg),pid='h'+box.id,pt=el('pattern',{id:pid,width:7,height:7,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},defs);
+  el('rect',{width:7,height:7,fill:'var(--surface)'},pt);el('rect',{width:3,height:7,fill:'var(--stop)'},pt);
+  const u=opt.unit||1,step=niceStep(T*u,W-L-R)/u;
+  for(let v=0;v<=T+1e-9;v+=step){el('line',{x1:x(v),x2:x(v),y1:top,y2:top+rowH*inst.machines,stroke:'var(--grid)'},svg);
+    if(x(v)<W-34||v===0){const t=el('text',{x:x(v),y:H-8,'text-anchor':v?'middle':'start'},svg);t.textContent=fmt(+(v*u).toFixed(2))+(opt.unit?' 时':'')}}
+  for(let m=0;m<inst.machines;m++){const t=el('text',{x:0,y:top+rowH*m+rowH/2+4},svg);t.textContent=(W<600?'机':'机器 ')+(m+1)}
+  for(const b of bars){
+    const rush=opt.rush!=null&&b.job===inst.jobs;
+    const w=Math.max(1,x(b.e)-x(b.s)-1.5),y=top+rowH*b.m+2,g=el('g',{class:'bar','data-job':b.job},svg);
+    if(picked!=null&&picked!==b.job)g.classList.add('dim');
+    el('rect',{x:x(b.s),y,width:w,height:rowH-5,rx:Math.min(3,w/2),fill:rush?'var(--rush)':b.crit?'var(--critical)':'var(--normal)',
+      stroke:rush&&b.crit?'var(--critical)':picked===b.job?'var(--pick)':'none','stroke-width':2},g);
+    const txt=rush?'急':String(b.job+1);
+    if(w>txt.length*7+3){const t=el('text',{x:x(b.s)+w/2,y:y+(rowH-5)/2+4,'text-anchor':'middle',class:'in'+(dark()&&!rush&&!b.crit?' dark':'')},g);t.textContent=txt}
+    const say=`${rush?'急单':'作业 '+(b.job+1)}，第 ${b.k+1} 道工序，机器 ${b.m+1}，`+(opt.unit?`${(b.s*u).toFixed(1)} 到 ${(b.e*u).toFixed(1)} 时`:`${b.s} 到 ${b.e}`)+(b.crit?'，在关键路径上':'');
+    g.addEventListener('pointermove',ev=>tip(ev,say));g.addEventListener('pointerleave',()=>$('tip').style.display='none');
+    g.addEventListener('click',()=>{picked=picked===b.job?null:b.job;draw()});
+  }
+  if(opt.stop){const [m,a,b]=opt.stop;el('rect',{x:x(a),y:top+rowH*m+1,width:Math.max(2,x(b)-x(a)),height:rowH-3,fill:`url(#${pid})`,opacity:.85,'pointer-events':'none'},svg)}
+  if(opt.now!=null)el('line',{x1:x(opt.now),x2:x(opt.now),y1:0,y2:top+rowH*inst.machines,stroke:'var(--ink)','stroke-width':1.5,'stroke-dasharray':'4 3'},svg);
+}
+function tip(ev,s){const t=$('tip');t.textContent=s;t.style.display='block';
+  t.style.left=Math.min(ev.clientX+12,innerWidth-t.offsetWidth-8)+'px';t.style.top=Math.max(4,ev.clientY-t.offsetHeight-10)+'px'}
+function legend(box,items){box.textContent='';for(const [c,s] of items){const d=document.createElement('span'),i=document.createElement('i');
+  i.style.background=c==='stop'?'repeating-linear-gradient(45deg,var(--stop) 0 3px,var(--surface) 3px 6px)':c;if(c==='line'){i.style.background='none';i.style.borderLeft='2px dashed var(--ink)';i.style.width='4px'}
+  d.append(i,s);box.append(d)}}
+function table(box,head,rows,on){const t=document.createElement('table'),h=t.createTHead().insertRow();
+  for(const s of head){const c=document.createElement('th');c.textContent=s;h.append(c)}
+  const b=t.createTBody();rows.forEach((r,i)=>{const tr=b.insertRow();if(i===on)tr.className='on';for(const v of r)tr.insertCell().textContent=v});
+  box.textContent='';box.append(t)}
+function choices(box,items,cur,set){box.textContent='';for(const [k,s] of items){const b=document.createElement('button');b.type='button';
+  b.textContent=s;b.setAttribute('aria-pressed',k===cur);b.onclick=()=>set(k);box.append(b)}}
+function rowsTable(box,bars,u,rushJob){table(box,['作业','第几道','机器','开始','结束'],bars.slice().sort((a,b)=>a.m-b.m||a.s-b.s).map(b=>[
+  b.job===rushJob?'急单':b.job+1,b.k+1,b.m+1,u?(b.s*u).toFixed(1):b.s,u?(b.e*u).toFixed(1):b.e]))}
+
+let S={inst:'ft06',plan:'exact',inst2:'ft06',what:'stop 2',hours:'2',policy:'free'};
+function drawOne(){
+  const I=D.instances[S.inst],p=I.plans[S.plan],bars=unpack(S.inst,p),T=Math.max(...['exact','rule'].map(k=>I.plans[k].v));
+  $('about').textContent=`${I.jobs} 个作业，${I.machines} 台机器，${I.ops.length} 道工序。${I.flexible?'一道工序有几台机器可选。':'每道工序只能在指定的机器上做。'}时间没有单位，按算例原样显示。`;
+  choices($('plan'),[['exact','求解器的方案'],['rule','最好的派工规则']],S.plan,k=>{S.plan=k;drawOne()});
+  const f=$('facts');f.textContent='';
+  const pub=I.published[0]===I.published[1]?String(I.published[0]):`${I.published[0]} 到 ${I.published[1]} 之间`;
+  for(const [a,b] of [['完工时间',p.v],['公布的最优值',pub],['比公布的最好值多',(100*(p.v/I.published[1]-1)).toFixed(1)+'%'],
+    ['怎么来的',S.plan==='rule'?'规则 '+I.rule:I.proven?'已证明最优':'限时内没有证明最优']]){
+    const d=document.createElement('div'),x=document.createElement('b');d.textContent=a;x.textContent=b;d.append(x);f.append(d)}
+  legend($('legend1'),[['var(--critical)','关键路径'],['var(--normal)','其他工序']]);
+  gantt($('g1'),S.inst,bars,{span:T,label:`${S.inst} 的甘特图，完工时间 ${p.v}`});
+  rowsTable($('t1'),bars);
+}
+const POL=[['shift','只往后推'],['free','全部重排'],['less','重排但少改动']];
+function drawTwo(){
+  const P=D.scenarios[S.inst2],I=D.instances[S.inst2],u=P.minutes/60,isStop=S.what.startsWith('stop');
+  $('hoursBox').style.display=isStop?'':'none';
+  const key=isStop?S.what+' '+S.hours:S.what,ev=P.events[key],rush=isStop?null:+S.what.split(' ')[1];
+  const h=v=>(v*u).toFixed(1)+' 小时';
+  $('story').textContent=isStop?`第 ${h(P.now)}，机器 ${ev.stop[0]+1} 停了 ${S.hours} 小时。原计划要 ${h(P.base.v)}做完。`:
+    `第 ${h(P.now)}，作业 ${rush+1} 又来了一份，客人催得急，要在第 ${h(ev.due)}之前做完。原计划要 ${h(P.base.v)}做完。`;
+  const head=['做法','全部做完','比原计划晚','改了开工时间的工序','改了先后次序的工序'].concat(isStop?[]:['急单晚交']);
+  table($('cmp'),head,POL.map(([k,s])=>{const q=ev[k];return [s,h(q.v),h(q.v-P.base.v),`${q.n[0]} / ${ev.open}`,q.n[1]].concat(isStop?[]:[h(q.n[2])])}),POL.findIndex(x=>x[0]===S.policy));
+  choices($('policy'),POL,S.policy,k=>{S.policy=k;drawTwo()});
+  const q=ev[S.policy],T=Math.max(P.base.v,...POL.map(x=>ev[x[0]].v));
+  legend($('legend2'),[['var(--critical)','关键路径'],['var(--normal)','其他工序']].concat(isStop?[['stop','机器停着']]:[['var(--rush)','急单（橙边表示在关键路径上）']],[['line','事情发生的时刻']]));
+  gantt($('g2'),S.inst2,unpack(S.inst2,P.base),{span:T,unit:u,now:P.now,label:'原计划的甘特图'});
+  $('afterTitle').textContent=POL.find(x=>x[0]===S.policy)[1]+'以后';
+  const bars=unpack(S.inst2,q,rush);
+  gantt($('g3'),S.inst2,bars,{span:T,unit:u,now:P.now,stop:ev.stop,rush,label:'改后的甘特图'});
+  rowsTable($('t3'),bars,u,rush==null?-1:I.jobs);
+  $('unit').textContent=`算例本身没有时间单位。为了能说「停几小时」，这里假设 ${S.inst2} 的 1 个时间单位是 ${P.minutes} 分钟。「重排但少改动」把每改动一道工序的开工时间算作 1 个时间单位的损失。改动只数原计划里还没开工的工序。`;
+}
+function fill(sel,items,cur){sel.textContent='';for(const [v,s] of items){const o=new Option(s,v);if(v===cur)o.selected=true;sel.add(o)}}
+function events(){const I=D.instances[S.inst2],a=[];for(let m=0;m<I.machines;m++)a.push(['stop '+m,`机器 ${m+1} 坏了`]);
+  for(let j=0;j<I.jobs;j++)a.push(['rush '+j,`作业 ${j+1} 加急再来一份`]);if(!a.some(x=>x[0]===S.what))S.what='stop 2';fill($('what'),a,S.what)}
+function draw(){drawOne();drawTwo()}
+fill($('inst'),Object.keys(D.instances).map(k=>[k,k.toUpperCase()]),S.inst);
+fill($('inst2'),Object.keys(D.scenarios).map(k=>[k,k.toUpperCase()]),S.inst2);
+fill($('hours'),D.hours.map(h=>[String(h),h+' 小时']),S.hours);events();
+$('inst').onchange=e=>{S.inst=e.target.value;picked=null;drawOne()};
+$('inst2').onchange=e=>{S.inst2=e.target.value;picked=null;events();drawTwo()};
+$('what').onchange=e=>{S.what=e.target.value;drawTwo()};
+$('hours').onchange=e=>{S.hours=e.target.value;drawTwo()};
+let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;draw()}});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+draw();
+</script>
+</body>
+</html>

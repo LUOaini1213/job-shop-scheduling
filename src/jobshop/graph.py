@@ -94,3 +94,24 @@ def blocks(path, machine):
 def job_links(inst):
     n = inst.n_ops
     return [inst.prev_op(o) for o in range(n)], [inst.next_op(o) for o in range(n)]
+
+
+def binding_chain(inst, sched, stop=None):
+    """Critical path read from actual times: from the last operation back through whatever it waited for.
+
+    stop = (machine, from, to). Returns (operations in time order, reason the chain begins where it does):
+    "start" at time 0, "stop" when the first operation waited for the machine to come back, else "free"."""
+    end = [s + d for s, d in zip(sched.start, sched.dur)]
+    before = {}
+    for seq in sched.machine_sequences(inst.n_machines):
+        before.update({b: a for a, b in zip(seq, seq[1:])})
+    o = max(range(inst.n_ops), key=lambda o: end[o])
+    path = [o]
+    while sched.start[o] > 0:
+        waits = [p for p in (before.get(o, -1), inst.prev_op(o)) if p >= 0 and end[p] == sched.start[o]]
+        if not waits:
+            held = stop and sched.machine[o] == stop[0] and sched.start[o] == stop[2]
+            return path[::-1], "stop" if held else "free"
+        o = waits[0]
+        path.append(o)
+    return path[::-1], "start"
