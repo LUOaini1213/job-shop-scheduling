@@ -7,8 +7,9 @@ import pytest
 from helpers import assert_ok, enumerate_best, tiny
 from jobshop.graph import blocks, critical_path, heads, job_links, order_links, tails
 from jobshop.instance import Instance, load, published_bounds
-from jobshop.rules import TARDINESS_RULES, best_rule, dispatch
-from jobshop.tabu import (apply_move, estimate, insertions, n5_moves, n7_moves, simple_lower_bound, swap_links,
+from jobshop.rules import (BUILDS, MAKESPAN_RULES, MORE_RULES, MORE_TARDINESS_RULES, TARDINESS_RULES, best_rule, dispatch,
+                           every_rule, randomised_rules)
+from jobshop.tabu import (apply_move, estimate, insertions, n5_moves, n7_moves, safe_pairs, simple_lower_bound, swap_links,
                           tabu_flexible, tabu_jobshop, tabu_makespan, tabu_tardiness, _place)
 from jobshop.tardiness import due_dates, job_weights, weighted_tardiness
 
@@ -168,8 +169,49 @@ def test_quality_and_repeatability_on_known_cases():
     inst = load("la16")
     values = {tabu_jobshop(inst, seed=s, iterations=400)["value"] for s in range(4)}
     assert len(values) > 1 and max(values) <= 945 * 1.08                    # seeds differ, quality holds
-    loose = tabu_jobshop(inst, seed=0, iterations=400, neighbourhood="N5", any_swap=True)["value"]
-    assert loose > max(values)
+
+
+@pytest.mark.parametrize("name", ["ft10", "la16"])
+def test_control_experiment_offers_every_critical_pair_and_no_cycle(name):
+    inst = load(name)
+    s = best_rule(inst)[1]
+    seqs = s.machine_sequences(inst.n_machines)
+    jp, js = job_links(inst)
+    rng = random.Random(0)
+    offered = critical_seen = unsafe_left_out = 0
+    for _ in range(40):
+        mp, ms = order_links(seqs, inst.n_ops)
+        head, order = heads(jp, js, mp, ms, s.dur)
+        tail = tails(js, ms, s.dur, order)
+        cmax = max(head[o] + s.dur[o] for o in range(inst.n_ops))
+        pairs = set(safe_pairs(seqs, head, s.dur, js))
+        critical = []
+        for seq in seqs:
+            for a, b in zip(seq, seq[1:]):
+                swap_links(mp, ms, a, b)
+                cycle = len(heads(jp, js, mp, ms, s.dur)[1]) < inst.n_ops
+                swap_links(mp, ms, b, a)
+                assert not (cycle and (a, b) in pairs)
+                unsafe_left_out += cycle
+                if head[a] + s.dur[a] == head[b] and head[b] + s.dur[b] + tail[b] == cmax:
+                    critical.append((a, b))
+        assert set(critical) <= pairs
+        offered += len(pairs)
+        critical_seen += len(critical)
+        a, b = rng.choice(critical)
+        seq = seqs[s.machine[a]]
+        apply_move(seq, ("after", a, [b]))
+    assert offered > 1000 and critical_seen > 200 and unsafe_left_out > 20
+
+
+def test_control_experiment_runs_both_ways():
+    inst = load("la16")
+    start = best_rule(inst)[1].makespan
+    runs = {how: tabu_jobshop(inst, seed=0, iterations=400, any_swap=how) for how in ("estimate", "exact")}
+    assert runs["estimate"]["schedule"].start != runs["exact"]["schedule"].start
+    for r in runs.values():
+        assert_ok(inst, r["schedule"], claimed={"makespan": r["value"]})
+        assert 945 <= r["value"] < start
 
 
 def test_tardiness_values_rules_and_convention():
@@ -213,3 +255,75 @@ def test_worked_example_one_swap_reaches_the_optimum():
     apply_move(seqs[0], moves[0])
     h, _ = heads(jp, js, *order_links(seqs, inst.n_ops), s.dur)
     assert max(h[o] + s.dur[o] for o in range(6)) == 12 == enumerate_best(inst) == simple_lower_bound(inst)
+
+
+def naive_dispatch(inst, rule, build):
+    """The rules once more, written plainly on lists of jobs, to compare with the package."""
+    jobs = [[dict(a) for a in job] for job in inst.jobs]
+    low = [[min(a.values()) for a in job] for job in jobs]
+    step, ready, free, out = [0] * len(jobs), [0] * len(jobs), [0] * inst.n_machines, []
+    score = {"SPT": lambda j, p: p, "LRM": lambda j, p: -(sum(low[j][step[j]:]) - p), "MOPNR": lambda j, p: (-(len(jobs[j]) - step[j]), -sum(low[j][step[j]:])),
+             "SPT/TWKR": lambda j, p: p / sum(low[j][step[j]:]), "LPT/TWK": lambda j, p: -p / sum(low[j])}[rule]
+    while any(step[j] < len(jobs[j]) for j in range(len(jobs))):
+        opts = [(max(ready[j], free[m]), p, m, j) for j in range(len(jobs)) if step[j] < len(jobs[j]) for m, p in jobs[j][step[j]].items()]
+        if build == "direct":
+            t = min(o[0] for o in opts)
+            j = min({o[3] for o in opts if o[0] == t}, key=lambda j: (score(j, low[j][step[j]]), j))
+            _, m, p = min((max(ready[j], free[m]) + p, m, p) for m, p in jobs[j][step[j]].items())
+        else:
+            if build == "queue":
+                t, _, m, _ = min(opts)
+                group = [o for o in opts if o[2] == m and o[0] == t]
+            else:
+                c, _, m = min((o[0] + o[1], o[0], o[2]) for o in opts)
+                group = [o for o in opts if o[2] == m and o[0] < c]
+            _, p, _, j = min(group, key=lambda o: (score(o[3], o[1]), o[3]))
+        begin = max(ready[j], free[m])
+        out.append((j, step[j], m, begin, begin + p))
+        ready[j] = free[m] = begin + p
+        step[j] += 1
+    return sorted(out)
+
+
+@pytest.mark.parametrize("name", ["la01", "la21", "mk01", "mk04"])
+def test_new_rules_match_a_plain_second_version(name):
+    inst = load(name)
+    for rule in ("SPT", "LRM", "MOPNR", "SPT/TWKR", "LPT/TWK"):
+        for build in BUILDS:
+            s = dispatch(inst, rule, build=build)
+            assert_ok(inst, s)
+            assert sorted(tuple(r) for r in s.rows(inst)) == naive_dispatch(inst, rule, build)
+
+
+def test_every_rule_gives_a_feasible_plan_and_more_rules_only_help():
+    for name in ("la06", "mk02"):
+        inst = load(name)
+        plans = every_rule(inst, MAKESPAN_RULES + MORE_RULES)
+        assert len(plans) == 14 * (3 if inst.flexible else 2)
+        for s in plans.values():
+            assert_ok(inst, s)
+        assert min(s.makespan for s in plans.values()) <= best_rule(inst)[1].makespan
+        many = randomised_rules(inst, 24)
+        assert_ok(inst, many)
+        assert many.makespan == randomised_rules(inst, 24).makespan
+    inst = load("la16")
+    due, weight = due_dates(inst, "1.3"), job_weights(10)
+    for s in every_rule(inst, TARDINESS_RULES + MORE_TARDINESS_RULES, due=due, weight=weight).values():
+        assert_ok(inst, s)
+
+
+def test_tardiness_and_queue_rules_by_hand():
+    one = Instance("one machine", 1, ((((0, 2),),), (((0, 3),),), (((0, 4),),)))
+    # at time 0: slack 6-2, 3-3, 4-4 per remaining operation; finish or due date 6, 3, 4
+    assert dispatch(one, "S/OPN", [6, 3, 4], [1, 1, 1]).start == [7, 0, 3]
+    assert dispatch(one, "MDD", [6, 3, 4], [1, 1, 1]).start == [3, 0, 5]
+    # job 0 has slack 12 - 4 = 8 over two operations (4 each), job 1 has 7 - 2 = 5 over one: job 0 is tighter
+    pair = Instance("per operation", 2, ((((0, 2),), ((1, 2),)), (((0, 2),),)))
+    assert dispatch(pair, "S/OPN", [12, 7], [1, 1]).start[0] == 0 and dispatch(pair, "EDD", [12, 7], [1, 1]).start[0] == 2
+    # both jobs want machine 0 first; behind job 0 machine 1 is busy, behind job 1 machine 2 is free
+    two = Instance("queue", 3, ((((0, 2),), ((1, 1),)), (((0, 2),), ((2, 1),)), (((1, 9),),)))
+    assert dispatch(two, "WINQ").start[2] == 0 and dispatch(two, "FIFO").start[0] == 0
+    # active: a machine waits for the more urgent long job instead of starting the short one at once
+    wait = Instance("wait", 2, ((((1, 1),), ((0, 9),)), (((0, 3),),)))
+    assert dispatch(wait, "MWKR").start == [0, 3, 0]
+    assert dispatch(wait, "MWKR", build="active").start == [0, 1, 10]

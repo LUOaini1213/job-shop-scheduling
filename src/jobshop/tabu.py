@@ -115,12 +115,29 @@ def old_orders(move):
     return [(b, a) for a, b in new_orders(move)]
 
 
+def safe_pairs(seqs, head, dur, js):
+    """Neighbouring pairs (a, b) on a machine, critical or not, that can change places without a cycle.
+
+    Swapping closes a cycle only if b also waits for a through a's next operation in its job. If that
+    operation ends after b starts, b cannot be waiting for it. Every critical pair passes this test."""
+    out = []
+    for seq in seqs:
+        for a, b in zip(seq, seq[1:]):
+            nxt = js[a]
+            if nxt < 0 or head[nxt] + dur[nxt] > head[b]:
+                out.append((a, b))
+    return out
+
+
 def tabu_jobshop(inst: Instance, *, seed=0, iterations=20000, neighbourhood="N7", tenure=12, stall=2000,
-                 start: Schedule | None = None, any_swap=False, target=None) -> dict:
+                 start: Schedule | None = None, any_swap=None, target=None) -> dict:
     """Minimise the makespan of a classic job shop.
 
     stall     after this many steps without a new best plan, go back to the best plan and shake it
-    any_swap  control experiment: candidates are random adjacent pairs, critical or not
+    any_swap  control experiment: candidates are 8 random neighbouring pairs, critical or not.
+              "estimate" compares them by the same estimate as the real search. That estimate only covers the
+              chain through the moved pair, so it flatters pairs off the critical path; "exact" compares
+              the recomputed makespans instead.
     target    stop early once this value is reached (a proven lower bound)
     """
     rng = random.Random(f"{inst.name}-{seed}")
@@ -132,7 +149,7 @@ def tabu_jobshop(inst: Instance, *, seed=0, iterations=20000, neighbourhood="N7"
     last = [o for o in range(n) if js[o] < 0]        # the plan ends with the last operation of some job
     seqs = start.machine_sequences(inst.n_machines)
     best_seqs, best = [s[:] for s in seqs], start.makespan
-    tabu, last_gain, best_iter, since_shake = {}, 0, 0, 0
+    tabu, last_gain, best_iter = {}, 0, 0
     evaluated = 0
     it = 0
     mp, ms = order_links(seqs, n)
@@ -141,8 +158,7 @@ def tabu_jobshop(inst: Instance, *, seed=0, iterations=20000, neighbourhood="N7"
     for it in range(1, iterations + 1):
         tail = tails(js, ms, dur, order)
         if any_swap:
-            pairs = [(s[i], s[i + 1]) for s in seqs for i in range(len(s) - 1)
-                     if js[s[i]] < 0 or head[js[s[i]]] + dur[js[s[i]]] <= head[s[i + 1]]]   # surely no cycle
+            pairs = safe_pairs(seqs, head, dur, js)
             moves = [("after", a, [b]) for a, b in rng.sample(pairs, min(8, len(pairs)))]
         else:
             ends = [o for o in last if head[o] + dur[o] == cmax]
@@ -154,7 +170,14 @@ def tabu_jobshop(inst: Instance, *, seed=0, iterations=20000, neighbourhood="N7"
         evaluated += len(moves)
         choice, choice_val, ties = None, None, 0
         for mv in moves:
-            val = estimate(mv, head, tail, dur, jp, js, mp, ms)
+            if any_swap == "exact":
+                a, b = mv[1], mv[2][0]
+                swap_links(mp, ms, a, b)
+                new_head, _ = heads(jp, js, mp, ms, dur)
+                swap_links(mp, ms, b, a)
+                val = max([new_head[o] + dur[o] for o in last])
+            else:
+                val = estimate(mv, head, tail, dur, jp, js, mp, ms)
             if val >= best and any(tabu.get(pair, 0) >= it for pair in new_orders(mv)):
                 continue
             if choice is None or val < choice_val:

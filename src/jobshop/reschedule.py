@@ -4,7 +4,7 @@ Everything that started before the event is history and cannot change. Four poli
   shift       keep machine and order of all work, only move start times later; a rush order goes to
               the front of the queue on every machine it reaches
   free        plan the rest again for the earliest finish, ignoring how much changes
-  penalty     the same, but every operation whose start time changes costs `price` time units
+  penalty     the same, but every operation with a new start time or a new machine costs `price` units
   tie         earliest finish first; among equally early plans the one with the fewest changes
 """
 from __future__ import annotations
@@ -15,6 +15,7 @@ from dataclasses import asdict, dataclass
 from .cp import solve_cp
 from .graph import heads, job_links, order_links
 from .instance import Instance, Schedule
+from .rules import MAKESPAN_RULES, MORE_RULES, every_rule
 
 RUSH_SLACK = 1.5
 
@@ -101,20 +102,68 @@ def shift_only(inst: Instance, base: Schedule, event: Event) -> Schedule:
     return sched
 
 
+def keep_order(inst: Instance, base: Schedule, event: Event) -> Schedule:
+    """Same machines and orders as the old plan, but open work may also start earlier than planned."""
+    past = history(inst, base, event)
+    machine, dur = list(base.machine), list(base.dur)
+    for o, (_, _, d) in past.items():
+        dur[o] = d
+    return compact(inst, Schedule(list(base.start), machine, dur), past, event)
+
+
+def fill_gaps(inst: Instance, base: Schedule, event: Event) -> Schedule:
+    """Rush order only: put it into the idle times of the old plan, nothing else moves."""
+    start, machine, dur = list(base.start), list(base.machine), list(base.dur)
+    ready = event.now
+    for alts in inst.jobs[event.rush_job]:
+        options = []
+        for m, p in alts:
+            t = ready
+            for s, e in sorted((start[x], start[x] + dur[x]) for x in range(len(start)) if machine[x] == m):
+                if e > t:
+                    if s - t >= p:
+                        break
+                    t = e
+            options.append((t + p, m, p))
+        end, m, p = min(options)
+        start.append(end - p)
+        machine.append(m)
+        dur.append(p)
+        ready = end
+    return Schedule(start, machine, dur)
+
+
+def simple_plans(inst: Instance, base: Schedule, event: Event) -> dict:
+    """Everything a planner could do without a solver: {name: schedule}."""
+    inst2 = extended(inst, event)
+    past = history(inst, base, event)
+    down = (event.machine, event.now, event.now + event.length) if event.kind == "stop" else None
+    kw = dict(past=past, now=event.now, down=down, plan={o: base.start[o] for o in range(inst.n_ops)})
+    out = {"shift": shift_only(inst, base, event)}
+    out.update(every_rule(inst2, MAKESPAN_RULES + MORE_RULES + ["PLAN"], **kw))
+    if event.kind == "stop":
+        out["keep order"] = keep_order(inst, base, event)
+    else:
+        out["fill gaps"] = fill_gaps(inst, base, event)
+        rush = every_rule(inst2, MAKESPAN_RULES + MORE_RULES + ["PLAN"], first=inst2.n_jobs - 1, **kw)
+        out.update({f"{k} rush first": s for k, s in rush.items()})
+    return out
+
+
 def measure(inst: Instance, base: Schedule, new: Schedule, event: Event) -> dict:
     """What the new plan costs and how much of the old plan it changes."""
     past = history(inst, base, event)
     open_ops = [o for o in range(inst.n_ops) if o not in past]
     moved = {o for o in open_ops if new.machine[o] != base.machine[o]}
-    restarted = {o for o in open_ops if new.start[o] != base.start[o]} | moved
+    restarted = {o for o in open_ops if new.start[o] != base.start[o]}
     reordered = set(moved)
     for i, a in enumerate(open_ops):
         for b in open_ops[i + 1:]:
             if base.machine[a] == base.machine[b] and new.machine[a] == new.machine[b] \
                     and (base.start[a] < base.start[b]) != (new.start[a] < new.start[b]):
                 reordered |= {a, b}
-    out = {"makespan": new.makespan, "open_operations": len(open_ops), "start_changed": len(restarted),
-           "order_changed": len(reordered), "machine_changed": len(moved), "rush_late": 0}
+    out = {"makespan": new.makespan, "open_operations": len(open_ops), "changed": len(restarted | moved),
+           "start_changed": len(restarted), "order_changed": len(reordered), "machine_changed": len(moved), "rush_late": 0}
     if event.kind == "rush":
         inst2 = extended(inst, event)
         last = inst2.n_ops - 1
@@ -129,10 +178,10 @@ def replan(inst: Instance, base: Schedule, event: Event, price, *, work_limit=10
     fallback = shift_only(inst, base, event)
     m = measure(inst, base, fallback, event)
     factor, price = (inst2.n_ops + 1, 1) if price == "tie" else (1, price)
-    latest = m["makespan"] + m["rush_late"] + (price * m["start_changed"] if factor == 1 else 0)
-    ceiling = factor * (m["makespan"] + m["rush_late"]) + price * m["start_changed"]
+    latest = m["makespan"] + m["rush_late"] + (price * m["changed"] if factor == 1 else 0)
+    ceiling = factor * (m["makespan"] + m["rush_late"]) + price * m["changed"]
     r = solve_cp(inst2, horizon=latest, main_weight=factor, work_limit=work_limit, wall_limit=wall_limit, hint=fallback,
-                 now=event.now, fixed=past, base_start={o: base.start[o] for o in range(inst.n_ops)},
+                 now=event.now, fixed=past, old_plan={o: (base.machine[o], base.start[o]) for o in range(inst.n_ops)},
                  change_cost=price,
                  down=(event.machine, event.now, event.now + event.length) if event.kind == "stop" else None,
                  rush=(inst2.n_jobs - 1, rush_due(inst2, event), 1) if event.kind == "rush" else None)

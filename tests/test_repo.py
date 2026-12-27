@@ -95,6 +95,47 @@ def test_sentences_about_the_big_m_comparison_hold():
     assert v["tight"]["bound_gap"] < v["tight, no load rows"]["bound_gap"]
 
 
+def test_readme_without_copt_says_so_plainly():
+    """Someone without the optional package follows the README: no "None", no claim of a cross-check."""
+    import copy
+
+    import build_readme
+    d = copy.deepcopy(build_readme.load_all())
+    d["config"]["environment"]["coptpy"] = None
+    d["summary"]["static"].update(copt_checked=0, copt_same=0)
+    text = build_readme.TEMPLATE.read_text(encoding="utf-8").format(**build_readme.values(d))
+    assert "None" not in text and "没有装 coptpy" in text and "没有做这项核对" in text and "The optional COPT cross-check was not run" in text
+    assert "None" not in build_readme.render()
+
+
+def test_environment_is_read_from_the_machine_and_kept_with_the_results(tmp_path, monkeypatch):
+    import run_experiments as run
+    assert run.processor() and run.processor() not in (ROOT / "scripts" / "run_experiments.py").read_text(encoding="utf-8")
+    monkeypatch.setattr(run, "environment", lambda: {"processor": "A", "coptpy": "9.0"})
+    run.save_config(tmp_path, True)
+    monkeypatch.setattr(run, "environment", lambda: {"processor": "B", "coptpy": None})
+    run.save_config(tmp_path, False)                       # nothing was computed: leave the record alone
+    assert load_json(tmp_path / "config.json")["environment"] == {"processor": "A", "coptpy": "9.0"}
+    run.save_config(tmp_path, True)                        # something was: update, but keep the COPT version
+    assert load_json(tmp_path / "config.json")["environment"] == {"processor": "B", "coptpy": "9.0"}
+
+
+def test_sentences_about_lower_bounds_and_unproven_replans_hold():
+    s = load_json(RES / "summary.json")
+    rows = [r for n, r in s["static"]["table"].items() if n[:2] != "mk"]
+    closed = [r for r in rows if r["highs_bound"] == r["published"][1]]
+    assert len(closed) == s["static"]["job_shop"]["highs_bound_is_optimal"]
+    assert sum(r["simple_bound"] == r["published"][1] for r in closed) == s["static"]["job_shop"]["of_these_by_load_row"]
+    assert sum(r["highs"] != r["published"][1] for r in closed) * 2 > len(closed)        # "most lack the plan"
+    o, runs = s["replan"]["overall"], load_json(RES / "runs" / "replan.json")
+    assert o["tie_vs_free"] == {"percent": 0.0, "largest_percent": 0.0, "earlier": 0, "same": o["cases"], "later": 0}
+    assert o["unproven"]["0"] == 0                          # so the earliest finish itself is always proven
+    for key, r in runs.items():
+        if key.endswith(" tie"):
+            assert r["rush_late"] == runs[key[:-3] + "0"]["rush_late"] and r["makespan"] == runs[key[:-3] + "0"]["makespan"]
+    assert o["free_vs_simple"]["later"] == 0 and o["changed"]["tie"] < o["changed"]["shift"]
+
+
 def test_page_is_generated_from_the_results():
     import build_page
     html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")

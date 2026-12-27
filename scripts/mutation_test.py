@@ -57,6 +57,24 @@ MUTANTS = [
     (TA, "            if early and not late:\n                lo = i + 1", "            if early and not late:\n                lo = 0", "insertion may form a cycle"),
     (TA, "rest = max([r[x] + d for x, d in enumerate(dur)])", "rest = 0", "insertion value ignores the rest of the plan"),
     (TA, "            if c >= best and tabu.get((b, a), 0) >= it:", "            if tabu.get((b, a), 0) >= 0:", "tardiness tabu: every move forbidden"),
+    (TA, "head[nxt] + dur[nxt] > head[b]", "head[nxt] + dur[nxt] <= head[b]", "control experiment: test for cycles turned round"),
+    (TA, "            if any_swap == \"exact\":", "            if False:", "control experiment: exact comparison switched off"),
+    (RU, "return -left - 1e-6 * remaining[j]", "return left - 1e-6 * remaining[j]", "MOPNR picks the fewest operations"),
+    (RU, "            return p - remaining[j]", "            return -p - remaining[j]", "LRM counts the operation itself twice"),
+    (RU, "            return p / remaining[j]", "            return p / total[j]", "SPT/TWKR divides by the total work"),
+    (RU, "limit = begin + 1 ", "limit = begin + 9 ", "queue build lets a machine wait"),
+    (RU, "limit, _, m = min((t + p, t, m) for t, p, m in options)", "limit, _, m = max((t + p, t, m) for t, p, m in options)",
+     "active build looks at the latest finish"),
+    (RU, "        free[m], ready[j] = max(free[m], s + d), max(ready[j], s + d)", "        free[m], ready[j] = free[m], max(ready[j], s + d)",
+     "rules forget that a machine is still busy with past work"),
+    (RU, "        free[down[0]] = max(free[down[0]], down[2])", "        pass", "rules ignore the stopped machine"),
+    (RU, "return (due[j] - t - remaining[j]) / left", "return (due[j] - t - remaining[j]) * left", "S/OPN multiplies the slack"),
+    (RU, "return max(due[j], t + remaining[j])", "return min(due[j], t + remaining[j])", "MDD takes the smaller date"),
+    (CP, "                    model.add_implication(same, pick[o, mach])", "                    pass", "CP: a new machine costs nothing"),
+    (RE, "len(restarted | moved)", "len(restarted)", "a new machine is not counted as a change"),
+    (RE, "                    if s - t >= p:", "                    if s - t >= 0:", "rush order squeezed into gaps that are too short"),
+    (RE, "    return compact(inst, Schedule(list(base.start), machine, dur), past, event)", "    return shift_only(inst, base, event)",
+     "keep order: open work is never moved earlier"),
     (TW, "return [int(f * sum(", "return [round(f * sum(", "due dates rounded instead of cut"),
     (TW, "return [4 if j < a else 2 if j < b else 1", "return [1 if j < a else 2 if j < b else 4", "job weights reversed"),
     (RE, "        if base.start[o] < event.now:", "        if base.start[o] <= event.now:", "work about to start counts as history"),
@@ -74,7 +92,10 @@ MUTANTS = [
 
 def tests_pass(work: Path) -> bool:
     cmd = [sys.executable, "-B", "-m", "pytest", "-x", "-q", "--deselect", "tests/test_repo.py"]
-    return subprocess.run(cmd, cwd=work, capture_output=True, timeout=300).returncode == 0
+    code = subprocess.run(cmd, cwd=work, capture_output=True, timeout=300).returncode
+    if code not in (0, 1):                                  # 1 means tests failed; anything else is a broken run
+        raise RuntimeError(f"pytest stopped with code {code}")
+    return code == 0
 
 
 def main() -> int:

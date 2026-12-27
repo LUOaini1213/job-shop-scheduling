@@ -11,8 +11,10 @@ Variables
   s[b] + p[b] <= s[a] + M * y             the other way round
 M only has to be as large as the row can ever need: the latest possible end of a minus the earliest
 possible start of b. Both follow from the job's own operations and from any plan already known (UB).
-A larger M is still correct, but then a fractional y (say 0.01) switches both rows off, the relaxed
-problem says nothing about the order. In practice HiGHS shrinks a loose M by itself during presolve,
+A larger M is correct on paper, with two drawbacks. For two operations starting together both rows are
+off whenever p[b]/M <= y <= 1 - p[a]/M: the larger M, the wider this range of fractional y, and the less
+the relaxed problem says about the order. And solvers accept a y that is off by about 1e-6, which times a
+very large M can hide a small overlap. In practice HiGHS shrinks a loose M by itself during presolve,
 so both versions end up as the same problem (tests/test_exact.py checks this).
 """
 from __future__ import annotations
