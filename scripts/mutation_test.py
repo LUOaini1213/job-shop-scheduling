@@ -53,7 +53,7 @@ MUTANTS = [
     (TA, "if val >= best and any(tabu.get(pair, 0) >= it for pair in new_orders(mv)):", "if any(True for pair in new_orders(mv)):",
      "tabu: every move forbidden"),
     (TA, "        if cmax < best:", "        if cmax > best:", "tabu: the worst plan is kept"),
-    (TA, "        h.append(r)\n        end = r + dur[o]", "        h.append(r)\n        end = r", "estimate forgets the moved durations"),
+    (TA, "        if end > r:\n            r = end", "        if end < r:\n            r = end", "estimate ignores the machine queue"),
     (TA, "            if early and not late:\n                lo = i + 1", "            if early and not late:\n                lo = 0", "insertion may form a cycle"),
     (TA, "rest = max([r[x] + d for x, d in enumerate(dur)])", "rest = 0", "insertion value ignores the rest of the plan"),
     (TA, "            if c >= best and tabu.get((b, a), 0) >= it:", "            if tabu.get((b, a), 0) >= 0:", "tardiness tabu: every move forbidden"),
@@ -78,14 +78,17 @@ def tests_pass(work: Path) -> bool:
 
 
 def main() -> int:
+    only = [int(a) for a in sys.argv[1:]]                       # numbers of single changes, for trying them out
     rows = []
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         work = Path(tmp) / "repo"
         shutil.copytree(ROOT, work, ignore=shutil.ignore_patterns(".git", "local", "results", "__pycache__", "docs"))
-        if not tests_pass(work):
+        if not only and not tests_pass(work):
             print("the unchanged code does not pass its tests")
             return 2
         for i, (rel, old, new, what) in enumerate(MUTANTS, 1):
+            if only and i not in only:
+                continue
             path = work / rel
             src = path.read_text(encoding="utf-8")
             if src.count(old) != 1:
@@ -102,6 +105,8 @@ def main() -> int:
         if not tests_pass(work):
             print("the restored copy fails, the run is not valid")
             return 2
+    if only:
+        return 0
     save_json(RESULTS / "mutation.json", {"total": len(rows), "caught": sum(r["caught"] for r in rows), "changes": rows})
     print(f"caught {sum(r['caught'] for r in rows)} of {len(rows)}")
     return 0 if all(r["caught"] for r in rows) else 1

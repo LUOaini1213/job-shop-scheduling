@@ -46,6 +46,12 @@ def test_shift_only_by_hand():
     assert shift_only(HAND, BASE, e).start == BASE.start
 
 
+def test_shift_only_never_starts_earlier_than_planned():
+    planned_late = Schedule([0, 4, 4, 9], BASE.machine, BASE.dur)          # the last operation could start at 7
+    e = Event("stop", 5, machine=0, length=1)
+    assert shift_only(HAND, planned_late, e).start == [0, 4, 4, 9]
+
+
 def test_rush_order_goes_to_the_front_by_hand():
     # job 1 is ordered again at time 1. Machine 0 is busy until 4, then the rush order goes first (4 to 6)
     # and the planned work waits until 6. On machine 1 job 0 is running from 4 to 7, then the rush order.
@@ -87,6 +93,19 @@ def test_free_replan_matches_enumeration(seed):
     assert want <= shift_only(inst, base, e).makespan
 
 
+def no_idle_time(inst, base, e, new):
+    """In the free policy every open operation starts as soon as its job, its machine and the event allow."""
+    inst2, past = extended(inst, e), history(inst, base, e)
+    end = [s + d for s, d in zip(new.start, new.dur)]
+    before = {b: a for seq in new.machine_sequences(inst.n_machines) for a, b in zip(seq, seq[1:])}
+    for o in range(inst2.n_ops):
+        if o not in past:
+            waits = [e.now] + [end[p] for p in (before.get(o, -1), inst2.prev_op(o)) if p >= 0]
+            if e.kind == "stop" and new.machine[o] == e.machine:
+                waits.append(e.now + e.length)
+            assert new.start[o] == max(waits)
+
+
 @pytest.mark.parametrize("name", ["la01", "mk01"])
 def test_policies_on_real_instances(name):
     inst = load(name)
@@ -106,6 +125,7 @@ def test_policies_on_real_instances(name):
             m = measure(inst, base, new, e)
             cost[label] = (m["makespan"] + m["rush_late"], m["start_changed"])
         assert cost[0][0] <= cost["shift"][0]
+        no_idle_time(inst, base, e, plans[0])
         assert sum(x * y for x, y in zip(cost[5], (1, 5))) <= sum(x * y for x, y in zip(cost["shift"], (1, 5)))
         assert cost[5][1] < cost[0][1]
         rec = record(inst, base, e, plans["shift"], "x")

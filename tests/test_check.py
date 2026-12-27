@@ -23,6 +23,7 @@ def test_good_plan_passes():
 @pytest.mark.parametrize("index,row,word", [
     (0, [0, 0, 1, 0, 3], "cannot run"),
     (0, [0, 0, 0, 0, 2], "should last"),
+    (3, [1, 1, 0, 4, 9], "should last"),
     (0, [0, 0, 0, -1, 2], "before time 0"),
     (1, [0, 1, 1, 2, 4], "before operation 0 ends"),
     (1, [0, 1, 1, 3, 5], "overlaps"),

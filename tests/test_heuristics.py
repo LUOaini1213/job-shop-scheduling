@@ -113,15 +113,18 @@ def test_estimate_is_exact_enough_and_moves_are_acyclic():
         for mv in n7_moves(blks, head, tail, s.dur, jp, js):
             trial = [q[:] for q in seqs]
             apply_move(trial[s.machine[mv[1]]], mv)
-            h, od = heads(jp, js, *order_links(trial, inst.n_ops), s.dur)
+            mp2, ms2 = order_links(trial, inst.n_ops)
+            h, od = heads(jp, js, mp2, ms2, s.dur)
             assert len(od) == inst.n_ops                                   # never a cycle
+            q = tails(js, ms2, s.dur, od)
             real = max(h[o] + s.dur[o] for o in range(inst.n_ops))
             est = estimate(mv, head, tail, s.dur, jp, js, mp, ms)
             total += 1
             below += est <= real
             exact += est == real
             if len(mv[2]) == 1:
-                assert est <= real                                         # swaps: never above the truth
+                chain = max(h[o] + s.dur[o] + q[o] for o in [mv[1]] + mv[2])
+                assert est == chain <= real                                # swaps: exactly the chain through the pair
         swaps = n5_moves(blks)
         mv = rng.choice(swaps)
         apply_move(seqs[s.machine[mv[1]]], mv)
@@ -174,7 +177,7 @@ def test_tardiness_values_rules_and_convention():
     due, weight = due_dates(inst, "1.3"), job_weights(10)
     assert weight == [4, 4, 2, 2, 2, 2, 2, 2, 1, 1]
     assert due[0] == 13 * sum(a[0][1] for a in inst.jobs[0]) // 10
-    assert due_dates(Instance("x", 1, ((((0, 100),),),)), "1.3") == [130]
+    assert due_dates(Instance("x", 1, ((((0, 100),),), (((0, 99),),))), "1.3") == [130, 128]       # cut, not rounded
     scores = {r: weighted_tardiness(inst, dispatch(inst, r, due, weight), due, weight) for r in TARDINESS_RULES + ["SPT"]}
     start = dispatch(inst, "ATC", due, weight)
     r = tabu_tardiness(inst, due, weight, start, iterations=400)

@@ -35,6 +35,7 @@ def payload():
             "jobs": inst.n_jobs, "machines": inst.n_machines, "flexible": inst.flexible, "published": bounds[name],
             "ops": [[inst.job_of[o], inst.pos_of[o]] for o in range(inst.n_ops)], "rule": rule_runs[name]["best_rule"],
             "proven": cp_runs[name]["proven"],
+            "unused": inst.n_machines - len({m for alts in inst.ops for m, _ in alts}),
             "plans": {"exact": pack(inst, left_shift(inst, plan_of(cp[name]))), "rule": pack(inst, plan_of(rules[name]))}}
     page, runs = plans("page"), read_json(RESULTS / "runs" / "page.json")
     for name, minutes in PAGE.items():
