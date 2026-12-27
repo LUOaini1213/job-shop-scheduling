@@ -62,7 +62,8 @@ TEMPLATE = (ROOT / "scripts" / "readme_template.md")
 def values(d):
     """Every {placeholder} of the template."""
     s, c = d["summary"], d["config"]
-    j, m, o = s["static"]["job_shop"], s["static"]["flexible"], s["replan"]["overall"]
+    j, m, o = s["static"]["job_shop"], s["static"]["flexible"], dict(s["replan"]["overall"])
+    o["free_vs_shift_abs"] = abs(o["free_vs_shift_percent"])
     cr, b, w = s["controls"]["critical_path"], s["controls"]["big_m"], s["tardiness"]
     e, tn = c["environment"], d["tuning"]
     v = {"j": j, "m": m, "o": o, "cr": cr, "b": b, "w": w, "wa": w["sum all"], "w13": w["sum 1.3"], "w15": w["sum 1.5"],

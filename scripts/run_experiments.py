@@ -32,7 +32,7 @@ TEN = ["ft10", "la16", "la17", "la18", "la19", "la20"]            # 10 jobs, 10 
 SMALL = ["ft06", "la01", "la02", "la03", "la04", "la05"]
 SEEDS = [0, 1, 2, 3, 4]
 CONFIG = {
-    "highs_seconds": 120, "copt_seconds": 600, "cp_work": 40.0, "threads": 2, "seeds": SEEDS,
+    "highs_seconds": 120, "copt_seconds": 600, "cp_work": 40.0, "cp_work_flexible": 15.0, "threads": 2, "seeds": SEEDS,
     "tabu_iterations": {"job shop": 40000, "flexible": 3000, "tardiness": 10000},
     "big_m_seconds": 60, "replan_instances": TEN + MK[:5], "replan_events_per_kind": 2,
     "replan_prices": [0, 1, 5], "replan_work": 10.0, "tightness": ["1.3", "1.5"],
@@ -118,7 +118,8 @@ def _exact_run(inst, r, label, **kw):
 
 def stage_cp(_):
     for name in ALL:
-        yield name, lambda name=name: _exact_run(load(name), solve_cp(load(name), work_limit=CONFIG["cp_work"]), name)
+        work = CONFIG["cp_work_flexible" if load(name).flexible else "cp_work"]
+        yield name, lambda name=name, work=work: _exact_run(load(name), solve_cp(load(name), work_limit=work), name)
 
 
 def stage_highs(_):

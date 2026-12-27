@@ -18,7 +18,8 @@ JOB_GRID = [dict(neighbourhood=a, tenure=b, stall=c) for a, b, c in
 # The best point of the first grid (N7, 8, 1000) lay on its edge, so shorter values were added.
 JOB_GRID += [dict(neighbourhood="N7", tenure=b, stall=c) for b, c in [(4, 500), (4, 1000), (6, 500), (6, 1000), (8, 500)]]
 FLEX_GRID = [dict(tenure=b, stall=c) for b, c in itertools.product([6, 12, 20], [200, 600])]
-FLEX_GRID += [dict(tenure=b, stall=c) for b, c in [(20, 100), (30, 100), (30, 200), (45, 200)]]   # same reason
+FLEX_GRID += [dict(tenure=b, stall=c) for b, c in [(20, 100), (30, 100), (30, 200), (45, 200),   # same reason, twice
+                                                          (45, 100), (70, 100), (70, 200), (100, 200)]]
 PLAN = [("job shop", ORB, JOB_GRID, (100, 101), 15000), ("flexible", [f"mk{i}" for i in range(11, 16)], FLEX_GRID, (100,), 1000)]
 
 

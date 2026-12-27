@@ -14,13 +14,14 @@ from .instance import Instance, Schedule
 from .rules import best_rule
 
 
-def solve_cp(inst: Instance, *, due=None, weight=None, horizon=None, work_limit=60.0, wall_limit=600.0,
+def solve_cp(inst: Instance, *, due=None, weight=None, horizon=None, work_limit=60.0, wall_limit=900.0,
              seed=0, known_value=None, hint: Schedule | None = None, now=0, fixed=None, down=None,
              base_start=None, change_cost=0, rush=None) -> dict:
     """Plan `inst`.
 
     due, weight   minimise weighted tardiness instead of the makespan
     work_limit    limit in CP-SAT's deterministic time, so a repeated run stops at the same point
+    wall_limit    safety stop in seconds; a result cut off by it is marked wall_limited and may not repeat
     now, fixed    re-planning: fixed[o] = (machine, start, length) is history, all else starts at `now` or later
     down          (machine, from, to): stopped machine
     base_start    {o: start in the old plan}; with change_cost, every operation whose start changes costs that much
@@ -120,7 +121,7 @@ def solve_cp(inst: Instance, *, due=None, weight=None, horizon=None, work_limit=
     secs = time.perf_counter() - t0
     out = {"status": solver.status_name(status), "proven": status == cp_model.OPTIMAL, "value": None,
            "bound": None, "seconds": round(secs, 2), "work": round(solver.response_proto.deterministic_time, 2),
-           "wall_limited": secs >= wall_limit}
+           "wall_limited": status != cp_model.OPTIMAL and solver.response_proto.deterministic_time < 0.98 * work_limit}
     if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         machine, dur = [0] * inst.n_ops, [0] * inst.n_ops
         for o in range(inst.n_ops):
